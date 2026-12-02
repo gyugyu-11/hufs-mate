@@ -863,7 +863,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.6}
 /* map */
 #v-map{padding:0}
 .mapwrap{position:relative;height:calc(100dvh - 54px - env(safe-area-inset-top));background:var(--field);isolation:isolate;overflow:hidden}
-#lmap{position:absolute;inset:0;z-index:1}
+#lmap{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:1} /* 네이버 지도가 칸을 position:relative로 바꿔 높이 0이 되는 문제 방지 */
 /* 네이버 지도: 전역 img{max-width:100%} 규칙이 지도 조각(타일)을 폭 0으로 만들어 지도가 안 보이는 문제 방지 */
 #lmap img{max-width:none!important;max-height:none!important}
 .mapover{position:absolute;left:0;right:0;top:0;z-index:5;padding:8px 12px 0;pointer-events:none}
