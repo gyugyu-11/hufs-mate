@@ -1443,7 +1443,7 @@ function pinIcon(f,on,dim){return window.L.divIcon({className:'lpin-wrap',iconSi
 function coordJSON(){return JSON.stringify(Object.fromEntries(FAC.map(f=>[f.id,[+f.lat.toFixed(6),+f.lng.toFixed(6)]])),null,1)}
 
 /* ---- NAVER Maps (NCP) : primary map; falls back to Leaflet if key missing or auth fails ---- */
-const NCP_KEY_ID='';   // ← NCP Maps Client ID (Key ID). 공개돼도 되는 값. Client Secret은 넣지 말 것.
+const NCP_KEY_ID='li7fm7mrv5';   // ← NCP Maps Client ID (Key ID). 공개돼도 되는 값. Client Secret은 넣지 말 것.
 let NAVER_TRY=false;
 function initLMap(){
   if(lmap||NAVER_TRY)return;
