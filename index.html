@@ -1638,7 +1638,7 @@ Object.assign(T.zh,{e_rate:'请求过多，请稍后再试。',e_net:'无法连�
 Object.assign(T.vi,{e_rate:'Quá nhiều yêu cầu. Vui lòng thử lại sau.',e_net:'Không kết nối được máy chủ. Hãy kiểm tra mạng.',sbSent:'Hãy kiểm tra hộp thư (cả thư rác) để lấy mã.',already:'Tài khoản đã tồn tại nên bạn đã được đăng nhập.'});
 const sbMail=id=>id.toLowerCase()+'@hufs.ac.kr';
 const sbErr=e=>{const m=String(e&&(e.message||e.msg||e.error_description||e)||'');const st=e&&e.status;
-  if(st===429||/rate|too many|seconds/i.test(m))return L('e_rate');if(/fetch|network|Failed/i.test(m))return L('e_net');return null};
+  if(st===429||/rate|too many|seconds/i.test(m))return L('e_rate');if(/failed to fetch|networkerror|load failed|network request failed/i.test(m))return L('e_net');return null};
 function sbPick(){return{saved:S.saved,todos:S.todos,events:S.events,memo:S.memo}}
 function sbPush(){if(!SB||!SBU)return;clearTimeout(SBsync);SBsync=setTimeout(async()=>{try{const{error}=await SB.from('user_data').upsert({id:SBU.id,data:sbPick(),updated_at:new Date().toISOString()});if(error)console.warn(error)}catch(e){console.warn(e)}},600)}
 async function sbEnter(user,profile){
@@ -1668,7 +1668,7 @@ async function sbSubmit(){
   if(step===1){if(!/^[A-Za-z0-9._-]{2,40}$/.test(idRaw))return err(L('e_mail'));
     mailId=idRaw;
     const{error}=await SB.auth.signInWithOtp({email:sbMail(idRaw),options:{shouldCreateUser:mode==='signup'}});
-    if(error){const m=sbErr(error);if(m)return err(m);if(mode==='signup')return err(L('e_mail'))} // reset: 없는 계정이어도 같은 화면(계정 존재 여부 노출 방지)
+    if(error){const m=sbErr(error);if(m)return err(m);if(mode==='signup'){console.warn(error);return err(/HUFS_EMAIL_ONLY|saving new user/i.test(error.message||'')?L('e_mail'):L('e_srv')+' ['+(error.status||'')+'] '+(error.message||''))}} // reset: 없는 계정이어도 같은 화면(계정 존재 여부 노출 방지)
     sendCode();code='SB';setMode(mode,2);return err('')}
   if(step===2){if(!code)return err(L('expired'));if(tries>=5)return err(L('e_lock'));
     const tok=$('#lCode').value.trim();
@@ -1683,12 +1683,12 @@ async function sbSubmit(){
   if(p1!==p2)return err(L('e_pw2'));
   if(mode==='signup'&&!$('#lAgree').checked)return err(L('e_agree'));
   const{data:ud,error:ue}=await SB.auth.getUser();if(ue||!ud.user){setMode(mode,1);return err(L('expired'))}
-  if(mode==='signup'){
+  const{error:we}=await SB.auth.updateUser({password:p1});
+  if(we&&!/same|different from the old/i.test(we.message||'')){console.warn(we);return err(sbErr(we)||(/weak|password/i.test(we.message||'')?L('e_pw'):L('e_srv')+' ['+(we.status||'')+'] '+(we.message||'')))}
+  if(mode==='signup'&&!(await sbProfile(ud.user.id))){
     const RMAP={intl:'intl',ex:'exchange',kr:'korean'};
     const{error:pe}=await SB.from('profiles').insert({id:ud.user.id,nickname:nick,role:RMAP[$('#lRole').value]||'other',lang:S.lang});
     if(pe){console.warn(pe);return err(pe.code==='23505'?L('e_nicktaken'):(sbErr(pe)||L('e_srv')+' ['+(pe.code||'')+'] '+(pe.message||'')))}}
-  const{error:we}=await SB.auth.updateUser({password:p1});
-  if(we&&!/same|different from the old/i.test(we.message||''))return err(sbErr(we)||L('e_pw'));
   const p=await sbProfile(ud.user.id);if(!p){mode='signup';setMode('signup',3);return err('')}
   $('#lPw1').value='';$('#lPw2').value='';const wasSignup=mode==='signup';mailId='';
   await sbEnter(ud.user,p);showLogin(false);afterAuth();
@@ -1696,6 +1696,10 @@ async function sbSubmit(){
   err('');
   }catch(e){console.warn(e);err(sbErr(e)||L('e_net'))}
 }
+async function sbResend(){$('#lErr').textContent='';$('#lCode').value='';if(!mailId){setMode(mode,1);return}
+  try{const{error}=await SB.auth.signInWithOtp({email:sbMail(mailId),options:{shouldCreateUser:mode==='signup'}});
+    if(error&&(sbErr(error)||mode==='signup')){$('#lErr').textContent=sbErr(error)||(L('e_srv')+' ['+(error.status||'')+'] '+(error.message||''));return}
+    sendCode();code='SB';tries=0;setMode(mode,2)}catch(e){$('#lErr').textContent=sbErr(e)||L('e_net')}}
 async function sbLogout(){try{await SB.auth.signOut()}catch(e){}SBU=null}
 async function sbDelete(){try{const{error}=await SB.rpc('delete_me');if(error)throw error;await sbLogout();return true}catch(e){console.warn(e);toast(sbErr(e)||L('e_net'));return false}}
 async function sbReviews(pid){if(!SB)return;try{const{data,error}=await SB.from('reviews').select('nickname,stars,body,created_at').eq('place_id',pid).order('created_at',{ascending:false}).limit(50);
@@ -1859,7 +1863,7 @@ document.addEventListener('click',e=>{
     case 'openLogin':showLogin(true,'login');break;
     case 'closeLogin':showLogin(false);break;
     case 'guest':save();showLogin(false);drawWho();break;
-    case 'resend':if(SB){$('#lCode').value='';step=1;$('#lMail').value=mailId;sbSubmit();break}if(code!=='__none__')sendCode();setMode(mode,2);break;
+    case 'resend':if(SB){sbResend();break}if(code!=='__none__')sendCode();setMode(mode,2);break;
     case 'back1':clearInterval(tmr);code='';setMode(mode,1);break;
     case 'logout2':if(authed()){if(SB){sbLogout();S.users={}}save();S.auth=false;S.acct='';S.mailMasked='';clearUser();save();afterAuth();toast(L('loggedOut'))}break;
     case 'aiSum':S.memo=$('#memo').value;save();summarize();break;
