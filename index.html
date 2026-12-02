@@ -1446,19 +1446,23 @@ function coordJSON(){return JSON.stringify(Object.fromEntries(FAC.map(f=>[f.id,[
 
 /* ---- NAVER Maps (NCP) : primary map; falls back to Leaflet if key missing or auth fails ---- */
 const NCP_KEY_ID='li7fm7mrv5';   // ← NCP Maps Client ID (Key ID). 공개돼도 되는 값. Client Secret은 넣지 말 것.
-let NAVER_TRY=false;
+let NAVER_TRY=false,NAVER_FAIL=false;const MAPLOG=[];const mlog=m=>{MAPLOG.push(new Date().toTimeString().slice(0,8)+' '+m);if(MAPLOG.length>30)MAPLOG.shift();const d=document.getElementById('mapdbg');if(d)drawMapDbg()};
 function initLMap(){
   if(lmap||NAVER_TRY)return;
   if(!NCP_KEY_ID){initLeaflet();return}
   NAVER_TRY=true;
-  window.navermap_authFailure=()=>{console.warn('NAVER Maps auth failed');useLeafletInstead()};
+  window.navermap_authFailure=()=>{NAVER_FAIL=true;mlog('NAVER 인증 실패 (Client ID·Web 서비스 URL·이용 신청 확인)');console.warn('NAVER Maps auth failed');if(!lmap||lmap._naver)useLeafletInstead()};
   const s=document.createElement('script');
   s.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(NCP_KEY_ID);
-  s.onload=()=>{try{initNaver()}catch(e){console.warn(e);useLeafletInstead()}};
-  s.onerror=useLeafletInstead;
+  s.onload=()=>{mlog('NAVER 스크립트 로드됨');if(NAVER_FAIL){mlog('인증 실패라 기본 지도 사용');if(!lmap)initLeaflet();return}try{initNaver();mlog('NAVER 지도 생성')}catch(e){mlog('NAVER 지도 오류: '+e.message);console.warn(e);useLeafletInstead()}};
+  s.onerror=()=>{mlog('NAVER 스크립트 로드 실패');useLeafletInstead()};
+  mlog('NAVER 스크립트 요청');
   document.head.appendChild(s);
 }
-function useLeafletInstead(){if(lmap&&lmap._naver){try{lmap._nmap.destroy()}catch(e){}}lmap=null;LAY={};for(const k in MK)delete MK[k];const el=$('#lmap');el.innerHTML='';el.className='';initLeaflet();setTimeout(()=>lmap&&lmap.invalidateSize&&lmap.invalidateSize(),60)}
+function useLeafletInstead(){mlog('기본 지도(Esri/OSM)로 전환');if(lmap&&lmap._naver){try{lmap._nmap.destroy()}catch(e){}}lmap=null;LAY={};for(const k in MK)delete MK[k];const el=$('#lmap');el.innerHTML='';el.className='';initLeaflet();setTimeout(()=>lmap&&lmap.invalidateSize&&lmap.invalidateSize(),60)}
+function drawMapDbg(){const d=document.getElementById('mapdbg');if(!d)return;const el=$('#lmap');const imgs=[...el.querySelectorAll('img')];const vis=imgs.filter(i=>i.getBoundingClientRect().width>0&&i.complete&&i.naturalWidth>0).length;
+  d.textContent=['[지도 진단]','key: '+(NCP_KEY_ID?NCP_KEY_ID.slice(0,4)+'…':'없음'),'naver: '+(window.naver&&window.naver.maps?'로드됨':'없음')+' / 인증실패: '+NAVER_FAIL,'현재 지도: '+(lmap?(lmap._naver?'NAVER':'Leaflet'):'없음'),'지도 칸 크기: '+el.clientWidth+'×'+el.clientHeight,'이미지 '+imgs.length+'개 / 보이는 것 '+vis+'개','주소: '+location.origin,...MAPLOG].join('\n')}
+if(/[?&]debug/.test(location.search)){window.addEventListener('error',e=>mlog('JS 오류: '+e.message));document.addEventListener('DOMContentLoaded',()=>{});setTimeout(()=>{const d=document.createElement('pre');d.id='mapdbg';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:rgba(0,0,0,.82);color:#9f9;font:11px/1.45 monospace;padding:8px;border-radius:8px;white-space:pre-wrap;max-height:45vh;overflow:auto;pointer-events:none';document.body.appendChild(d);setInterval(drawMapDbg,1000)},300)}
 function initNaver(){
   const N=window.naver.maps;
   const nmap=new N.Map('lmap',{zoom:17,mapTypeControl:false,scaleControl:false,mapDataControl:false,zoomControl:false,logoControlOptions:{position:N.Position.BOTTOM_LEFT}});
