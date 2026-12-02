@@ -864,6 +864,8 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.6}
 #v-map{padding:0}
 .mapwrap{position:relative;height:calc(100dvh - 54px - env(safe-area-inset-top));background:var(--field);isolation:isolate;overflow:hidden}
 #lmap{position:absolute;inset:0;z-index:1}
+/* 네이버 지도: 전역 img{max-width:100%} 규칙이 지도 조각(타일)을 폭 0으로 만들어 지도가 안 보이는 문제 방지 */
+#lmap img{max-width:none!important;max-height:none!important}
 .mapover{position:absolute;left:0;right:0;top:0;z-index:5;padding:8px 12px 0;pointer-events:none}
 .mapover>*{pointer-events:auto}
 .mapover .search{margin:0;box-shadow:0 4px 16px rgba(20,58,86,.15)}
@@ -1462,8 +1464,9 @@ function initNaver(){
   const nmap=new N.Map('lmap',{zoom:17,mapTypeControl:false,scaleControl:false,mapDataControl:false,zoomControl:false,logoControlOptions:{position:N.Position.BOTTOM_LEFT}});
   const bounds=new N.LatLngBounds(new N.LatLng(Math.min(...FAC.map(f=>f.lat)),Math.min(...FAC.map(f=>f.lng))),new N.LatLng(Math.max(...FAC.map(f=>f.lat)),Math.max(...FAC.map(f=>f.lng))));
   nmap.fitBounds(bounds,{top:110,right:30,bottom:220,left:30});
+  setTimeout(()=>{lmap&&lmap.invalidateSize();nmap.fitBounds(bounds,{top:110,right:30,bottom:220,left:30})},120);
   lmap={_naver:true,_nmap:nmap,
-    invalidateSize(){N.Event.trigger(nmap,'resize')},
+    invalidateSize(){const el=$('#lmap');if(el.clientWidth&&el.clientHeight)nmap.setSize(new N.Size(el.clientWidth,el.clientHeight))},
     panTo(ll){nmap.panTo(new N.LatLng(ll[0],ll[1]))},
     setView(ll,z){nmap.setCenter(new N.LatLng(ll[0],ll[1]));nmap.setZoom(Math.min(z,19))},
     removeLayer(){},hasLayer(){return true}};
