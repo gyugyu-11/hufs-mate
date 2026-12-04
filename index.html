@@ -787,7 +787,6 @@ svg.i{width:20px;height:20px;flex:none}
 .tipc .pl svg{width:14px;height:14px}
 .tipc p{font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
 .tipc .rvtrm{margin:-2px 0 0;font-size:11.5px}.tipc .rvtrm .rvlink{font-size:11.5px;padding:2px 0}.tipc small{margin-top:auto;font-size:11.5px;color:var(--mute);display:flex;justify-content:space-between}
-.stars{color:#f2a516;letter-spacing:.5px;font-size:11.5px}
 .rows{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
 .rowi{display:flex;align-items:center;gap:12px;padding:12px 14px;width:100%;text-align:left;border-bottom:1px solid var(--line)}
 .rowi:last-child{border-bottom:0}
@@ -1211,6 +1210,44 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
 .booBox .msgs{flex:1;min-height:0;overflow-y:auto;padding:8px 16px}
 .booBox .booIntro{flex:none}
 .booBox .chatdock{flex:none}
+
+/* ===== 학생들의 이용 팁 & 후기 ===== */
+.tph{margin-top:22px}.tph small{font-size:13px;color:var(--mute);font-weight:700;margin-left:2px}
+.tpk{display:inline-block;font-size:11px;font-weight:800;line-height:1.2;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.tpk-review{background:var(--sky);color:var(--navy)}
+.tpk-tip{background:#fff1e2;color:#8a4b0a}
+.tp .top2{position:relative}
+.tpmw{margin-left:auto;position:relative;display:inline-flex}
+.tpm{border:0;background:none;font-size:18px;line-height:1;color:var(--mute);padding:2px 8px 6px;border-radius:8px;cursor:pointer;letter-spacing:1px}
+.tpm[aria-expanded=true]{background:var(--sky);color:var(--navy)}
+.tpmenu{position:absolute;right:0;top:28px;z-index:6;background:var(--card);border-radius:12px;box-shadow:0 8px 24px rgba(20,58,86,.2);display:flex;flex-direction:column;min-width:128px;padding:4px;border:1px solid var(--line)}
+.tpmenu button{text-align:left;border:0;background:none;padding:10px 12px;font:600 13.5px/1.3 inherit;color:var(--ink);border-radius:8px;white-space:nowrap;cursor:pointer}
+.tpmenu button:hover{background:var(--sky)}
+.tpmenu button.danger{color:#c0392b}
+.tpa{display:flex;gap:14px;flex-wrap:wrap;margin-top:2px}
+.tpa .rvlink{font-size:12.5px}
+.tprt{font-weight:700}
+.tpdel{color:var(--mute);font-size:13.5px;margin:2px 0;font-style:italic}
+.tpreps{margin:6px 0 2px 6px;padding-left:12px;border-left:2px solid var(--line)}
+.tpr{padding:7px 0}
+.tpr .top2{font-size:12px}
+.tpr p{font-size:13.5px}
+.tpto{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-top:2px}
+.tpld{display:block;font-size:12.5px;color:var(--mute);padding:6px 0}
+.tprf{margin-top:8px}
+.tpchip{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:var(--navy);background:var(--sky);border-radius:10px;padding:4px 4px 4px 10px;margin-bottom:6px}
+.tpseg{display:flex;gap:6px;margin-bottom:8px}
+.tpseg button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 8px;font:700 13.5px/1.3 inherit;color:var(--mute);cursor:pointer}
+.tpseg button[aria-checked=true]{border-color:var(--navy);color:var(--navy);background:var(--sky)}
+.tpall{margin:10px 0 4px}
+.tpfull h1{margin:2px 0 10px}
+.tpplace{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:13px;font-weight:800;color:var(--g)}
+.tpplace svg{width:15px;height:15px}
+.tpchips{margin-top:14px}
+.tplist{margin-top:4px}
+.tipempty{align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:13px;text-decoration:none}
+.tipempty img{width:72px}
+.tipc small .tpk{font-size:10.5px;padding:2px 6px}
 
 /* ===== 한국어 학습 메뉴 + Boo 맞춤 추천 테스트 ===== */
 /* ===== 한국어 학습 메뉴 (km-) — 기존 앱과 충돌하지 않게 km- 로 시작 ===== */
@@ -3916,12 +3953,12 @@ const HUFS='https://www.hufs.ac.kr',LIB='https://library.hufs.ac.kr',TOPIK='http
 /* ---- information table: every row has source, last check, cycle, owner ---- */
 const FAC=[
 {id:'f2',n:'0',type:'life',x:420,y:300,w:115,h:70,name:{ko:'본관',en:'Main Hall',zh:'本馆'},desc:{ko:'학사·행정 부서가 모여 있는 오래된 건물입니다.',en:'Older building with academic and administrative offices.',zh:'学务、行政部门所在的老楼。'},how:{ko:'서류 업무는 담당 부서와 운영 시간을 공식 홈페이지에서 먼저 확인하고 방문하세요.',en:'Check which office handles your paperwork and its hours on the official site before you go.',zh:'办理文件前，先在官网确认负责部门和办公时间。'},src:'official',link:HUFS,chk:'2026-06-10',cy:'sem',owner:'주문려',kw:'행정 서류 office document 行政 文件',rv:[]},
-{id:'f3',n:'9',type:'study',x:250,y:150,w:155,h:95,name:{ko:'도서관',en:'Library',zh:'图书馆'},desc:{ko:'열람실, 그룹 스터디룸, 프린터가 있는 공부 공간입니다.',en:'Reading rooms, group study rooms and printers.',zh:'有阅览室、小组学习室和打印机。'},how:{ko:'모바일 학생증으로 출입해요. 그룹 스터디룸은 도서관 홈페이지에서 예약합니다. 프린터는 학생증 충전 후 사용해요.',en:'Enter with your mobile student ID. Book group rooms on the library website. Top up your card to print.',zh:'用手机学生证进入。小组学习室在图书馆网站预约。打印需先给学生证充值。'},src:'official',link:LIB,chk:'2026-11-20',cy:'sem',owner:'주문려',kw:'프린터 printer 打印 máy in 공부 study 学习 học yên tĩnh 조용 quiet 安静 스터디룸',rv:[{nick:'小周',d:'2026-11-02',s:5,t:'3楼靠窗的位置很安静，考试期间要早点来。'},{nick:'Mina',d:'2026-10-20',s:4,t:'시험 기간에는 오전 9시 전에 자리가 다 차요.'},{nick:'old_kim',d:'2025-04-11',s:3,t:'프린터가 1층에만 있어요.'}]},
-{id:'f4',n:'4',type:'food',x:760,y:130,w:150,h:85,name:{ko:'학생회관',en:'Student Union',zh:'学生会馆'},desc:{ko:'학생식당, 편의점, 동아리방이 모여 있습니다.',en:'Student cafeteria, convenience store and club rooms.',zh:'有学生食堂、便利店和社团活动室。'},how:{ko:'식당 메뉴는 매일 바뀌어서 Mate에 적지 않아요. HUFS 모바일 앱에서 오늘 메뉴를 확인하세요.',en:'Menus change daily, so we don\'t copy them. Check today\'s menu in the HUFS mobile app.',zh:'食堂菜单每天变化，这里不写。请在 HUFS 手机应用查看今日菜单。'},src:'official',link:HUFS,chk:'2026-11-18',cy:'often',owner:'주문려',kw:'식당 cafeteria 食堂 căng tin ăn 밥 food 편의점 store 便利店 cửa hàng tiện lợi 동아리 club 社团',rv:[{nick:'Arim',d:'2026-11-12',s:4,t:'점심 12시는 줄이 길어요. 11시 40분쯤 가면 금방 먹어요.'},{nick:'Tom',d:'2026-10-08',s:5,t:'The convenience store has a microwave near the door.'}]},
-{id:'f5',n:'B',type:'study',x:430,y:410,w:230,h:60,ug:1,name:{ko:'미네르바 콤플렉스 (지하)',en:'Minerva Complex (underground)',zh:'密涅瓦综合区（地下）'},desc:{ko:'지하에 있는 강의실과 라운지 공간입니다.',en:'Underground lecture rooms and lounges.',zh:'位于地下的教室和休息区。'},how:{ko:'지상 건물에서 계단으로 내려가요. 처음엔 입구 찾기가 어려우니 수업 10분 전에 도착하세요.',en:'Go down the stairs from the buildings above. The entrance is hard to find at first; arrive 10 minutes early.',zh:'从地上建筑走楼梯下去。第一次很难找入口，建议提前 10 分钟到。'},src:'student',link:HUFS,chk:'2026-11-15',cy:'stable',owner:'주문려',kw:'라운지 lounge 休息 지하 underground 地下 공부 study 学习',rv:[{nick:'Zhai',d:'2026-11-05',s:4,t:'라운지 소파 자리에서 조별 회의하기 좋아요.'}]},
+{id:'f3',n:'9',type:'study',x:250,y:150,w:155,h:95,name:{ko:'도서관',en:'Library',zh:'图书馆'},desc:{ko:'열람실, 그룹 스터디룸, 프린터가 있는 공부 공간입니다.',en:'Reading rooms, group study rooms and printers.',zh:'有阅览室、小组学习室和打印机。'},how:{ko:'모바일 학생증으로 출입해요. 그룹 스터디룸은 도서관 홈페이지에서 예약합니다. 프린터는 학생증 충전 후 사용해요.',en:'Enter with your mobile student ID. Book group rooms on the library website. Top up your card to print.',zh:'用手机学生证进入。小组学习室在图书馆网站预约。打印需先给学生证充值。'},src:'official',link:LIB,chk:'2026-11-20',cy:'sem',owner:'주문려',kw:'프린터 printer 打印 máy in 공부 study 学习 học yên tĩnh 조용 quiet 安静 스터디룸',rv:[]},
+{id:'f4',n:'4',type:'food',x:760,y:130,w:150,h:85,name:{ko:'학생회관',en:'Student Union',zh:'学生会馆'},desc:{ko:'학생식당, 편의점, 동아리방이 모여 있습니다.',en:'Student cafeteria, convenience store and club rooms.',zh:'有学生食堂、便利店和社团活动室。'},how:{ko:'식당 메뉴는 매일 바뀌어서 Mate에 적지 않아요. HUFS 모바일 앱에서 오늘 메뉴를 확인하세요.',en:'Menus change daily, so we don\'t copy them. Check today\'s menu in the HUFS mobile app.',zh:'食堂菜单每天变化，这里不写。请在 HUFS 手机应用查看今日菜单。'},src:'official',link:HUFS,chk:'2026-11-18',cy:'often',owner:'주문려',kw:'식당 cafeteria 食堂 căng tin ăn 밥 food 편의점 store 便利店 cửa hàng tiện lợi 동아리 club 社团',rv:[]},
+{id:'f5',n:'B',type:'study',x:430,y:410,w:230,h:60,ug:1,name:{ko:'미네르바 콤플렉스 (지하)',en:'Minerva Complex (underground)',zh:'密涅瓦综合区（地下）'},desc:{ko:'지하에 있는 강의실과 라운지 공간입니다.',en:'Underground lecture rooms and lounges.',zh:'位于地下的教室和休息区。'},how:{ko:'지상 건물에서 계단으로 내려가요. 처음엔 입구 찾기가 어려우니 수업 10분 전에 도착하세요.',en:'Go down the stairs from the buildings above. The entrance is hard to find at first; arrive 10 minutes early.',zh:'从地上建筑走楼梯下去。第一次很难找入口，建议提前 10 分钟到。'},src:'student',link:HUFS,chk:'2026-11-15',cy:'stable',owner:'주문려',kw:'라운지 lounge 休息 지하 underground 地下 공부 study 学习',rv:[]},
 {id:'f6',n:'1',type:'class',x:120,y:330,w:135,h:85,name:{ko:'인문과학관',en:'Humanities Hall',zh:'人文科学馆'},desc:{ko:'인문계열 수업이 많이 열리는 강의동입니다.',en:'Many humanities classes are held here.',zh:'很多人文类课程在这里上课。'},how:{ko:'층마다 정수기가 있고, 1층 로비에 게시판이 있어요.',en:'Water dispensers on every floor; notice board in the lobby.',zh:'每层都有饮水机，一楼大厅有公告栏。'},src:'student',link:HUFS,chk:'2026-11-10',cy:'stable',owner:'주문려',kw:'강의실 classroom 教室',rv:[]},
 {id:'f7',n:'3',type:'class',x:265,y:440,w:135,h:85,name:{ko:'사회과학관',en:'Social Sciences Hall',zh:'社会科学馆'},desc:{ko:'사회과학 계열 강의실과 세미나실이 있습니다.',en:'Social science classrooms and seminar rooms.',zh:'有社会科学类教室和研讨室。'},how:{ko:'세미나실은 학과 사무실에 문의해 사용해요.',en:'Ask the department office to use a seminar room.',zh:'使用研讨室需向学科办公室咨询。'},src:'student',link:HUFS,chk:'2026-05-30',cy:'sem',owner:'주문려',kw:'세미나 seminar 研讨 강의실 classroom',rv:[]},
-{id:'f8',n:'C',type:'class',x:760,y:370,w:140,h:85,name:{ko:'사이버관',en:'Cyber Hall',zh:'网络馆'},desc:{ko:'컴퓨터 실습실이 있는 강의동입니다.',en:'Building with computer labs.',zh:'有电脑实习室的教学楼。'},how:{ko:'실습실 컴퓨터는 학교 계정으로 로그인해요. 일부 층에 학생용 프린터가 있어요.',en:'Log in to lab PCs with your school account. Some floors have student printers.',zh:'实习室电脑用学校账号登录。部分楼层有学生打印机。'},src:'student',link:HUFS,chk:'2026-11-01',cy:'often',owner:'주문려',kw:'프린터 printer 打印 máy in 컴퓨터 computer 电脑 máy tính',rv:[{nick:'Lin',d:'2026-11-09',s:5,t:'Printer on 2F is usually empty during lunch.'}]},
+{id:'f8',n:'C',type:'class',x:760,y:370,w:140,h:85,name:{ko:'사이버관',en:'Cyber Hall',zh:'网络馆'},desc:{ko:'컴퓨터 실습실이 있는 강의동입니다.',en:'Building with computer labs.',zh:'有电脑实习室的教学楼。'},how:{ko:'실습실 컴퓨터는 학교 계정으로 로그인해요. 일부 층에 학생용 프린터가 있어요.',en:'Log in to lab PCs with your school account. Some floors have student printers.',zh:'实习室电脑用学校账号登录。部分楼层有学生打印机。'},src:'student',link:HUFS,chk:'2026-11-01',cy:'often',owner:'주문려',kw:'프린터 printer 打印 máy in 컴퓨터 computer 电脑 máy tính',rv:[]},
 {id:'f9',n:'4',type:'life',x:810,y:510,w:150,h:70,name:{ko:'기숙사',en:'Dormitory',zh:'宿舍'},desc:{ko:'교내 기숙사입니다.',en:'On-campus dormitory.',zh:'校内宿舍。'},how:{ko:'입사 신청·규정은 자주 바뀌므로 공식 공지를 확인하세요.',en:'Application rules change often; follow the official notices.',zh:'入住申请和规定经常变化，请查看官方公告。'},src:'official',link:HUFS,chk:'2026-11-20',cy:'sem',owner:'주문려',kw:'기숙사 dorm 宿舍 생활',rv:[]},
 {id:'f10',n:'16',type:'life',x:90,y:115,w:120,h:70,zone:'sq',name:{ko:'미네르바 스퀘어',en:'Minerva Square',zh:'密涅瓦广场',vi:'Quảng trường Minerva'},desc:{ko:'계단식 야외 광장이에요. 축제·공연 같은 행사가 열리고, 평소엔 쉬어 가기 좋아요.',en:'A terraced outdoor plaza. Festivals and performances are held here, and it is a nice place to rest.',zh:'阶梯式户外广场。会举办庆典、演出等活动，平时也适合休息。'},how:{ko:'축제 기간에는 동아리 공연이 많아요. 바로 옆이 미네르바 콤플렉스(지하) 입구 쪽이에요.',en:'Lots of club performances during festivals. The Minerva Complex (underground) entrance is close by.',zh:'庆典期间有很多社团表演。旁边就是密涅瓦综合区（地下）入口附近。'},src:'official',link:HUFS,chk:'2026-12-03',cy:'stable',owner:'주문려',kw:'미네르바 스퀘어 minerva square 광장 plaza 广场 노천극장 축제 festival 庆典 행사 event 공연',rv:[]},
 {id:'f11',n:'17',type:'life',x:700,y:420,w:160,h:90,zone:'pitch',name:{ko:'대운동장',en:'Main Sports Field',zh:'大运动场',vi:'Sân vận động lớn'},desc:{ko:'축구장과 트랙이 있는 큰 운동장이에요. 체육 수업과 행사, 운동할 때 이용해요.',en:'The large field with a soccer pitch and track. Used for PE classes, events and exercise.',zh:'有足球场和跑道的大运动场，用于体育课、活动和运动。'},how:{ko:'수업·행사가 있을 때는 이용이 제한될 수 있어요. 이용 규칙은 학교 공지를 확인하세요.',en:'Use may be limited during classes or events. Check school notices for the rules.',zh:'上课或有活动时可能限制使用，规则请查看学校公告。'},src:'official',link:HUFS,chk:'2026-12-03',cy:'stable',owner:'주문려',kw:'대운동장 운동장 축구 트랙 체육 운동 ground field soccer track sports gym 运动场 操场 足球 跑步',rv:[]},
@@ -3967,7 +4004,6 @@ const ALL=()=>[...FAC,...GUIDE,...KOR];
 const byId=id=>ALL().find(r=>r.id===id);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
 const metaHTML=r=>`<div class="meta"><span>${esc(r.src==='official'?L('official'):r.src==='team'?L('src_team'):L('student'))}${r.by?' · '+esc(r.by):''}</span><span>${esc(L('checked'))} ${esc(fmt(r.chk))}</span>${r.link?`<a href="${esc(r.link)}" rel="noopener">${esc(L('view'))}</a>`:''}</div>`;
-const stars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
 const CATICO={team:'i-team',pres:'i-chart',prof:'i-mail',exam:'i-pen',admin:'i-flag',life:'i-chat',words:'i-book',study:'i-pen',talk:'i-chat',club:'i-team'};
 const KICO={class:'i-book',talk:'i-chat',topik:'i-chart',write:'i-pen'};
 
@@ -4082,17 +4118,136 @@ function drawMap(){
   syncMarkers(match);if(ON3D&&V3)V3.filter(true);
   $('#typeChips').innerHTML=['all',...TYPES].map(c=>`<button class="chip" data-t="${c}" aria-pressed="${c===fType}">${esc(c==='all'?L('all'):L('t_'+c))}</button>`).join('');
 }
-function drawDetail(){
+/* ===================== 학생들의 이용 팁 & 후기 (유형·답글·번역·⋯ 메뉴) =====================
+   서버: reviews(kind, deleted, reply_count) + review_replies (supabase_v4_student_tips.sql)
+   - 시설 정보 창: 최신 3개 미리보기 + 「전체 보기」(별도 화면, 10개씩 더 보기)
+   - 답글: 접어 두고 「답글 N개 보기」, 10개씩 더 보기, @닉네임 대상 표시
+   - 수정(본인·5분 안)·삭제(본인)·신고는 ⋯ 메뉴, 삭제는 한 번 더 눌러 확인
+   - 다른 학생의 답글이 달린 글을 지우면 서버가 「삭제된 글」로만 남김 */
+const TP={},TPR={};let TPFULL=null,TPMENU=null,TPEDIT=null,TPDEL=null,TPDELT=0,TPREPLY=null,TPKIND='review',MYRP=new Set(),TIPSOK=false,TIPSAT=0;
+const TPCOLS='id,place_id,nickname,kind,body,created_at,edited_at,deleted,reply_count',RPCOLS='id,review_id,nickname,reply_to_id,reply_to,body,created_at,edited_at';
+const tpRow=r=>({id:Number(r.id),pid:r.place_id,nick:r.nickname,kind:r.kind==='tip'?'tip':'review',t:r.body,d:String(r.created_at).slice(0,10),ts:Date.parse(r.created_at),ed:!!r.edited_at,del:!!r.deleted,rc:+r.reply_count||0});
+const rpRow=r=>({id:Number(r.id),post:Number(r.review_id),nick:r.nickname,to:r.reply_to||'',t:r.body,d:String(r.created_at).slice(0,10),ts:Date.parse(r.created_at),ed:!!r.edited_at});
+function tpKeep(){const o={};document.querySelectorAll('textarea[id^="tp"]').forEach(t=>{o[t.id]=[t.value,document.activeElement===t,t.selectionStart]});return o}
+function tpRestore(o){for(const id in o){const t=document.getElementById(id);if(!t)continue;t.value=o[id][0];if(o[id][1]){t.focus({preventScroll:true});try{t.setSelectionRange(o[id][2],o[id][2])}catch(e){}}}}
+function tpQ(pid,kind){let q=SB.from('reviews').select(TPCOLS).eq('place_id',pid);
+  q=kind&&kind!=='all'?q.eq('kind',kind).eq('deleted',false):q.or('deleted.eq.false,reply_count.gt.0');
+  return q.order('created_at',{ascending:false}).order('id',{ascending:false})}
+async function tpLoad(pid){if(!SB)return;try{
+  const [a,b]=await Promise.all([tpQ(pid,'all').range(0,2),SB.rpc('review_stats',{p_places:[pid]})]);
+  if(a.error){console.warn(a.error);TP[pid]={pv:[],n:{posts:0},err:1}}
+  else{const s=(!b.error&&b.data&&b.data[0])||{posts:0,reviews:0,tips:0};TP[pid]={pv:(a.data||[]).map(tpRow),n:{posts:+s.posts||0,reviews:+s.reviews||0,tips:+s.tips||0}}}
+  if(selF===pid)drawDetail()}catch(e){console.warn(e)}}
+async function tpMore(){const F=TPFULL;if(!F||F.loading||!F.more||!SB)return;F.loading=true;tpFullDraw();
+  try{const{data,error}=await tpQ(F.pid,F.kind).range(F.items.length,F.items.length+9);
+    if(error){console.warn(error);toast(sbErr(error)||L('e_net'))}
+    else{const rows=(data||[]).map(tpRow);rows.forEach(r=>{if(!F.items.some(x=>x.id===r.id))F.items.push(r)});F.more=rows.length===10}}catch(e){toast(L('e_net'))}
+  F.loading=false;tpFullDraw()}
+async function tpReload(pid){if(!SB)return;await tpLoad(pid);if(TPFULL&&TPFULL.pid===pid){TPFULL.items=[];TPFULL.more=true;await tpMore()}tipsLoad(true)}
+async function tpReps(id){if(!SB)return;const R=TPR[id]||(TPR[id]={items:[],more:true,open:true,loading:false,last:0});if(R.loading||!R.more)return;R.loading=true;tpRedraw();
+  try{const{data,error}=await SB.from('review_replies').select(RPCOLS).eq('review_id',id).gt('id',R.last).order('id',{ascending:true}).limit(10);
+    if(error){console.warn(error);toast(sbErr(error)||L('e_net'))}
+    else{const rows=(data||[]).map(rpRow);rows.forEach(r=>{R.last=Math.max(R.last,r.id);if(!R.items.some(x=>x.id===r.id))R.items.push(r)});R.items.sort((a,b)=>a.id-b.id);R.more=rows.length===10}}catch(e){toast(L('e_net'))}
+  R.loading=false;tpRedraw()}
+function tpEach(id,fn){Object.values(TP).forEach(o=>(o.pv||[]).forEach(p=>{if(p.id===id)fn(p)}));if(TPFULL)TPFULL.items.forEach(p=>{if(p.id===id)fn(p)})}
+function tpFind(id){let r=null;tpEach(id,p=>{r=r||p});return r}
+function tpRedraw(){drawDetail();tpFullDraw()}
+function tpMenu(t,id,mine,ts){const k=t+id;if(!SB)return '';
+  const items=mine?(Date.now()-(ts||0)<RV_WIN?`<button type="button" role="menuitem" data-tpedit="${k}">${esc(L('rv_edit'))}</button>`:'')+`<button type="button" role="menuitem" class="${TPDEL===k?'danger':''}" data-tpdel="${k}">${esc(TPDEL===k?L('rv_delq'):L('rv_del'))}</button>`
+    :`<button type="button" role="menuitem" data-tpreport="${k}">${esc(L('tp_report'))}</button>`;
+  return `<span class="tpmw"><button type="button" class="tpm" data-tpmenu="${k}" aria-label="${esc(L('tp_menu'))}" aria-haspopup="menu" aria-expanded="${TPMENU===k}">⋯</button>${TPMENU===k?`<span class="tpmenu" role="menu">${items}</span>`:''}</span>`}
+function tpEditForm(t,id,text,sc){return `<form class="rform" data-tpef="${t}${id}" style="margin-top:4px"><textarea class="inp" id="tpET_${sc}_${t}${id}" maxlength="300" style="min-height:70px">${esc(text)}</textarea><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost sm" type="button" data-tpecancel="1">${esc(L('rv_cancel'))}</button><button class="btn sm">${esc(L('rv_save'))}</button></div></form>`}
+function tpReply(r,sc){const mine=authed()&&MYRP.has(r.id);
+  if(mine&&TPEDIT==='r'+r.id)return `<div class="tpr">${tpEditForm('r',r.id,r.t,sc)}</div>`;
+  return `<div class="tpr"><div class="top2"><strong>${esc(r.nick)}</strong><span>${esc(fmt(r.d))}</span>${r.ed?`<span class="rved">· ${esc(L('rv_edited'))}</span>`:''}${tpMenu('r',r.id,mine,r.ts)}</div>${r.to?`<span class="tpto">@${esc(r.to)}</span>`:''}${trHTML(r.t)}<div class="tpa"><button type="button" class="rvlink" data-tpreply="${r.post}" data-tpto="${r.id}">${esc(L('tp_reply'))}</button></div></div>`}
+function tpReplyForm(p,sc){const R=TPR[p.id],to=TPREPLY.to&&R?R.items.find(x=>x.id===TPREPLY.to):null;
+  return `<form class="rform tprf" data-tprf="${p.id}"><div class="tpchip"><span>${esc(to?L('tp_to').replace('{n}',to.nick):L('tp_reply'))}</span><button type="button" class="rvlink" data-tprcancel="1" aria-label="${esc(L('rv_cancel'))}">✕</button></div><textarea class="inp" id="tpRT_${sc}_${p.id}" maxlength="300" placeholder="${esc(L('tp_rph'))}" style="min-height:64px"></textarea><div class="row" style="justify-content:flex-end"><button class="btn sm">${esc(L('post'))}</button></div></form>`}
+function tpPost(p,sc){const R=TPR[p.id],mine=authed()&&!p.del&&MYRV.has(p.id);let h;
+  if(p.del)h=`<p class="tpdel">${esc(L('tp_deleted'))}</p>`;
+  else if(mine&&TPEDIT==='p'+p.id)h=`<div class="top2"><span class="tpk tpk-${p.kind}">${esc(L('tp_k_'+p.kind))}</span><strong>${esc(p.nick)}</strong></div>`+tpEditForm('p',p.id,p.t,sc);
+  else h=`<div class="top2"><span class="tpk tpk-${p.kind}">${esc(L('tp_k_'+p.kind))}</span><strong>${esc(p.nick)}</strong><span class="vbadge">✓ ${esc(L('vbadge'))}</span><span>${esc(fmt(p.d))}</span>${p.ed?`<span class="rved">· ${esc(L('rv_edited'))}</span>`:''}${tpMenu('p',p.id,mine,p.ts)}</div>${trHTML(p.t)}`;
+  const open=R&&R.open;
+  const acts=`<div class="tpa">${!p.del&&SB?`<button type="button" class="rvlink" data-tpreply="${p.id}">${esc(L('tp_reply'))}</button>`:''}${p.rc?`<button type="button" class="rvlink tprt" data-tprep="${p.id}" aria-expanded="${!!open}">${esc(open?L('tp_hide'):L('tp_replies').replace('{n}',p.rc))}</button>`:''}</div>`;
+  const reps=open?`<div class="tpreps">${R.items.map(r=>tpReply(r,sc)).join('')}${R.loading?`<small class="tpld">${esc(L('tp_loading'))}</small>`:R.more?`<button type="button" class="rvlink" data-tprmore="${p.id}">${esc(L('tp_rmore'))}</button>`:''}</div>`:'';
+  const form=TPREPLY&&TPREPLY.post===p.id&&authed()?tpReplyForm(p,sc):'';
+  return `<div class="rv tp${p.del?' del':''}" data-tpid="${p.id}">${h}${acts}${reps}${form}</div>`}
+function tpForm(sc){if(!SB)return '';return `<form class="rform tpf" data-tpf="${sc}"><div class="tpseg" role="radiogroup" aria-label="${esc(L('tp_kind'))}">${['review','tip'].map(k=>`<button type="button" role="radio" aria-checked="${TPKIND===k}" data-tpk="${k}">${esc(L('tp_k_'+k))}</button>`).join('')}</div><textarea class="inp" id="tpT_${sc}" maxlength="300" placeholder="${esc(L('tp_ph_'+TPKIND))}" style="min-height:80px"></textarea><div class="row" style="justify-content:flex-end"><button class="btn">${esc(L('post'))}</button></div><small class="rvhint">${esc(L('rv_hint'))}</small></form>`}
+const tpLock=()=>`<div class="lock"><p>${esc(L('lockT'))}</p><button class="btn" id="openLogin">${esc(L('lockB'))}</button></div>`;
+const tpEmpty=()=>`<div class="emptyboo"><img src="${IMG.empty}" alt=""><span>${esc(L('noRev'))}</span></div>`;
+function tpSection(f){if(SB&&!TP[f.id]){TP[f.id]={pv:[],n:null};tpLoad(f.id)}const o=TP[f.id]||{pv:[],n:{posts:0}};
+  const head=`<h3 class="tph">${esc(L('reviews'))}${o.n&&o.n.posts?` <small>${o.n.posts}</small>`:''}</h3>`;
+  const list=o.pv.length?o.pv.map(p=>tpPost(p,'d')).join(''):(o.n?tpEmpty():'');
+  const all=o.pv.length>=3?`<button type="button" class="btn ghost wide tpall" data-tpall="${f.id}">${esc(L('tp_all_n').replace('{n}',o.n?o.n.posts:''))}</button>`:'';
+  return `<div class="tpsec">${head}${list}${all}${authed()?tpForm('d'):tpLock()}</div>`}
+function tpOpenFull(pid){TPFULL={pid,kind:'all',items:[],more:true,loading:false};TPMENU=null;
+  $('#pushT').textContent=L('reviews');$('#pushAct').innerHTML='';$('#actbar').innerHTML='';$('#actbar').classList.remove('on');
+  $('#push').dataset.id='tips:'+pid;$('#push').dataset.panel='';$('#push').scrollTop=0;tpFullDraw(true);$('#push').classList.add('on');$('#push').setAttribute('aria-hidden','false');tpMore()}
+function tpFullDraw(force){const F=TPFULL,pu=$('#push');if(!F||pu.dataset.id!=='tips:'+F.pid||(!force&&!pu.classList.contains('on')))return;const f=FAC.find(x=>x.id===F.pid);if(!f)return;
+  const KEEP=tpKeep(),st=pu.scrollTop;$('#pushT').textContent=L('reviews');
+  const list=F.items.map(p=>tpPost(p,'f')).join('')||(!F.loading&&!F.more?tpEmpty():'');
+  $('#pushBody').innerHTML=`<div class="pbody tpfull"><p class="tpplace"><svg aria-hidden="true"><use href="#i-pin"/></svg>${esc(tr(f.name))}</p><h1>${esc(L('reviews'))}</h1>
+  ${authed()?tpForm('f'):tpLock()}
+  <div class="chips tpchips">${['all','review','tip'].map(k=>`<button type="button" class="chip" data-tpkind="${k}" aria-pressed="${F.kind===k}">${esc(L(k==='all'?'tp_all':'tp_k_'+k))}</button>`).join('')}</div>
+  <div class="tplist">${list}</div>${F.loading?`<p class="tpld">${esc(L('tp_loading'))}</p>`:F.more?`<button type="button" class="btn ghost wide" data-tpmore="1">${esc(L('tp_more'))}</button>`:''}</div>`;
+  pu.scrollTop=st;tpRestore(KEEP)}
+/* 홈 「학생들이 남긴 최근 팁」 — 이용 후기·이용 꿀팁 최신 6개 (삭제·숨김 글 제외) */
+async function tipsLoad(force){if(!SB){TIPS=[];TIPSOK=true;drawTips();return}if(!force&&Date.now()-TIPSAT<60000){drawTips();return}TIPSAT=Date.now();
+  try{const{data,error}=await SB.from('reviews').select('id,place_id,nickname,kind,body,created_at').eq('deleted',false).in('kind',['review','tip']).order('created_at',{ascending:false}).limit(6);
+    if(!error){TIPS=(data||[]).map(r=>({f:FAC.find(x=>x.id===r.place_id),t:r.body,nick:r.nickname,d:String(r.created_at).slice(0,10),kind:r.kind})).filter(x=>x.f);TIPSOK=true}else console.warn(error)}catch(e){}
+  drawTips()}
+/* 서버 처리 */
+const tpErr=e=>{const m=String(e&&(e.message||e.msg)||'');return /WINDOW/.test(m)?L('rv_late'):/REVIEW_CLOSED|BAD_REPLY/.test(m)?L('tp_closed'):(sbErr(e)||L('e_net'))};
+async function tpSubmit(sc,btn){const ta=$('#tpT_'+sc);if(!ta)return;const txt=ta.value.trim();if(!txt)return;if(!authed()){showLogin(true,'login');return}if(!SB)return;
+  const pid=sc==='f'&&TPFULL?TPFULL.pid:selF;btn.disabled=true;
+  try{const{error}=await SB.from('reviews').insert({place_id:pid,kind:TPKIND,body:txt});
+    if(error){toast(tpErr(error));return}ta.value='';toast(L('tp_posted'));await sbMine();await tpReload(pid)}catch(e){toast(L('e_net'))}finally{btn.disabled=false}}
+async function tpReplySubmit(post,btn,form){const ta=form.querySelector('textarea');const txt=ta.value.trim();if(!txt)return;if(!authed()){showLogin(true,'login');return}btn.disabled=true;
+  try{const{data,error}=await SB.from('review_replies').insert({review_id:post,reply_to_id:TPREPLY&&TPREPLY.to||null,body:txt}).select(RPCOLS);
+    if(error){toast(tpErr(error));return}
+    const r=rpRow(data[0]);MYRP.add(r.id);const R=TPR[post]||(TPR[post]={items:[],more:true,open:true,loading:false,last:0});
+    if(!R.items.some(x=>x.id===r.id))R.items.push(r);R.open=true;tpEach(post,p=>p.rc++);
+    document.querySelectorAll('textarea[id^="tpRT_"]').forEach(t=>t.value='');TPREPLY=null;toast(L('tp_rposted'));tpRedraw();
+    if(R.last===0&&R.more)tpReps(post);tipsLoad(true)}catch(e){toast(L('e_net'))}finally{btn.disabled=false}}
+async function tpEditSubmit(k,btn,form){const txt=form.querySelector('textarea').value.trim();if(!txt)return;const t=k[0],id=Number(k.slice(1));btn.disabled=true;
+  try{const{data,error}=await SB.from(t==='p'?'reviews':'review_replies').update({body:txt}).eq('id',id).select('id');
+    if(error){toast(tpErr(error));return}if(!data||!data.length){toast(L('rv_late'));TPEDIT=null;tpRedraw();return}
+    TPEDIT=null;toast(L('tp_saved'));
+    if(t==='p'){const p=tpFind(id);await tpReload(p?p.pid:selF)}
+    else{for(const R of Object.values(TPR)){const r=R.items.find(x=>x.id===id);if(r){r.t=txt;r.ed=true}}tpRedraw()}}catch(e){toast(L('e_net'))}finally{btn.disabled=false}}
+async function tpDelete(k){const t=k[0],id=Number(k.slice(1));
+  try{const{data,error}=await SB.from(t==='p'?'reviews':'review_replies').delete().eq('id',id).select('id');
+    if(error){toast(tpErr(error));return}
+    TPDEL=null;TPMENU=null;
+    if(t==='p'){const p=tpFind(id);MYRV.delete(id);delete TPR[id];toast(L('tp_pdeleted'));await tpReload(p?p.pid:selF)}
+    else{if(!data||!data.length){toast(L('e_net'));return}MYRP.delete(id);let post=null;
+      for(const [pk,R] of Object.entries(TPR)){const i=R.items.findIndex(x=>x.id===id);if(i>=0){R.items.splice(i,1);post=Number(pk)}}
+      if(post!=null)tpEach(post,p=>{p.rc=Math.max(0,p.rc-1)});toast(L('tp_rdeleted'));
+      const p=post!=null?tpFind(post):null;if(p&&p.del)await tpReload(p.pid);else tpRedraw()}}catch(e){toast(L('e_net'))}}
+document.addEventListener('submit',e=>{const f=e.target;if(!f.matches||!f.matches('[data-tpf],[data-tprf],[data-tpef]'))return;e.preventDefault();e.stopImmediatePropagation();
+  const b=f.querySelector('button:not([type=button])');if(b&&b.disabled)return;
+  if(f.dataset.tpf)tpSubmit(f.dataset.tpf,b);else if(f.dataset.tprf)tpReplySubmit(Number(f.dataset.tprf),b,f);else tpEditSubmit(f.dataset.tpef,b,f)},true);
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');const d=t?t.dataset:{};
+  if(TPMENU&&!e.target.closest('.tpmw')){TPMENU=null;TPDEL=null;tpRedraw()}
+  if(!t)return;
+  if(d.tpmenu){TPMENU=TPMENU===d.tpmenu?null:d.tpmenu;if(TPDEL&&TPDEL!==d.tpmenu)TPDEL=null;tpRedraw();return}
+  if(d.tpk){TPKIND=d.tpk;tpRedraw();return}
+  if(d.tpall){tpOpenFull(d.tpall);return}
+  if(d.tpmore){tpMore();return}
+  if(d.tpkind){if(TPFULL&&TPFULL.kind!==d.tpkind){TPFULL.kind=d.tpkind;TPFULL.items=[];TPFULL.more=true;tpFullDraw();tpMore()}return}
+  if(d.tprep){const id=Number(d.tprep),R=TPR[id];if(R){R.open=!R.open;tpRedraw();if(R.open&&!R.items.length)tpReps(id)}else tpReps(id);return}
+  if(d.tprmore){tpReps(Number(d.tprmore));return}
+  if(d.tpreply){if(!authed()){showLogin(true,'login');return}const post=Number(d.tpreply),to=d.tpto?Number(d.tpto):null;TPREPLY={post,to};TPEDIT=null;TPMENU=null;tpRedraw();
+    setTimeout(()=>{const box=[...document.querySelectorAll(`[data-tprf="${post}"] textarea`)].find(x=>x.offsetParent);if(box)box.focus({preventScroll:false})},40);return}
+  if(d.tprcancel){TPREPLY=null;tpRedraw();return}
+  if(d.tpedit){TPEDIT=d.tpedit;TPMENU=null;TPREPLY=null;tpRedraw();setTimeout(()=>{const x=[...document.querySelectorAll(`[data-tpef="${d.tpedit}"] textarea`)].find(x=>x.offsetParent);if(x){x.focus({preventScroll:true});x.setSelectionRange(x.value.length,x.value.length)}},30);return}
+  if(d.tpecancel){TPEDIT=null;tpRedraw();return}
+  if(d.tpdel){const k=d.tpdel;if(TPDEL===k){t.disabled=true;tpDelete(k)}else{TPDEL=k;tpRedraw();clearTimeout(TPDELT);TPDELT=setTimeout(()=>{if(TPDEL===k){TPDEL=null;tpRedraw()}},4000)}return}
+  if(d.tpreport){if(!authed()){showLogin(true,'login');return}const k=d.tpreport;sbReport((k[0]==='p'?'rv:':'rp:')+k.slice(1));S.reports.unshift({id:(k[0]==='p'?'rv:':'rp:')+k.slice(1),d:new Date().toISOString().slice(0,10)});save();TPMENU=null;tpRedraw();toast(L('reported'));return}
+});
+
+function drawDetail(){const KEEP=tpKeep();
   if(ON3D&&V3)V3.syncSel();const f=FAC.find(x=>x.id===selF);
   if(!f){$('#detail').innerHTML=`<div class="pickhint"><img src="${IMG.empty}" alt=""><b>${esc(L('pick_h'))}</b><span>${esc(L('pick_p'))}</span></div>`;return}
-  if(SB&&!RVC[f.id]){RVC[f.id]=[];sbReviews(f.id)}
-  const all=[...(SB?RVC[f.id]:(S.rv[f.id]||[])),...f.rv].sort((a,b)=>b.d.localeCompare(a.d));
-  const yr=new Date(TODAY.getTime()-365*864e5);
-  const fresh=all.filter(r=>new Date(r.d)>=yr),old=all.filter(r=>new Date(r.d)<yr);
-  const rvH=r=>{const mine=SB&&authed()&&r.id!=null&&MYRV.has(Number(r.id));
-    if(mine&&RVEDIT===r.id)return `<div class="rv"><form class="rform" data-rvform="${r.id}" style="margin-top:0"><textarea class="inp" id="rvET" maxlength="300" style="min-height:70px">${esc(r.t)}</textarea><div class="two"><select class="inp" id="rvES" aria-label="rating">${[5,4,3,2,1].map(n=>`<option value="${n}"${n===+r.s?' selected':''}>${stars(n)}</option>`).join('')}</select><button class="btn" data-rvsave="${r.id}" type="button">${esc(L('rv_save'))}</button></div><button class="rvlink" type="button" data-rvcancel="1">${esc(L('rv_cancel'))}</button></form></div>`;
-    const act=mine?`<span class="rvact">${Date.now()-(r.ts||0)<RV_WIN?`<button class="rvlink" data-rvedit="${r.id}">${esc(L('rv_edit'))}</button>`:''}<button class="rvlink${RVDEL===r.id?' danger':''}" data-rvdel="${r.id}">${esc(RVDEL===r.id?L('rv_delq'):L('rv_del'))}</button></span>`:'';
-    return `<div class="rv"><div class="top2"><strong>${esc(r.nick)}</strong><span class="vbadge">✓ ${esc(L('vbadge'))}</span><span class="stars">${stars(+r.s||0)}</span><span>${esc(fmt(r.d))}</span>${r.ed?`<span class="rved">· ${esc(L('rv_edited'))}</span>`:''}${act}</div>${trHTML(r.t)}</div>`};
   const sv=S.saved.includes(f.id);
   $('#detail').innerHTML=`<div class="chead"><span class="type">${esc(L('t_'+f.type))}</span><button class="rep" data-report="${f.id}" title="${esc(L('report'))}"><svg aria-hidden="true"><use href="#i-flag"/></svg>${esc(L('report'))}</button></div>
   <h3 style="font-size:26px;margin:10px 0 6px;color:var(--g)">${f.n!==''?f.n+'. ':''}${esc(tr(f.name))}</h3><p style="margin:0">${esc(tr(f.desc))}</p>
@@ -4100,11 +4255,7 @@ function drawDetail(){
   ${metaHTML(Object.assign({},f,{by:f.src==='student'?f.owner:''}))}
   <div class="navlinks"><a href="https://map.naver.com/p/search/${encodeURIComponent('한국외국어대학교 서울캠퍼스 '+f.name.ko)}" rel="noopener" target="_blank">${esc(L('m_naver'))}</a><a href="https://www.google.com/maps/search/?api=1&query=${f.lat.toFixed(6)},${f.lng.toFixed(6)}" rel="noopener" target="_blank">${esc(L('m_google'))}</a></div>
   <div class="row"><button class="btn ${sv?'':'ghost'}" data-save="${f.id}">${esc(sv?L('saved'):L('save'))}</button></div>
-  <h3 style="margin-top:22px">${esc(L('reviews'))}</h3>
-  ${fresh.length?fresh.map(rvH).join(''):`<div class="emptyboo"><img src="${IMG.empty}" alt=""><span>${esc(L('noRev'))}</span></div>`}
-  ${old.length?`<details><summary>${esc(L('oldRev'))} (${old.length})</summary>${old.map(rvH).join('')}</details>`:''}
-  ${authed()?'':`<div class="lock"><p>${esc(L('lockT'))}</p><button class="btn" id="openLogin">${esc(L('lockB'))}</button></div>`}${!authed()?'':`<form class="rform" id="rvF"><textarea class="inp" id="rvT" maxlength="300" placeholder="${esc(L('rev_ph'))}" style="min-height:80px"></textarea>
-  <div class="two"><select class="inp" id="rvS" aria-label="rating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select><button class="btn">${esc(L('post'))}</button></div>${SB?`<small class="rvhint">${esc(L('rv_hint'))}</small>`:''}</form>`}`;
+  ${tpSection(f)}`;tpRestore(KEEP);
 }
 
 function mask(text){let n=0;const rep=(re,tag)=>{text=text.replace(re,()=>{n++;return tag})};
@@ -4230,7 +4381,7 @@ async function loginSubmit(){
 const SB_URL='https://hwhqeefndqsvwzuevbtu.supabase.co';   // 예: https://abcdefgh.supabase.co
 const SB_KEY='sb_publishable_szYp19EC6SU-kFNzLIq2iA_fLshYhQ0';   // 예: sb_publishable_... 또는 eyJ... (anon public)
 const SB=(SB_URL&&SB_KEY&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'hufsmate-auth'}}):null;
-let SBU=null,SBsync=0;const RVC={};
+let SBU=null,SBsync=0;
 Object.assign(T.ko,{e_srv:'저장 중 문제가 생겼어요. 이 화면을 캡처해 운영진에게 알려주세요.'});Object.assign(T.en,{e_srv:'Something went wrong while saving. Please screenshot this and tell the team.'});Object.assign(T.zh,{e_srv:'保存时出现问题。请截图告诉运营团队。'});Object.assign(T.vi,{e_srv:'Đã xảy ra lỗi khi lưu. Hãy chụp màn hình và báo cho nhóm.'});
 Object.assign(T.ko,{e_rate:'요청이 너무 많아요. 잠시 후 다시 시도해 주세요.',e_net:'서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.',sbSent:'메일함(스팸함 포함)에서 인증번호를 확인하세요.',already:'이미 가입된 계정이라 바로 로그인했어요.'});
 Object.assign(T.en,{e_rate:'Too many requests. Please try again shortly.',e_net:'Could not reach the server. Check your connection.',sbSent:'Check your inbox (and spam folder) for the code.',already:'You already have an account, so we logged you in.'});
@@ -4301,12 +4452,8 @@ async function sbResend(){$('#lErr').textContent='';$('#lCode').value='';if(!mai
   try{const{error}=await SB.auth.signInWithOtp({email:sbMail(mailId),options:{shouldCreateUser:mode==='signup'}});
     if(error&&(sbErr(error)||mode==='signup')){$('#lErr').textContent=sbErr(error)||(L('e_srv')+' ['+(error.status||'')+'] '+(error.message||''));return}
     sendCode();code='SB';tries=0;setMode(mode,2)}catch(e){$('#lErr').textContent=sbErr(e)||L('e_net')}}
-async function sbLogout(){try{await SB.auth.signOut()}catch(e){}SBU=null;MYRV=new Set();RVEDIT=null;RVDEL=null}
+async function sbLogout(){try{await SB.auth.signOut()}catch(e){}SBU=null;MYRV=new Set();MYRP=new Set();TPEDIT=null;TPDEL=null;TPREPLY=null;TPMENU=null}
 async function sbDelete(){try{const{error}=await SB.rpc('delete_me');if(error)throw error;await sbLogout();return true}catch(e){console.warn(e);toast(sbErr(e)||L('e_net'));return false}}
-async function sbReviews(pid){if(!SB)return;try{const q=c=>SB.from('reviews').select(c).eq('place_id',pid).order('created_at',{ascending:false}).limit(50);let{data,error}=await q('id,nickname,stars,body,created_at,edited_at');
-  if(error){console.warn(error);({data,error}=await q('id,nickname,stars,body,created_at'))}
-  if(!error){RVC[pid]=(data||[]).map(r=>({id:r.id,nick:r.nickname,s:r.stars,t:r.body,d:String(r.created_at).slice(0,10),ts:Date.parse(r.created_at),ed:!!r.edited_at}));if(selF===pid)drawDetail()}}catch(e){}}
-async function sbPostReview(pid,stars,body){const{error}=await SB.from('reviews').insert({place_id:pid,stars,body});if(error){toast(sbErr(error)||L('e_net'));return false}await sbMine();await sbReviews(pid);return true}
 /* ---- 후기 번역 (서버 함수 translate → DeepL, 키는 서버에만) ---- */
 const TRS={},TRON=new Set(),TRING=new Set();let TRT=[];
 /* 후기 원문 언어 추정 — 확실하지 않으면 'other'로 두어 번역 버튼을 항상 보여 줌 */
@@ -4333,15 +4480,9 @@ Object.assign(T.ko,{tr_byc:'HyperCLOVA X 번역',tr_btn:'번역 보기',tr_orig:
 Object.assign(T.en,{tr_byc:'Translated by HyperCLOVA X',tr_btn:'See translation',tr_orig:'See original',tr_by:'Translated by DeepL',tr_ing:'Translating…',tr_login:'Log in to use translation.',tr_rate:'Too many translations. Try again in a minute.',tr_off:'Translation is being set up.',tr_fail:'Couldn\'t translate. Please try again later.'});
 Object.assign(T.zh,{tr_byc:'HyperCLOVA X 翻译',tr_btn:'查看翻译',tr_orig:'查看原文',tr_by:'DeepL 翻译',tr_ing:'翻译中…',tr_login:'登录后才能使用翻译。',tr_rate:'翻译请求过多，请 1 分钟后再试。',tr_off:'翻译功能准备中。',tr_fail:'翻译失败，请稍后再试。'});
 Object.assign(T.vi,{tr_byc:'Dịch bởi HyperCLOVA X',tr_btn:'Xem bản dịch',tr_orig:'Xem bản gốc',tr_by:'Dịch bởi DeepL',tr_ing:'Đang dịch…',tr_login:'Đăng nhập để dùng tính năng dịch.',tr_rate:'Quá nhiều yêu cầu dịch. Thử lại sau 1 phút.',tr_off:'Tính năng dịch đang được chuẩn bị.',tr_fail:'Không dịch được. Vui lòng thử lại sau.'});
-let MYRV=new Set(),RVEDIT=null,RVDEL=null,RVDELT=0;const RV_WIN=5*60*1000;
-async function sbMine(){if(!SB||!SBU){MYRV=new Set();return}try{const{data,error}=await SB.rpc('my_review_ids');if(!error)MYRV=new Set((data||[]).map(Number))}catch(e){}}
-async function sbEditReview(id,stars,body){try{const{data,error}=await SB.from('reviews').update({stars,body}).eq('id',id).select('id');
-  if(error){console.warn(error);toast(/WINDOW/.test(error.message||'')?L('rv_late'):(sbErr(error)||L('e_net')));return false}
-  if(!data||!data.length){toast(L('rv_late'));RVEDIT=null;await sbReviews(selF);return false}
-  RVEDIT=null;toast(L('rv_saved'));await sbReviews(selF);return true}catch(e){toast(sbErr(e)||L('e_net'));return false}}
-async function sbDelReview(id){try{const{data,error}=await SB.from('reviews').delete().eq('id',id).select('id');
-  if(error||!data||!data.length){console.warn(error);toast(sbErr(error)||L('e_net'));return false}
-  MYRV.delete(id);RVDEL=null;toast(L('rv_deleted'));await sbReviews(selF);return true}catch(e){toast(sbErr(e)||L('e_net'));return false}}
+let MYRV=new Set();const RV_WIN=5*60*1000;
+async function sbMine(){if(!SB||!SBU){MYRV=new Set();MYRP=new Set();return}try{const{data,error}=await SB.rpc('my_review_ids');if(!error)MYRV=new Set((data||[]).map(Number))}catch(e){}
+  try{const{data,error}=await SB.rpc('my_reply_ids');if(!error)MYRP=new Set((data||[]).map(Number))}catch(e){}}
 Object.assign(T.ko,{rv_edit:'수정',rv_del:'삭제',rv_delq:'정말 삭제할까요?',rv_save:'저장',rv_cancel:'취소',rv_edited:'수정됨',rv_late:'작성 후 5분이 지나 수정할 수 없어요. 삭제는 할 수 있어요.',rv_deleted:'후기를 삭제했어요',rv_saved:'후기를 수정했어요',rv_hint:'올린 뒤 5분 동안 수정할 수 있고, 삭제는 언제든 할 수 있어요.'});
 Object.assign(T.en,{rv_edit:'Edit',rv_del:'Delete',rv_delq:'Delete for sure?',rv_save:'Save',rv_cancel:'Cancel',rv_edited:'Edited',rv_late:'You can only edit within 5 minutes of posting. You can still delete it.',rv_deleted:'Review deleted',rv_saved:'Review updated',rv_hint:'You can edit for 5 minutes after posting and delete anytime.'});
 Object.assign(T.zh,{rv_edit:'修改',rv_del:'删除',rv_delq:'确定删除吗？',rv_save:'保存',rv_cancel:'取消',rv_edited:'已修改',rv_late:'发布 5 分钟后无法修改，但可以删除。',rv_deleted:'已删除评价',rv_saved:'已修改评价',rv_hint:'发布后 5 分钟内可以修改，随时可以删除。'});
@@ -4567,8 +4708,9 @@ function typewriter(){clearTimeout(twTimer);const el=$('#tw');if(!el)return;cons
     twTimer=setTimeout(step,del?28:70)};step()}
 let TIPS=[];
 function drawTips(){const el=$('#tipRow');if(!el)return;const sx=el.scrollLeft;
-  el.innerHTML=TIPS.map(x=>`<div class="tipc press" role="link" tabindex="0" data-f="${x.f.id}" data-gomap="1"><span class="pl"><svg><use href="#i-pin"/></svg>${esc(tr(x.f.name))}</span>${trHTML(x.t)}<small><span>${esc(x.nick)} · ${esc(fmt(x.d).slice(5))}</span><span class="stars">${'★'.repeat(+x.s||0)}</span></small></div>`).join('');el.scrollLeft=sx}
-function trRedraw(){drawDetail();drawTips()}
+  if(!TIPS.length){el.innerHTML=TIPSOK?`<a class="tipc tipempty press" href="#map"><img src="${IMG.empty}" alt=""><span>${esc(L('noRev'))}</span></a>`:'';return}
+  el.innerHTML=TIPS.map(x=>`<div class="tipc press" role="link" tabindex="0" data-f="${x.f.id}" data-gomap="1"><span class="pl"><svg><use href="#i-pin"/></svg>${esc(tr(x.f.name))}</span>${trHTML(x.t)}<small><span>${esc(x.nick)} · ${esc(fmt(x.d).slice(5))}</span><span class="tpk tpk-${x.kind}">${esc(L('tp_k_'+x.kind))}</span></small></div>`).join('');el.scrollLeft=sx}
+function trRedraw(){drawDetail();drawTips();tpFullDraw()}
 function drawHome(){
   const [gk,pose]=hourInfo();
   try{$('#hDate').textContent=new Intl.DateTimeFormat(LOCALE[S.lang]||S.lang,{month:'long',day:'numeric',weekday:'long'}).format(new Date())}catch(e){$('#hDate').textContent=fmt(new Date())}
@@ -4579,9 +4721,7 @@ function drawHome(){
     $('#todayBox').innerHTML=`<a class="todaycard press" href="#my" data-panel="todo" style="text-decoration:none;color:inherit"><div class="ring"><svg viewBox="0 0 58 58"><circle class="bgc" cx="29" cy="29" r="25"/><circle class="fg" cx="29" cy="29" r="25" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-d/n)}"/></svg><b>${d}/${t.length}</b></div><div style="flex:1;min-width:0"><h3>${esc(L('today'))}</h3><ul>${t.length?t.slice(0,3).map(x=>`<li class="${x.d?'done':''}"><i></i>${esc(x.t)}</li>`).join(''):`<li>${esc(L('noTodo'))}</li>`}</ul></div></a>`;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=$('#todayBox .fg');if(c)c.style.strokeDashoffset=c.dataset.off}))}
   else $('#todayBox').innerHTML=`<button class="logincard press" data-open="signup"><img src="${IMG.login}" alt=""><div><b>${esc(L('lc_t'))}</b><small>${esc(L('lc_s'))}</small></div><svg class="i arr"><use href="#i-chev"/></svg></button>`;
-  const yr=new Date(TODAY.getTime()-365*864e5);
-  const tips=FAC.flatMap(fc=>[...(S.rv[fc.id]||[]),...fc.rv].map(x=>({...x,f:fc}))).filter(x=>new Date(x.d)>=yr).sort((a,b)=>b.d.localeCompare(a.d));
-  TIPS=tips;drawTips();
+  tipsLoad();
   $('#recRows').innerHTML=['gp1','gw1','gt1'].map(id=>itemRow(GUIDE.find(g=>g.id===id))).join('');
 }
 function itemRow(r){const g=r.id[0]==='g';const ic=g?`<svg><use href="#${CATICO[r.cat]}"/></svg>`:`<svg><use href="#${KICO[r.goal]}"/></svg>`;
@@ -4670,13 +4810,14 @@ function afterAuth(){drawWho();drawHome();drawDetail();drawLearn();drawMy()}
 /* ---- language ---- */
 function drawLangs(){$('#langList').innerHTML=LANGS.map(x=>`<button data-setlang="${x.c}" aria-pressed="${x.c===S.lang}"><span lang="${HLANG[x.c]||x.c}">${esc(x.n)}</span><svg><use href="#i-check"/></svg></button>`).join('');$('#langCode').textContent=LCODE[S.lang]||S.lang.toUpperCase()}
 function NAVTX(){const N={"ko": ["실전 가이드", "한국어"], "en": ["Guide", "Korean"], "zh": ["校园指南", "韩语"], "zh-Hant": ["校園指南", "韓語"], "ja": ["ガイド", "韓国語"], "fr": ["Guide", "Coréen"], "vi": ["Cẩm nang", "Tiếng Hàn"], "ru": ["Гид", "Корейский"]},D={"ko": "외대 생활에 필요한 실용적인 정보와 상황별 한국어 표현을 확인해 보세요.", "en": "Find practical information for life at HUFS and Korean expressions for different situations.", "zh": "查看外大生活所需的实用信息和不同情境下的韩语表达。", "zh-Hant": "查看外大生活所需的實用資訊和不同情境下的韓語表達。", "ja": "外大での生活に役立つ実用的な情報と、場面別の韓国語表現をチェックしてみましょう。", "fr": "Découvrez des informations pratiques pour la vie à HUFS et des expressions coréennes adaptées à chaque situation.", "vi": "Xem thông tin thiết thực cho cuộc sống tại HUFS và các cách diễn đạt tiếng Hàn theo từng tình huống.", "ru": "Полезная информация для жизни в HUFS и корейские выражения для разных ситуаций."};for(const l in N){T[l]=T[l]||{};T[l].t_guide=N[l][0];T[l].t_kor=N[l][1];T[l].f2d=D[l]}}
-function applyLang(){FINAL_TX();NAVTX();
+function TPTX(){const D={"ko": {"reviews": "학생들의 이용 팁 & 후기", "tp_k_review": "이용 후기", "tp_k_tip": "이용 꿀팁", "tp_all": "전체", "tp_all_n": "전체 보기 ({n})", "tp_more": "더 보기", "tp_loading": "불러오는 중…", "tp_reply": "답글 달기", "tp_replies": "답글 {n}개 보기", "tp_hide": "답글 숨기기", "tp_rmore": "답글 더 보기", "tp_to": "@{n}에게 답글", "tp_rph": "답글을 적어 주세요 (다른 학생에게 보입니다)", "tp_ph_review": "이 장소를 이용해 본 경험을 적어 주세요 (다른 학생에게 보입니다)", "tp_ph_tip": "이 장소를 이용할 때 알아 두면 좋은 정보를 적어 주세요 (다른 학생에게 보입니다)", "tp_kind": "글 유형", "tp_deleted": "삭제된 글이에요", "noRev": "첫 이용 팁이나 후기를 남겨 주세요", "tp_menu": "더 보기 메뉴", "tp_report": "신고하기", "tp_posted": "글을 남겼어요", "tp_rposted": "답글을 남겼어요", "tp_pdeleted": "글을 삭제했어요", "tp_rdeleted": "답글을 삭제했어요", "tp_saved": "수정했어요", "tp_closed": "이 글에는 답글을 달 수 없어요", "lockT": "이용 팁·후기와 답글은 한국외대 메일로 인증한 재학생만 남길 수 있어요."}, "en": {"reviews": "Student tips & reviews", "tp_k_review": "Review", "tp_k_tip": "Tip", "tp_all": "All", "tp_all_n": "See all ({n})", "tp_more": "Load more", "tp_loading": "Loading…", "tp_reply": "Reply", "tp_replies": "View replies ({n})", "tp_hide": "Hide replies", "tp_rmore": "More replies", "tp_to": "Replying to @{n}", "tp_rph": "Write a reply (visible to other students)", "tp_ph_review": "Share your experience of using this place (visible to other students)", "tp_ph_tip": "Share something useful to know when using this place (visible to other students)", "tp_kind": "Post type", "tp_deleted": "This post was deleted", "noRev": "Leave the first tip or review", "tp_menu": "More options", "tp_report": "Report", "tp_posted": "Posted", "tp_rposted": "Reply posted", "tp_pdeleted": "Post deleted", "tp_rdeleted": "Reply deleted", "tp_saved": "Updated", "tp_closed": "You can't reply to this post", "lockT": "Only students verified with a HUFS email can post tips, reviews and replies."}, "zh": {"reviews": "同学们的使用小贴士与评价", "tp_k_review": "使用评价", "tp_k_tip": "实用小贴士", "tp_all": "全部", "tp_all_n": "查看全部（{n}）", "tp_more": "加载更多", "tp_loading": "加载中…", "tp_reply": "回复", "tp_replies": "查看 {n} 条回复", "tp_hide": "收起回复", "tp_rmore": "更多回复", "tp_to": "回复 @{n}", "tp_rph": "写下回复（其他同学可见）", "tp_ph_review": "分享你使用这里的经历（其他同学可见）", "tp_ph_tip": "写下使用这里时值得知道的信息（其他同学可见）", "tp_kind": "内容类型", "tp_deleted": "该内容已删除", "noRev": "来留下第一条小贴士或评价吧", "tp_menu": "更多选项", "tp_report": "举报", "tp_posted": "已发布", "tp_rposted": "已回复", "tp_pdeleted": "已删除", "tp_rdeleted": "已删除回复", "tp_saved": "已修改", "tp_closed": "这条内容不能回复", "lockT": "只有用外大邮箱认证的在校生才能发布小贴士、评价和回复。"}, "zh-Hant": {"reviews": "同學們的使用小技巧與評價", "tp_k_review": "使用評價", "tp_k_tip": "實用小技巧", "tp_all": "全部", "tp_all_n": "查看全部（{n}）", "tp_more": "載入更多", "tp_loading": "載入中…", "tp_reply": "回覆", "tp_replies": "查看 {n} 則回覆", "tp_hide": "收起回覆", "tp_rmore": "更多回覆", "tp_to": "回覆 @{n}", "tp_rph": "寫下回覆（其他同學看得到）", "tp_ph_review": "分享你使用這裡的經驗（其他同學看得到）", "tp_ph_tip": "寫下使用這裡時值得知道的資訊（其他同學看得到）", "tp_kind": "內容類型", "tp_deleted": "此內容已刪除", "noRev": "來留下第一則小技巧或評價吧", "tp_menu": "更多選項", "tp_report": "檢舉", "tp_posted": "已發布", "tp_rposted": "已回覆", "tp_pdeleted": "已刪除", "tp_rdeleted": "已刪除回覆", "tp_saved": "已修改", "tp_closed": "這則內容無法回覆", "lockT": "只有用外大信箱認證的在校生才能發布小技巧、評價和回覆。"}, "ja": {"reviews": "学生の利用のコツ & レビュー", "tp_k_review": "利用レビュー", "tp_k_tip": "お役立ちのコツ", "tp_all": "すべて", "tp_all_n": "すべて見る（{n}）", "tp_more": "もっと見る", "tp_loading": "読み込み中…", "tp_reply": "返信する", "tp_replies": "返信{n}件を見る", "tp_hide": "返信を閉じる", "tp_rmore": "返信をもっと見る", "tp_to": "@{n}さんに返信", "tp_rph": "返信を書いてください（他の学生にも表示されます）", "tp_ph_review": "この場所を利用した体験を書いてください（他の学生にも表示されます）", "tp_ph_tip": "この場所を使うときに知っておくと便利な情報を書いてください（他の学生にも表示されます）", "tp_kind": "投稿の種類", "tp_deleted": "削除された投稿です", "noRev": "最初のコツやレビューを書いてみましょう", "tp_menu": "その他のメニュー", "tp_report": "通報する", "tp_posted": "投稿しました", "tp_rposted": "返信しました", "tp_pdeleted": "投稿を削除しました", "tp_rdeleted": "返信を削除しました", "tp_saved": "修正しました", "tp_closed": "この投稿には返信できません", "lockT": "コツ・レビュー・返信は、HUFSのメールで認証した在学生だけが投稿できます。"}, "fr": {"reviews": "Astuces et avis des étudiants", "tp_k_review": "Avis", "tp_k_tip": "Astuce", "tp_all": "Tout", "tp_all_n": "Tout voir ({n})", "tp_more": "Voir plus", "tp_loading": "Chargement…", "tp_reply": "Répondre", "tp_replies": "Voir les réponses ({n})", "tp_hide": "Masquer les réponses", "tp_rmore": "Plus de réponses", "tp_to": "Réponse à @{n}", "tp_rph": "Écrivez une réponse (visible par les autres étudiants)", "tp_ph_review": "Partagez votre expérience de ce lieu (visible par les autres étudiants)", "tp_ph_tip": "Partagez une info utile pour ce lieu (visible par les autres étudiants)", "tp_kind": "Type de message", "tp_deleted": "Ce message a été supprimé", "noRev": "Laissez la première astuce ou le premier avis", "tp_menu": "Plus d’options", "tp_report": "Signaler", "tp_posted": "Publié", "tp_rposted": "Réponse publiée", "tp_pdeleted": "Message supprimé", "tp_rdeleted": "Réponse supprimée", "tp_saved": "Modifié", "tp_closed": "Impossible de répondre à ce message", "lockT": "Seuls les étudiants vérifiés avec une adresse HUFS peuvent publier des astuces, des avis et des réponses."}, "vi": {"reviews": "Mẹo & đánh giá của sinh viên", "tp_k_review": "Đánh giá", "tp_k_tip": "Mẹo hay", "tp_all": "Tất cả", "tp_all_n": "Xem tất cả ({n})", "tp_more": "Xem thêm", "tp_loading": "Đang tải…", "tp_reply": "Trả lời", "tp_replies": "Xem {n} trả lời", "tp_hide": "Ẩn trả lời", "tp_rmore": "Xem thêm trả lời", "tp_to": "Trả lời @{n}", "tp_rph": "Viết trả lời (sinh viên khác sẽ thấy)", "tp_ph_review": "Chia sẻ trải nghiệm khi sử dụng nơi này (sinh viên khác sẽ thấy)", "tp_ph_tip": "Chia sẻ thông tin hữu ích khi dùng nơi này (sinh viên khác sẽ thấy)", "tp_kind": "Loại bài viết", "tp_deleted": "Bài viết đã bị xóa", "noRev": "Hãy để lại mẹo hoặc đánh giá đầu tiên", "tp_menu": "Tùy chọn khác", "tp_report": "Báo cáo", "tp_posted": "Đã đăng", "tp_rposted": "Đã trả lời", "tp_pdeleted": "Đã xóa bài viết", "tp_rdeleted": "Đã xóa trả lời", "tp_saved": "Đã sửa", "tp_closed": "Không thể trả lời bài viết này", "lockT": "Chỉ sinh viên đã xác minh bằng email HUFS mới có thể đăng mẹo, đánh giá và trả lời."}, "ru": {"reviews": "Советы и отзывы студентов", "tp_k_review": "Отзыв", "tp_k_tip": "Совет", "tp_all": "Все", "tp_all_n": "Показать все ({n})", "tp_more": "Показать ещё", "tp_loading": "Загрузка…", "tp_reply": "Ответить", "tp_replies": "Ответы ({n})", "tp_hide": "Скрыть ответы", "tp_rmore": "Ещё ответы", "tp_to": "Ответ для @{n}", "tp_rph": "Напишите ответ (его увидят другие студенты)", "tp_ph_review": "Расскажите о своём опыте посещения (его увидят другие студенты)", "tp_ph_tip": "Поделитесь полезной информацией об этом месте (её увидят другие студенты)", "tp_kind": "Тип записи", "tp_deleted": "Запись удалена", "noRev": "Оставьте первый совет или отзыв", "tp_menu": "Ещё", "tp_report": "Пожаловаться", "tp_posted": "Опубликовано", "tp_rposted": "Ответ опубликован", "tp_pdeleted": "Запись удалена", "tp_rdeleted": "Ответ удалён", "tp_saved": "Изменено", "tp_closed": "На эту запись нельзя ответить", "lockT": "Публиковать советы, отзывы и ответы могут только студенты, подтвердившие почту HUFS."}};for(const l in D){T[l]=T[l]||{};Object.assign(T[l],D[l])}}
+function applyLang(){FINAL_TX();NAVTX();TPTX();
   if(!LANGS.some(x=>x.c===S.lang))S.lang='ko';document.documentElement.lang=HLANG[S.lang]||S.lang;
   if(typeof V3!=='undefined'&&V3)V3.relabel();document.querySelectorAll('[data-k-aria]').forEach(e=>e.setAttribute('aria-label',L(e.dataset.kAria)));document.querySelectorAll('[data-k]').forEach(e=>{const v=L(e.dataset.k);if(typeof v==='string')e.textContent=v});
   document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=L(e.dataset.ph));
   drawLangs();drawWho();drawHome();drawMap();drawDetail();drawLearn();drawMy();initAsk();typewriter();setTitle();
   if($('#login').classList.contains('on'))showLogin(true);
-  {const pid=$('#push').dataset.id;if($('#push').classList.contains('on')&&pid&&pid[0]==='g'){const st=$('#push').scrollTop;openItem(pid);$('#push').scrollTop=st}}
+  {const pid=$('#push').dataset.id;if($('#push').classList.contains('on')&&pid&&pid[0]==='g'){const st=$('#push').scrollTop;openItem(pid);$('#push').scrollTop=st}else if($('#push').classList.contains('on')&&pid&&pid.startsWith('tips:'))tpFullDraw()}
 }
 
 /* ---- routing + tab blob ---- */
@@ -4717,10 +4858,6 @@ document.addEventListener('click',e=>{
   if(d.gwords){closeItem();LSEG='guide';LCAT='words';$('#gq').value='';if(location.hash!=='#learn')location.hash='learn';drawLearn();return}
   if(d.rvtr!=null){const tx=TRT[+d.rvtr];if(tx!=null)sbTranslate(tx);return}
   if(d.rvorig!=null){const tx=TRT[+d.rvorig];if(tx!=null){TRON.delete(tx+'\u0001'+S.lang);trRedraw()}return}
-  if(d.rvedit){RVEDIT=Number(d.rvedit);RVDEL=null;drawDetail();setTimeout(()=>{const x=$('#rvET');if(x){x.focus({preventScroll:true});x.setSelectionRange(x.value.length,x.value.length)}},30);return}
-  if(d.rvcancel){RVEDIT=null;drawDetail();return}
-  if(d.rvsave){const b=$('#rvET').value.trim();if(!b)return;t.disabled=true;sbEditReview(Number(d.rvsave),+$('#rvES').value,b).finally(()=>{t.disabled=false});return}
-  if(d.rvdel){const id=Number(d.rvdel);if(RVDEL===id){t.disabled=true;sbDelReview(id)}else{RVDEL=id;RVEDIT=null;drawDetail();clearTimeout(RVDELT);RVDELT=setTimeout(()=>{if(RVDEL===id){RVDEL=null;drawDetail()}},4000)}return}
   if(d.av){if(!authed())return;S.av=d.av;save();drawAv();drawMy();setTimeout(()=>closeSheet('avSheet'),180);toast(L('av_ok'));return}
   if(d.setlang){S.lang=d.setlang;save();applyLang();closeSheet('langSheet');return}
   if(d.close){closeSheet(d.close);return}
@@ -4769,8 +4906,7 @@ document.addEventListener('click',e=>{
 document.querySelectorAll('.sheetov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){if(o.id==='login')showLogin(false);else o.classList.remove('on')}}));
 document.addEventListener('change',e=>{if(e.target.dataset.td!=null){S.todos[+e.target.dataset.td].d=e.target.checked;save();drawMy()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
-  if(f.id==='rvF'){const txt=$('#rvT').value.trim();if(!txt)return;if(!authed()){showLogin(true,'login');return}if(SB){const b=f.querySelector('button');b.disabled=true;sbPostReview(selF,+$('#rvS').value,txt).then(()=>{b.disabled=false});return}(S.rv[selF]=S.rv[selF]||[]).push({nick:S.nick,d:new Date().toISOString().slice(0,10),s:+$('#rvS').value,t:txt});save();drawDetail()}
-  else if(f.id==='todoF'){const v=$('#todoIn').value.trim();if(v){S.todos.push({t:v,d:false});$('#todoIn').value='';save();drawMy()}}
+  if(f.id==='todoF'){const v=$('#todoIn').value.trim();if(v){S.todos.push({t:v,d:false});$('#todoIn').value='';save();drawMy()}}
   else if(f.id==='evF'){const v=$('#evIn').value.trim();if(v){S.events.push({day:$('#evDay').value.trim(),time:$('#evTime').value,t:v});$('#evIn').value='';save();drawMy()}}
   else if(f.id==='askF'){const q=$('#askIn').value.trim();if(!q)return;$('#askIn').value='';addMsg('me',q);botReply(q)}
   else if(f.id==='loginF'){loginSubmit()}
@@ -4796,7 +4932,7 @@ function booFab(){cancelAnimationFrame(BOORAF);BOORAF=requestAnimationFrame(()=>
   f.classList.toggle('off',BOOOPEN||BOOKB||modal);
   const app=$('#app').getBoundingClientRect();let top=app.bottom;const push=$('#push').classList.contains('on');
   if(push){const a=$('#actbar');if(a.classList.contains('on')&&booVis(a))top=Math.min(top,a.getBoundingClientRect().top)}
-  else{const t=$('#tabbar');if(booVis(t))top=Math.min(top,t.getBoundingClientRect().top);if(VIEW==='map'){const sh=$('#sheet');if(booVis(sh))top=Math.min(top,sh.getBoundingClientRect().top)}}
+  else{const t=$('#tabbar');if(booVis(t))top=Math.min(top,t.getBoundingClientRect().top);if(VIEW==='map'){const sh=$('#sheet');if(booVis(sh)){const st=sh.getBoundingClientRect().top;if(st>app.top+app.height*0.55)top=Math.min(top,st)}}}
   f.style.bottom=Math.max(10,app.bottom-top+10)+'px'})}
 document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select,[contenteditable]')&&!e.target.closest('#booOv')){BOOKB=true;booFab()}});
 document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;BOOKB=!!(a&&a.matches('input,textarea,select,[contenteditable]')&&!a.closest('#booOv'));booFab()},60)});
