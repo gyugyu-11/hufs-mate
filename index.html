@@ -1192,6 +1192,26 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
 .gd-src{margin:16px 2px 0}.gd-src ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}.gd-src a{font-size:12.5px;color:var(--navy,#143a56);overflow-wrap:anywhere}
 @media(max-width:360px){.gd-grid{grid-template-columns:1fr}}
 
+/* ===== 하단 메뉴 분리 + Boo AI 버튼·대화창 ===== */
+#lseg{display:none}
+.tabbar .tko{width:24px;height:24px;display:grid;place-items:center;font-size:19px;font-weight:800;line-height:1}
+.tabbar a[aria-current=page] .tko{font-weight:900}
+.scroller{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+#pushBody{padding-bottom:84px}
+.booFab{position:absolute;right:12px;bottom:80px;z-index:9850;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;cursor:pointer;transition:bottom .25s var(--ease),opacity .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+.booFab.off{opacity:0;transform:scale(.85);pointer-events:none}
+.booFab:active .bfi{transform:scale(.93)}
+.booFab .bfi{width:58px;height:58px;border-radius:50%;background:#fff;display:block;overflow:hidden;box-shadow:0 0 0 3px var(--navy),0 8px 20px rgba(20,58,86,.32);transition:transform .15s}
+.booFab .bfi img{width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box;display:block}
+.booFab .bfl{font-size:11px;font-weight:800;line-height:1;color:#fff;background:var(--navy);border-radius:999px;padding:4px 8px;box-shadow:0 2px 8px rgba(20,58,86,.25);white-space:nowrap}
+.booOv{z-index:9900}
+.booOv>.booBox{height:90%;max-height:90%}
+.booHead{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 2px 18px}
+.booHead b{font-size:16px}
+.booBox .msgs{flex:1;min-height:0;overflow-y:auto;padding:8px 16px}
+.booBox .booIntro{flex:none}
+.booBox .chatdock{flex:none}
+
 /* ===== 한국어 학습 메뉴 + Boo 맞춤 추천 테스트 ===== */
 /* ===== 한국어 학습 메뉴 (km-) — 기존 앱과 충돌하지 않게 km- 로 시작 ===== */
 .km{--km-navy:#143a56;--km-g:#1f5c84;--km-ink:#10283c;--km-mute:#5a6d7f;--km-line:#e2ebf1;--km-bg:#f3f8fb;--km-sky:#e3f2f9;--km-acc:#f28b1e}
@@ -1584,11 +1604,6 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
 
 
   <!-- BOO (chat tab) -->
-  <section class="view" id="v-boo">
-   <div class="booIntro"><img data-img="ai" alt=""><div><b>Boo</b><small data-k="boo_st"></small><small class="boocopy notranslate" translate="no" lang="ko">Boo©한국외국어대학교 지식출판콘텐츠원<br>Boo©HUFS Press</small></div></div>
-   <div class="msgs" id="msgs"></div>
-   <div class="chatdock"><div class="sugs" id="sugs"></div><form class="pform" id="askF"><input class="inp" id="askIn" maxlength="300" data-ph="ask_ph"><button class="btn" aria-label="send"><svg><use href="#i-send"/></svg></button></form><div class="pnote" data-k="ask_note"></div></div>
-  </section>
   <!-- LEARN -->
   <section class="view" id="v-learn">
    <div class="seg" id="lseg" style="--n:2" role="tablist"><span class="pill"></span><button role="tab" data-lseg="guide" data-k="nav_guide"></button><button role="tab" data-lseg="kor" data-k="nav_kor"></button></div>
@@ -1632,11 +1647,20 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
  <div class="push" id="push" aria-hidden="true"><div class="pushtop" id="pushtop"><button class="nb" id="back" aria-label="back"><svg class="i"><use href="#i-back"/></svg></button><span class="t" id="pushT"></span><span class="pact" id="pushAct"></span></div><div id="pushBody"></div></div>
  <div class="actbar" id="actbar"></div>
 
+
+ <!-- Boo AI 대화창 (현재 화면 위) -->
+ <div class="sheetov booOv" id="booOv" aria-hidden="true"><div class="sbox booBox" role="dialog" aria-modal="true" aria-label="Boo AI">
+  <div class="booHead"><b class="notranslate" translate="no">Boo AI</b><button class="nb" id="booClose" type="button" aria-label="close"><svg class="i"><use href="#i-close"/></svg></button></div>
+   <div class="booIntro"><img data-img="ai" alt=""><div><b>Boo</b><small data-k="boo_st"></small><small class="boocopy notranslate" translate="no" lang="ko">Boo©한국외국어대학교 지식출판콘텐츠원<br>Boo©HUFS Press</small></div></div>
+   <div class="msgs" id="msgs"></div>
+   <div class="chatdock"><div class="sugs" id="sugs"></div><form class="pform" id="askF"><input class="inp" id="askIn" maxlength="300" data-ph="ask_ph"><button class="btn" aria-label="send"><svg><use href="#i-send"/></svg></button></form><div class="pnote" data-k="ask_note"></div></div>
+ </div></div>
+ <button class="booFab" id="booFab" type="button" aria-label="Boo AI"><span class="bfi"><img data-img="avatar" alt=""></span><span class="bfl notranslate" translate="no">Boo AI</span></button>
  <nav class="tabbar" id="tabbar" aria-label="tabs">
   <a href="#home"><svg class="o"><use href="#i-home"/></svg><span data-k="nav_home"></span></a>
   <a href="#map"><svg class="o"><use href="#i-pin"/></svg><span data-k="tab_map"></span></a>
-  <a href="#boo" class="booTab"><span class="bav"><img data-img="avatar" alt=""></span><span>Boo</span></a>
-  <a href="#learn"><svg class="o"><use href="#i-book"/></svg><span data-k="t_learn"></span></a>
+  <a href="#guide"><svg class="o"><use href="#i-book"/></svg><span data-k="t_guide"></span></a>
+  <a href="#korean"><span class="tko notranslate" lang="ko" translate="no" aria-hidden="true">가</span><span data-k="t_kor"></span></a>
   <a href="#my"><svg class="o"><use href="#i-user"/></svg><span>My</span></a>
  </nav>
 
@@ -4585,7 +4609,7 @@ const kmLang=()=>KM[S.lang]?S.lang:'en';
 function kmHit(q){return HMKo.insts().filter(i=>{const x=HMKo.instSummary(i,new Date()),ml=kmLang();
   return [i.name,i.gu,KM[ml].cat[i.cat]].concat(x.tags.map(t=>KM[ml].tag[t]),(i.topics||[]).map(t=>KM[ml].topic[t]),HMKo.progsOf(i.id).map(p=>p.name)).join(' ').toLowerCase().includes(q)})}
 function kmRow(i){const ml=kmLang(),z=HMKo.zoneOf(i);return `<button class="rowi press" data-kmd="${i.id}"><span class="ic" style="background:${KBG.class||'var(--t1)'}"><svg><use href="#${KICO.class||'i-book'}"/></svg></span><span class="tx"><b lang="ko">${esc(i.name)}</b><small>${esc(KM[ml].zone[z])} · ${esc(KM[ml].cat[i.cat])}</small></span><svg class="chev"><use href="#i-chev"/></svg></button>`}
-function drawLearn(){
+function drawLearn(){markTabs();setTitle();
   const btns=[...document.querySelectorAll('#lseg button')];btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.lseg===LSEG));segPill($('#lseg'),LSEG==='guide'?0:1);
   $('#lsub').textContent=L(LSEG==='guide'?'f2d':'f3d');
   const G=LSEG==='guide',pool=G?GUIDE:KOR,key=G?'cat':'goal';
@@ -4645,7 +4669,8 @@ function afterAuth(){drawWho();drawHome();drawDetail();drawLearn();drawMy()}
 
 /* ---- language ---- */
 function drawLangs(){$('#langList').innerHTML=LANGS.map(x=>`<button data-setlang="${x.c}" aria-pressed="${x.c===S.lang}"><span lang="${HLANG[x.c]||x.c}">${esc(x.n)}</span><svg><use href="#i-check"/></svg></button>`).join('');$('#langCode').textContent=LCODE[S.lang]||S.lang.toUpperCase()}
-function applyLang(){FINAL_TX();
+function NAVTX(){const N={"ko": ["실전 가이드", "한국어"], "en": ["Guide", "Korean"], "zh": ["校园指南", "韩语"], "zh-Hant": ["校園指南", "韓語"], "ja": ["ガイド", "韓国語"], "fr": ["Guide", "Coréen"], "vi": ["Cẩm nang", "Tiếng Hàn"], "ru": ["Гид", "Корейский"]},D={"ko": "외대 생활에 필요한 실용적인 정보와 상황별 한국어 표현을 확인해 보세요.", "en": "Find practical information for life at HUFS and Korean expressions for different situations.", "zh": "查看外大生活所需的实用信息和不同情境下的韩语表达。", "zh-Hant": "查看外大生活所需的實用資訊和不同情境下的韓語表達。", "ja": "外大での生活に役立つ実用的な情報と、場面別の韓国語表現をチェックしてみましょう。", "fr": "Découvrez des informations pratiques pour la vie à HUFS et des expressions coréennes adaptées à chaque situation.", "vi": "Xem thông tin thiết thực cho cuộc sống tại HUFS và các cách diễn đạt tiếng Hàn theo từng tình huống.", "ru": "Полезная информация для жизни в HUFS и корейские выражения для разных ситуаций."};for(const l in N){T[l]=T[l]||{};T[l].t_guide=N[l][0];T[l].t_kor=N[l][1];T[l].f2d=D[l]}}
+function applyLang(){FINAL_TX();NAVTX();
   if(!LANGS.some(x=>x.c===S.lang))S.lang='ko';document.documentElement.lang=HLANG[S.lang]||S.lang;
   if(typeof V3!=='undefined'&&V3)V3.relabel();document.querySelectorAll('[data-k-aria]').forEach(e=>e.setAttribute('aria-label',L(e.dataset.kAria)));document.querySelectorAll('[data-k]').forEach(e=>{const v=L(e.dataset.k);if(typeof v==='string')e.textContent=v});
   document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=L(e.dataset.ph));
@@ -4655,16 +4680,18 @@ function applyLang(){FINAL_TX();
 }
 
 /* ---- routing + tab blob ---- */
-const VIEWS=['home','map','boo','learn','my'];
-function setTitle(){const t={map:L('nav_map'),boo:'Boo',learn:L('t_learn'),my:'My HUFS'}[VIEW];$('#brand').hidden=!!t;$('#ptitle').hidden=!t;$('#ptitle').textContent=t||''}
+const VIEWS=['home','map','learn','my'];let BOOPREV='#home',ROUTED=false;
+function setTitle(){const t={map:L('nav_map'),learn:L(LSEG==='kor'?'t_kor':'t_guide'),my:'My HUFS'}[VIEW];$('#brand').hidden=!!t;$('#ptitle').hidden=!t;$('#ptitle').textContent=t||''}
 function moveBlob(){return;const tabs=[...document.querySelectorAll('#tabbar > a, #tabbar > button')];const i=tabs.findIndex(a=>a.getAttribute('href')==='#'+VIEW);
   const b=$('#blob');if(i<0){b.style.opacity=0;return}b.style.opacity=1;b.style.transform=`translateX(calc(${i} * (100% + 8px)))`}
 function route(){let h=location.hash.slice(1);
+  if(h==='boo'){history.replaceState(null,'',BOOPREV);if(!ROUTED)route();booOpen(true);return}
+  BOOPREV=location.hash||'#home';ROUTED=true;if(BOOOPEN)booOpen(false,true);
   if(h==='guide'){h='learn';LSEG='guide'}else if(h==='korean'){h='learn';LSEG='kor'}
   if(h==='mapedit'){h='map';setEdit(true)}else if(EDIT)setEdit(false);
   if(!VIEWS.includes(h))h='home';const changed=VIEW!==h;VIEW=h;
   VIEWS.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));
-  document.querySelectorAll('#tabbar a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  markTabs();document.querySelectorAll('#tabbar a').forEach(a=>{if(false)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   moveBlob();setTitle();closeItem();if(h!=='map')sheet(false);
   if(changed)scroller.scrollTo(0,0);scroller.style.overflowY=(h==='map'||h==='boo')?'hidden':'';if(h==='boo')setTimeout(()=>{$('#msgs').scrollTop=1e6},30);
   if(h==='home')drawHome();if(h==='learn')drawLearn();if(h==='my')drawMy();
@@ -4754,6 +4781,34 @@ $('#memo').addEventListener('input',e=>{S.memo=e.target.value;save()});
 $('#lPw1').addEventListener('input',drawRules);
 $('#push').addEventListener('scroll',()=>$('#pushtop').classList.toggle('scrolled',$('#push').scrollTop>90),{passive:true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#tutor').classList.contains('on'))tutorDone();$('#confirm').classList.remove('on');closeSheet('langSheet');showLogin(false);closeItem()}});
+
+/* ---- 하단 메뉴 현재 위치 표시 + Boo AI 대화창 ---- */
+function markTabs(){const cur=VIEW==='learn'?(LSEG==='kor'?'korean':'guide'):VIEW;document.querySelectorAll('#tabbar a').forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+let BOOOPEN=false,BOOKB=false,BOORAF=0;
+function booOpen(on,nav){const o=$('#booOv');if(on===BOOOPEN)return;BOOOPEN=on;o.classList.toggle('on',on);o.setAttribute('aria-hidden',String(!on));
+  if(on){try{history.pushState({boo:1},'',location.href)}catch(e){}setTimeout(()=>{$('#msgs').scrollTop=1e6},30)}
+  else if(history.state&&history.state.boo){if(nav)history.replaceState(null,'',location.href);else history.back()}
+  booFab()}
+addEventListener('popstate',()=>{if(BOOOPEN&&!(history.state&&history.state.boo))booOpen(false,true)});
+function booVis(e){return !!e&&!e.hidden&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'}
+function booFab(){cancelAnimationFrame(BOORAF);BOORAF=requestAnimationFrame(()=>{const f=$('#booFab');if(!f)return;
+  const modal=[...document.querySelectorAll('.sheetov.on:not(#booOv),#tutor.on,.kt,#kmFilter')].some(booVis);
+  f.classList.toggle('off',BOOOPEN||BOOKB||modal);
+  const app=$('#app').getBoundingClientRect();let top=app.bottom;const push=$('#push').classList.contains('on');
+  if(push){const a=$('#actbar');if(a.classList.contains('on')&&booVis(a))top=Math.min(top,a.getBoundingClientRect().top)}
+  else{const t=$('#tabbar');if(booVis(t))top=Math.min(top,t.getBoundingClientRect().top);if(VIEW==='map'){const sh=$('#sheet');if(booVis(sh))top=Math.min(top,sh.getBoundingClientRect().top)}}
+  f.style.bottom=Math.max(10,app.bottom-top+10)+'px'})}
+document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select,[contenteditable]')&&!e.target.closest('#booOv')){BOOKB=true;booFab()}});
+document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;BOOKB=!!(a&&a.matches('input,textarea,select,[contenteditable]')&&!a.closest('#booOv'));booFab()},60)});
+document.addEventListener('transitionend',booFab,true);addEventListener('resize',booFab);
+new MutationObserver(booFab).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style']});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#booFab')){booOpen(true);return}
+  if(e.target.closest('#booClose')||e.target===$('#booOv')){booOpen(false);return}
+  const t=e.target.closest('#booOv a[href^="#"],#booOv [data-item],#booOv [data-f],#booOv [data-kmd],#booOv [data-panel],#booOv [data-gomap],#booOv [data-kt-open],#booOv [data-seg]');if(t&&BOOOPEN)booOpen(false,true);
+  const tab=e.target.closest('#tabbar a');if(tab&&tab.getAttribute('href')===location.hash){e.preventDefault();route()}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&BOOOPEN)booOpen(false)});
 addEventListener('hashchange',route);
 addEventListener('resize',moveBlob);
 {const sync=()=>document.body.classList.toggle('ovl',!!document.querySelector('.sheetov.on,.center.on'));const mo=new MutationObserver(sync);document.querySelectorAll('.sheetov,.center').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['class']}))}
