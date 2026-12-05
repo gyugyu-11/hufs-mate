@@ -5239,7 +5239,7 @@ function drawLearn(){markTabs();setTitle();
   const q=($('#gq').value||'').trim().toLowerCase();
   // 한국어 학습 탭: 검수 자료로 만든 기관 중심 메뉴 + Boo 맞춤 추천 테스트
   const KW=!G&&!q;$('#korWrap').hidden=!KW;
-  if(!G){const ml=kmLang();$('#lsub').textContent=KM[ml].m_sub;if(KW){$('#lChips').hidden=true;$('#lList').innerHTML='';
+  if(!G){const ml=kmLang();$('#lsub').textContent=KM[ml].m_sub;if(KW){$('#lChips').hidden=true;$('#lList').className='rows stag';$('#lList').innerHTML='';
     if(!KM_ON){HMKoMenu.mount($('#kmRoot'));KM_ON=1}HMKoMenu.setLang(ml);$('#kBanner').innerHTML=HMKoreanTest.banner(ml);HMKoreanTest.setLang(ml);return}}
   $('#lChips').hidden=true;$('#lList').className=(G&&!q)?'stag gdv':'rows stag';
   $('#lChips').innerHTML=['all',...cats].map(c=>`<button class="chip" data-lcat="${c}" aria-pressed="${c===LCAT}">${esc(c==='all'?L('all'):L(pre+c))}</button>`).join('');
