@@ -1348,7 +1348,20 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
 #splash.out{opacity:0;pointer-events:none}
 #splash::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(min(43%,500px)*0.13);background:#E6EEF5}
 #splash .sp-logo{position:absolute;left:0;right:0;top:max(70px,calc(42% - 160px));display:flex;flex-direction:column;align-items:center;gap:18px}
-#splash .sp-logo img{display:block;width:140px;height:140px}#splash .sp-logo .sp-word{width:200px;height:auto}
+#splash .sp-icon{position:relative;width:140px;height:140px}#splash .sp-icon img{position:absolute;inset:0;display:block;width:140px;height:140px}
+#splash .sp-logo .sp-word{display:block;width:200px;height:auto}
+#splash .sp-icon,#splash .sp-word,#splash .sp-house,#splash .sp-c,#splash .sp-f{opacity:0}
+#splash.go .sp-house{animation:spHouse .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spHouse{from{opacity:0;transform:translate(-50%,22px)}to{opacity:1;transform:translate(-50%,0)}}
+#splash.go .sp-icon{animation:spPop .6s cubic-bezier(.2,.9,.3,1.35) .12s both}
+#splash.go .sp-c{transform-origin:72% 22%;animation:spCap .55s cubic-bezier(.3,.7,.3,1.2) .62s both}
+#splash.go .sp-f{animation:spIn .12s linear 1.17s both}
+#splash.go .sp-word{animation:spUp .5s cubic-bezier(.2,.8,.2,1) .9s both}
+@keyframes spUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes spPop{from{opacity:0;transform:scale(.55)}60%{opacity:1}to{opacity:1;transform:scale(1)}}
+@keyframes spCap{from{opacity:0;transform:translate(9%,-34%) rotate(-16deg)}45%{opacity:1}75%{transform:translate(0,2.5%) rotate(3deg)}to{opacity:1;transform:none}}
+@keyframes spIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#splash.go .sp-house,#splash.go .sp-icon,#splash.go .sp-word,#splash.go .sp-f{animation:none;opacity:1}#splash.go .sp-c{animation:none}}
 #splash .sp-house{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);height:min(43%,500px)}
 #splash .sp-house svg{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){#splash{transition:none}}
@@ -1676,7 +1689,7 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sp-logo"><img src="images/brand/splash-logo.webp" width="140" height="140" alt=""><img class="sp-word" src="images/brand/splash-word.webp" width="200" height="28" alt=""></div><div class="sp-house"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<div id="splash" aria-hidden="true"><div class="sp-logo"><div class="sp-icon"><img class="sp-b" src="images/brand/splash-logo-base.webp" width="140" height="140" alt=""><img class="sp-c" src="images/brand/splash-cap.webp" width="140" height="140" alt=""><img class="sp-f" src="images/brand/splash-logo.webp" width="140" height="140" alt=""></div><img class="sp-word" src="images/brand/splash-word.webp" width="200" height="28" alt=""></div><div class="sp-house"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
 <defs><linearGradient id="spfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F8FB" stop-opacity="1"/><stop offset="1" stop-color="#F3F8FB" stop-opacity="0"/></linearGradient></defs>
 <path d="M0 304 Q195 286 390 304 V360 H0z" fill="#E6EEF5"/>
 <path d="M118 300 H272 L316 360 H74z" fill="#EEF3F8"/>
@@ -1823,7 +1836,7 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
 <path d="M336 235.3 a14.8 21.1 0 0 1 0 42.1z" fill="#BCD6C3"/>
 <rect x="0" y="0" width="390" height="90" fill="url(#spfade)"/>
 </svg></div></div>
-<script>(function(){var s=document.getElementById("splash");if(!s)return;var seen=false;try{seen=sessionStorage.getItem("hm-splash")==="1"}catch(e){}if(seen){s.remove();return}try{sessionStorage.setItem("hm-splash","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;s.classList.add("out");setTimeout(function(){s.remove()},420)}setTimeout(hide,1200);s.addEventListener("click",hide);s.addEventListener("touchstart",hide,{passive:true})})();</script>
+<script>(function(){var s=document.getElementById("splash");if(!s)return;var seen=false;try{seen=sessionStorage.getItem("hm-splash")==="1"}catch(e){}if(seen){s.remove();return}try{sessionStorage.setItem("hm-splash","1")}catch(e){}var done=false,started=false;function hide(){if(done)return;done=true;s.classList.add("out");setTimeout(function(){s.remove()},420)}function go(){if(started)return;started=true;s.classList.add("go");setTimeout(hide,2100)}var im=[].slice.call(s.querySelectorAll("img"));Promise.all(im.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(go);setTimeout(go,900);s.addEventListener("click",hide);s.addEventListener("touchstart",hide,{passive:true})})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h4.5v-6h3v6H18V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
