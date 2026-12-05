@@ -1421,10 +1421,12 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
 .evlist{padding:0}
 .evcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
 .evcard:last-child{border-bottom:0}
-.evd{width:52px;flex:none;border-radius:12px;background:var(--t1);text-align:center;padding:6px 0;color:var(--navy)}
-.evd b{display:block;font-size:18px;line-height:1.1}.evd small{display:block;font-size:10.5px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.evd{width:58px;height:58px;flex:none;border-radius:50%;border:4px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy);box-sizing:border-box}
+.evd b{display:block;font-size:17px;line-height:1.05}.evd small{display:block;max-width:44px;font-size:9.5px;line-height:1.15;font-weight:700;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evcard.today .evd{border-color:var(--acc)}
+.km-card[data-kcard],.kt-card[data-kcard]{cursor:pointer}
 .evcard .tx{flex:1;min-width:0}.evcard .tx b{display:block;font-size:14.5px;overflow-wrap:anywhere}.evcard .tx small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
-.evcard.past{opacity:.62}.evcard.past .evd{background:var(--soft)}
+.evcard.past{opacity:.62}
 .evmore{width:28px;flex:none;text-align:center;color:var(--mute);font-size:20px;line-height:1}
 .evadd{width:100%;margin-top:12px}
 .evb{padding:4px 16px 16px;overflow-y:auto}
@@ -4090,7 +4092,7 @@ function instCard(x){
   const isAct=c&&['open','upcoming','info'].includes(c.status);
   const caseLine=c?`<div class="kt-case">${isAct?'':`<b>${esc(L('case_line'))}</b> `}<span lang="ko">${esc(c.p.name)}</span> · <span class="kt-bd st-${isAct?c.status:'past'}">${esc(L('st2.'+c.status))}</span>${c.flags.map(fl=>` <span class="kt-bd">${esc(L('flag.'+fl))}</span>`).join('')}</div>`:'';
   const cond=(i.cond&&i.cond.length?i.cond:(c&&c.p.cond)||[]);const tx=v=>{const t=(HMKo.D().elig_tx||{})[v];return LANG!=='ko'&&t&&t[LANG]?t[LANG]:v};
-  return `<div class="kt-card"><div class="kt-badges">${zoneBadge(x.zone,i)}<span class="kt-bd kt-cat">${esc(L('cat.'+i.cat))}</span></div>
+  return `<div class="kt-card"${OPTS.onDetail?` data-kcard="${esc(i.id)}"`:''}><div class="kt-badges">${zoneBadge(x.zone,i)}<span class="kt-bd kt-cat">${esc(L('cat.'+i.cat))}</span></div>
     <h4 lang="ko">${esc(i.name)}</h4>
     <div class="kt-badges">${eligBadge(x.elig)}${feeBadge(x.fee)}${modes.map(m=>`<span class="kt-bd">${esc(L('mode.'+m))}</span>`).join('')}</div>
     ${caseLine}
@@ -4151,6 +4153,7 @@ function renderResultReal(){
 
 function toast(msg){const t=q('.kt-toast');t.textContent=msg;t.classList.add('kt-show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('kt-show'),2600)}
 function onClick(e){
+  const kc=e.target.closest('.kt-card[data-kcard]');if(kc&&OPTS.onDetail&&!e.target.closest('a,button,input,select,label,[data-kt]')){OPTS.onDetail(kc.dataset.kcard);return}
   const b=e.target.closest('[data-kt]');if(!b)return;const k=b.dataset.kt;
   if(k==='close')return close();
   if(k==='skip'){if(typer)typer.done();return}
@@ -4232,7 +4235,7 @@ function instCard(x){
   const ln=(i.links||[])[0];
   const feeB=x.fee==='unknown'?'':`<span class="km-bd">${x.fee==='mixed'?esc(L('fee.free'))+' / '+esc(L('fee.paid')):esc(L('fee.'+x.fee))}</span>`;
   const progLine=p=>`${ko(p.name)} · <span class="km-st st-${p.status}">${esc(L('st2.'+p.status))}</span>`;
-  return `<article class="km-card">
+  return `<article class="km-card" data-kcard="${esc(i.id)}">
     <div class="km-badges"><span class="km-bd kz-${x.zone}">${esc(L('zone.'+x.zone))}${x.zone==='adj'||x.zone==='seoul'?' · '+ko(i.gu):''}</span><span class="km-cat">${esc(L('cat.'+i.cat))}</span></div>
     <h3>${ko(i.name)}</h3>
     <div class="km-badges"><span class="km-bd ${x.elig==='student'||x.elig==='open'?'km-ok':''}">${esc(L('elig.'+x.elig))}</span>${feeB}
@@ -4346,7 +4349,7 @@ function openDetail(id){
 function closeDetail(){const d=document.getElementById('kmDetail');if(d){d.hidden=true;if(!document.querySelector('.kt.kt-on'))document.documentElement.style.overflow=''}}
 
 function toast(m){let t=document.getElementById('kmToast');if(!t){t=document.createElement('div');t.id='kmToast';t.className='km-toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('km-show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('km-show'),2400)}
-function onClick(e){const b=e.target.closest('[data-km]');if(!b)return;const k=b.dataset.km;
+function onClick(e){const kc=e.target.closest('.km-card[data-kcard]');if(kc&&!e.target.closest('a,button,input,select,label,[data-km]')){openDetail(kc.dataset.kcard);return}const b=e.target.closest('[data-km]');if(!b)return;const k=b.dataset.km;
   if(k==='tab'){TAB=b.dataset.v;draw();ROOT.scrollIntoView&&window.scrollTo({top:0,behavior:'smooth'});return}
   if(k==='tpt'){TPT=b.dataset.v;draw();return}
   if(k==='detail'){openDetail(b.dataset.id);return}
@@ -5231,7 +5234,7 @@ function drawHome(){
   $('#hBoo').src=IMG[pose];
   $('#heroSug').innerHTML=L('sug').map(s=>`<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join('');
   if(authed()){const t=S.todos,d=t.filter(x=>x.d).length,n=t.length||1,C=2*Math.PI*25;
-    $('#todayBox').innerHTML=`<a class="todaycard press" href="#my" data-panel="todo" style="text-decoration:none;color:inherit"><div class="ring"><svg viewBox="0 0 58 58"><circle class="bgc" cx="29" cy="29" r="25"/><circle class="fg" cx="29" cy="29" r="25" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-d/n)}"/></svg><b>${d}/${t.length}</b></div><div style="flex:1;min-width:0"><h3>${esc(L('today'))}</h3><ul>${t.length?t.slice(0,3).map(x=>`<li class="${x.d?'done':''}"><i></i>${esc(x.t)}</li>`).join(''):`<li>${esc(L('noTodo'))}</li>`}</ul>${evNextHTML()}</div></a>`;
+    $('#todayBox').innerHTML=`<a class="todaycard press" href="#my" data-panel="todo" style="text-decoration:none;color:inherit"><div class="ring"><svg viewBox="0 0 58 58"><circle class="bgc" cx="29" cy="29" r="25"/><circle class="fg" cx="29" cy="29" r="25" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-d/n)}"/></svg><b>${d}/${t.length}</b></div><div style="flex:1;min-width:0"><h3>${esc(L('todo_h'))}</h3><ul>${t.length?t.slice(0,3).map(x=>`<li class="${x.d?'done':''}"><i></i>${esc(x.t)}</li>`).join(''):`<li>${esc(L('noTodo'))}</li>`}</ul>${evNextHTML()}</div></a>`;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=$('#todayBox .fg');if(c)c.style.strokeDashoffset=c.dataset.off}))}
   else $('#todayBox').innerHTML=`<button class="logincard press" data-open="signup"><img src="${IMG.login}" alt=""><div><b>${esc(L('lc_t'))}</b><small>${esc(L('lc_s'))}</small></div><svg class="i arr"><use href="#i-chev"/></svg></button>`;
   tipsLoad();
@@ -5350,7 +5353,7 @@ const evUp=()=>{const t=evToday();return S.events.filter(e=>e.date>=t)};
 function evSorted(){const t=evToday(),cmp=EVSORT==='recent'?evCmpRecent:evCmpDate;const up=S.events.filter(e=>e.date>=t).sort(cmp),past=S.events.filter(e=>e.date<t).sort(cmp);return{up,past}}
 let EVSORT=(()=>{try{return localStorage.getItem('hm-evsort')==='recent'?'recent':'date'}catch(e){return 'date'}})();
 function evCard(e,past){const day=evD(e.date).getDate();
-  return `<button type="button" class="evcard${past?' past':''}" data-evedit="${esc(e.id)}"><span class="evd"><b>${day}</b><small>${esc(evFmt(e.date,{month:'short'}))} · ${esc(evFmt(e.date,{weekday:'short'}))}</small></span><span class="tx"><b>${esc(e.t)}</b>${(()=>{const y=e.date.slice(0,4)!==evToday().slice(0,4)?evFmt(e.date,{year:'numeric'}):'',s=[y,e.time?evTime(e.time):''].filter(Boolean).join(' · ');return s?`<small>${esc(s)}</small>`:''})()}</span><span class="evmore" aria-label="${esc(L('ev_more'))}">⋯</span></button>`}
+  return `<button type="button" class="evcard${past?' past':''}${e.date===evToday()?' today':''}" data-evedit="${esc(e.id)}"><span class="evd"><small>${esc(S.lang==='vi'?'T'+Number(e.date.slice(5,7)):evFmt(e.date,{month:'short'}))}</small><b>${day}</b><small>${esc(evFmt(e.date,{weekday:'short'}))}</small></span><span class="tx"><b>${esc(e.t)}</b>${(()=>{const y=e.date.slice(0,4)!==evToday().slice(0,4)?evFmt(e.date,{year:'numeric'}):'',s=[y,e.time?evTime(e.time):''].filter(Boolean).join(' · ');return s?`<small>${esc(s)}</small>`:''})()}</span><span class="evmore" aria-label="${esc(L('ev_more'))}">⋯</span></button>`}
 function drawEvents(){const box=$('#events');if(!box)return;
   $('#evSort').innerHTML=['date','recent'].map(k=>`<button type="button" class="chip" data-evsort="${k}" aria-pressed="${EVSORT===k}">${esc(L(k==='date'?'ev_sd':'ev_sr'))}</button>`).join('');
   if(!S.events.length){box.innerHTML=`<div class="panel2"><p class="empty" style="text-align:center;margin:6px 0">${esc(L('noEv'))}</p></div>`;return}
@@ -5361,7 +5364,7 @@ function drawEvents(){const box=$('#events');if(!box)return;
 function evNext(){const n=new Date(),t=ymd(n),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
   return S.events.filter(e=>e.date>t||(e.date===t&&(!e.time||e.time>=hm))).sort(evCmpDate)[0]||null}
 function evNextHTML(){const e=evNext();if(!e)return '';
-  return `<div class="nxt"><svg><use href="#i-cal"/></svg><span><b>${esc(L('ev_next'))}</b> · ${esc(evFmt(e.date,{month:'short',day:'numeric',weekday:'short'}))}${e.time?' '+esc(evTime(e.time)):''} ${esc(e.t)}</span></div>`}
+  return `<div class="nxt" role="link" tabindex="0"><svg><use href="#i-cal"/></svg><span><b>${esc(L('ev_next'))}</b> · ${esc(evFmt(e.date,{month:'short',day:'numeric',weekday:'short'}))}${e.time?' '+esc(evTime(e.time)):''} ${esc(e.t)}</span></div>`}
 /* --- 일정 입력 시트 + 자체 달력 --- */
 let EVF=null;
 function evOpen(id){const e=id?S.events.find(x=>x.id===id):null;
@@ -5433,6 +5436,7 @@ function addAIMsg(a){const d=document.createElement('div');d.className='m bot ai
   const n=document.createElement('span');n.className='src ainote';n.textContent=L('ai_note');d.appendChild(n);
   const bd=document.createElement('span');bd.className='aibadge';bd.textContent=L('ai_badge');d.appendChild(bd);
   const r=document.createElement('div');r.className='mrow';const im=document.createElement('img');im.className='mav';im.alt='';im.src=IMG.avatar;r.append(im,d);$('#msgs').appendChild(r);$('#msgs').scrollTop=1e6}
+document.addEventListener('click',e=>{const n=e.target.closest('#todayBox .nxt');if(!n)return;e.preventDefault();e.stopImmediatePropagation();location.hash='my';setTimeout(()=>openPanel('ev'),80)},true);
 /* --- 클릭 --- */
 document.addEventListener('click',e=>{const t=e.target.closest('[data-evnew],[data-evedit],[data-evsave],[data-evdel],[data-evsort],[data-evtime],[data-caltoggle],[data-calnav],[data-calday],[data-svdel]');if(!t)return;const d=t.dataset;
   if(d.evnew){evOpen(null);return}
