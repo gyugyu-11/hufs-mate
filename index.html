@@ -1415,6 +1415,51 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
 .gs-ok svg{flex:none;width:20px;height:20px;color:var(--g)}
 .meta .upd{color:var(--mute)}
 
+/* ===== My HUFS 일정·저장한 정보 · Boo AI ===== */
+.evsort{display:flex;gap:6px;margin:2px 0 10px}
+.evsec{margin:12px 4px 6px;font-size:13px;font-weight:800;color:var(--mute)}.evsec small{color:var(--g);margin-left:2px}
+.evlist{padding:0}
+.evcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.evcard:last-child{border-bottom:0}
+.evd{width:52px;flex:none;border-radius:12px;background:var(--t1);text-align:center;padding:6px 0;color:var(--navy)}
+.evd b{display:block;font-size:18px;line-height:1.1}.evd small{display:block;font-size:10.5px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.evcard .tx{flex:1;min-width:0}.evcard .tx b{display:block;font-size:14.5px;overflow-wrap:anywhere}.evcard .tx small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.evcard.past{opacity:.62}.evcard.past .evd{background:var(--soft)}
+.evmore{width:28px;flex:none;text-align:center;color:var(--mute);font-size:20px;line-height:1}
+.evadd{width:100%;margin-top:12px}
+.evb{padding:4px 16px 16px;overflow-y:auto}
+.evl{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}.evl em{font-style:normal;color:var(--co);margin-left:2px}
+.evfield{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:15px;background:var(--card);text-align:left}
+.evfield.on{border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,58,86,.12)}.evfield svg{width:18px;height:18px;color:var(--mute);flex:none}.evfield .ph{color:var(--mute)}
+.cal{margin-top:8px;border:1px solid var(--line);border-radius:16px;padding:8px 8px 6px;background:var(--card)}
+.calh{display:flex;align-items:center;gap:2px;padding:0 0 6px}.calh b{flex:1;text-align:center;font-size:14px}
+.calh button{min-width:36px;min-height:36px;border-radius:10px;font-size:18px;color:var(--mute)}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13.5px}
+.calg i{font-style:normal;color:var(--mute);font-size:11.5px;padding:2px 0}
+.calg button{min-height:38px;border-radius:999px}.calg button.t{box-shadow:inset 0 0 0 1px var(--navy)}.calg button.s{background:var(--navy);color:#fff;font-weight:800}
+.evtrow{display:flex;gap:8px;align-items:center}.evtrow .inp{flex:1}
+.evtadd{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:10px;font-size:14px;font-weight:700;color:var(--navy)}
+.evmsg{min-height:18px;margin:8px 0 0;font-size:13px;color:var(--co)}
+.evbtns{display:flex;gap:8px;margin-top:8px}.evdelb{color:var(--co)}
+.nxt{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;min-width:0}
+.nxt svg{width:16px;height:16px;color:var(--navy);flex:none}.nxt{align-items:flex-start}.nxt svg{margin-top:1px}.nxt span{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}
+.svpanel{padding:0}
+.svcard{display:flex;align-items:center;gap:4px;padding:0 6px 0 0;border-bottom:1px solid var(--line)}.svcard:last-child{border-bottom:0}
+.svopen{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 8px 12px 14px;text-align:left}
+.svopen .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--navy)}.svopen .ic svg{width:20px;height:20px}
+.svopen .tx{flex:1;min-width:0}.svopen .tx b{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.svopen .tx small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.svdel{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--mute);flex:none}.svdel svg{width:18px;height:18px}
+.km-dtop .svb{margin-left:auto;flex:none;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid var(--line,#dfe6ec);background:#fff;color:#143a56;white-space:nowrap}
+.km-dtop .svb[aria-pressed=true]{background:#143a56;color:#fff;border-color:#143a56}
+.kt-acts .svb[aria-pressed=true]{background:#143a56;color:#fff}
+.nkfix{color:var(--co);font-weight:700}
+.m.bot.ai .aitext{white-space:pre-wrap}
+.airel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.airel .src{width:100%;margin:0}
+.airel .chip{font-size:12.5px;padding:6px 10px}
+.ainote{display:block}
+.aibadge{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:var(--navy);background:var(--t1);border-radius:999px;padding:2px 8px}
+
 /* ===== 한국어 학습 메뉴 + Boo 맞춤 추천 테스트 ===== */
 /* ===== 한국어 학습 메뉴 (km-) — 기존 앱과 충돌하지 않게 km- 로 시작 ===== */
 .km{--km-navy:#143a56;--km-g:#1f5c84;--km-ink:#10283c;--km-mute:#5a6d7f;--km-line:#e2ebf1;--km-bg:#f3f8fb;--km-sky:#e3f2f9;--km-acc:#f28b1e}
@@ -1977,16 +2022,14 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
      <button class="mi" data-panel="todo"><span class="ic" style="background:var(--t2)"><svg><use href="#i-check"/></svg></span><b data-k="todo_h"></b><em id="mTodo"></em><svg class="chev"><use href="#i-chev"/></svg></button>
      <button class="mi" data-panel="ev"><span class="ic" style="background:var(--t1)"><svg><use href="#i-cal"/></svg></span><b data-k="sch_h"></b><em id="mEv"></em><svg class="chev"><use href="#i-chev"/></svg></button>
      <button class="mi" data-panel="saved"><span class="ic" style="background:var(--t4)"><svg><use href="#i-star"/></svg></span><b data-k="saved_h"></b><em id="mSaved"></em><svg class="chev"><use href="#i-chev"/></svg></button>
-     <button class="mi" data-panel="memo"><span class="ic" style="background:var(--t3)"><svg><use href="#i-pen"/></svg></span><b data-k="memo_h"></b><em></em><svg class="chev"><use href="#i-chev"/></svg></button>
     </div>
     <div class="menu">
      <button class="mi" id="langRow"><span class="ic" style="background:var(--mint)"><svg><use href="#i-globe"/></svg></span><b data-k="l_lang"></b><em id="mLang"></em><svg class="chev"><use href="#i-chev"/></svg></button>
      <button class="mi" id="tutorRow"><span class="ic" style="background:var(--t1)"><svg><use href="#i-star"/></svg></span><b data-k="tu_menu"></b><em></em><svg class="chev"><use href="#i-chev"/></svg></button>      <button class="mi" id="logout2"><span class="ic" style="background:var(--soft)"><svg><use href="#i-user"/></svg></span><b data-k="logout"></b><em></em></button>
     </div>
     <div id="mpHold" hidden>    <div class="panel2" data-mp="todo"><ul class="list" id="todos"></ul><form class="addrow" id="todoF"><input class="inp" id="todoIn" maxlength="120" data-ph="todo_ph"><button class="btn sm" data-k="add"></button></form></div>
-    <div class="panel2" data-mp="ev"><ul class="list" id="events"></ul><form class="addrow" id="evF"><input class="inp" id="evDay" maxlength="12" data-ph="day_ph" style="flex:0 0 62px"><input class="inp" id="evTime" type="time" style="flex:0 0 96px"><input class="inp" id="evIn" maxlength="80" data-ph="ev_ph"><button class="btn sm" data-k="add"></button></form></div>
-    <div class="panel2" data-mp="saved"><ul class="list" id="saved"></ul></div>
-    <div class="panel2" data-mp="memo"><div class="warnbox" data-k="memo_warn"></div><textarea class="inp" id="memo" maxlength="2000" aria-label="memo"></textarea><div class="row"><button class="btn sm" id="aiSum" data-k="ai_sum"></button></div><div id="sumOut"></div></div>
+    <div data-mp="ev"><div class="evsort" id="evSort" role="group"></div><div id="events"></div><button type="button" class="btn evadd" data-evnew="1" data-k="ev_add"></button></div>
+    <div class="panel2 svpanel" data-mp="saved"><div id="saved"></div></div>
     </div>
     <div class="acctbar"><button class="danger" id="wipe" data-k="del_acct"></button></div>
    </div>
@@ -2019,6 +2062,7 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
  
 
  <!-- language -->
+ <div class="sheetov" id="evSheet"><div class="sbox" role="dialog" aria-modal="true" aria-labelledby="evT"><div class="shead"><b id="evT"></b><button class="ib" data-close="evSheet" data-k-aria="close"><svg class="i"><use href="#i-close"/></svg></button></div><div class="evb" id="evBody"></div></div></div>
  <div class="sheetov" id="gsugSheet"><div class="sbox" role="dialog" aria-modal="true" aria-labelledby="gsT"><div class="shead"><b id="gsT"></b><button class="ib" data-close="gsugSheet" data-k-aria="close"><svg class="i"><use href="#i-close"/></svg></button></div><div class="gsb" id="gsBody"></div></div></div>
 <div class="sheetov" id="langSheet"><div class="sbox"><div class="shead"><b data-k="l_lang"></b><button class="ib" data-close="langSheet" aria-label="close"><svg class="i"><use href="#i-close"/></svg></button></div><div class="langlist" id="langList"></div></div></div>
 
@@ -2037,7 +2081,7 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
     <div class="field" data-show="login"><label for="lPw" data-k="pw"></label><div class="pwrow"><input class="inp" id="lPw" type="password" maxlength="64" autocomplete="current-password"><button type="button" class="eye" data-eye="lPw" data-k="show"></button></div><div class="hint"><button type="button" class="linkbtn" data-mode="reset" data-k="forgot"></button></div></div>
     <div class="field" data-show="signup2 reset2"><p class="sentto" id="sentTo"></p><label for="lCode" data-k="l_code"></label><input class="inp" id="lCode" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" style="letter-spacing:.3em;font-size:19px"><div class="hint"><span id="lTimer"></span> · <button type="button" class="linkbtn" id="resend" data-k="l_resend"></button> · <button type="button" class="linkbtn" id="back1" data-k="l_back"></button></div><div class="demo" id="demoCode"></div></div>
     <div class="field" data-show="signup3 reset3"><div class="verified"><svg><use href="#i-check"/></svg><span id="verMail"></span></div></div>
-    <div class="field" data-show="signup3"><label for="lNick" data-k="nick"></label><input class="inp" id="lNick" maxlength="20" autocomplete="nickname" data-ph="l_nick_ph"><div class="hint" data-k="l_hint"></div></div>
+    <div class="field" data-show="signup3"><label for="lNick" data-k="nick"></label><input class="inp" id="lNick" maxlength="40" autocomplete="nickname" data-ph="l_nick_ph"><div class="hint" data-k="nk_rule"></div><div class="hint nkfix" data-k="nk_fix"></div><div class="hint" data-k="l_hint"></div></div>
     <div class="field" data-show="signup3 reset3"><label for="lPw1" id="pw1l"></label><div class="pwrow"><input class="inp" id="lPw1" type="password" maxlength="64" autocomplete="new-password"><button type="button" class="eye" data-eye="lPw1" data-k="show"></button></div><ul class="pwrules" id="pwRules"></ul><label for="lPw2" data-k="pw2"></label><input class="inp" id="lPw2" type="password" maxlength="64" autocomplete="new-password"></div>
     <div class="field" data-show="signup3"><label for="lRole" data-k="l_role"></label><select class="inp" id="lRole"><option value="intl" data-k="r_intl"></option><option value="ex" data-k="r_ex"></option><option value="kr" data-k="r_kr"></option></select><label class="chk"><input type="checkbox" id="lAgree"><span data-k="l_agree"></span></label></div>
     <div class="err" id="lErr" role="alert"></div>
@@ -4053,7 +4097,7 @@ function instCard(x){
     ${x.why&&x.why.length?`<div class="kt-why">✓ ${esc(L('why'))}: ${esc(whyText(x.why))}</div>`:''}
     ${cond.length?`<div class="kt-case"><b>${esc(L('d_cond'))}</b> ${cond.map(cc=>esc(tx(cc.v))).join(' · ')}</div>`:''}
     <div class="kt-acts">${ln?`<a class="kt-a kt-pri" href="${esc((ln.lang&&ln.lang[LANG])||ln.url)}" target="_blank" rel="noopener">${esc(L('link.'+ln.type))} ↗</a>`:''}
-      ${OPTS.onDetail?`<button type="button" class="kt-a" data-kt="idetail" data-id="${esc(i.id)}">${esc(L('btn_detail'))}</button>`:''}</div></div>`;
+      ${OPTS.onDetail?`<button type="button" class="kt-a" data-kt="idetail" data-id="${esc(i.id)}">${esc(L('btn_detail'))}</button>`:''}${window.HM_SV?window.HM_SV(i.id,'kt-a'):''}</div></div>`;
 }
 function onlineCard(o){
   return `<div class="kt-card"><div class="kt-badges"><span class="kt-bd kz-online">${esc(L('zone.online'))}</span>${o.modes.map(m=>`<span class="kt-bd">${esc(L('mode.'+m))}</span>`).join('')}</div>
@@ -4281,7 +4325,7 @@ function openDetail(id){
   const act=x.progs.filter(p=>ACTIVE.includes(p.status)),past=x.progs.filter(p=>!ACTIVE.includes(p.status));
   const contact=(i.tel||[]).map(t=>`<div>☎ ${ko(t)}</div>`).join('')+(i.email||[]).map(m=>`<div>✉ <a href="mailto:${esc(m)}">${esc(m)}</a></div>`).join('');
   const addr=i.address?ko(i.address):(i.place?ko(i.place):'');
-  d.innerHTML=`<div class="km-dbox"><div class="km-dtop"><button type="button" class="km-x" data-km="dclose" aria-label="${esc(L('close'))}">←</button><b>${ko(i.name)}</b></div><div class="km-dscroll">
+  d.innerHTML=`<div class="km-dbox"><div class="km-dtop"><button type="button" class="km-x" data-km="dclose" aria-label="${esc(L('close'))}">←</button><b>${ko(i.name)}</b>${window.HM_SV?window.HM_SV(i.id):''}</div><div class="km-dscroll">
     <div class="km-badges"><span class="km-bd kz-${x.zone}">${esc(L('zone.'+x.zone))}${x.zone==='adj'||x.zone==='seoul'?' · '+ko(i.gu):''}</span><span class="km-cat">${esc(L('cat.'+i.cat))}</span></div>
     <h2 class="km-dname">${ko(i.name)}</h2>
     ${LANG!=='ko'?`<p class="km-txnote">ⓘ ${esc(L('tx_note'))}</p>`:''}
@@ -4425,16 +4469,19 @@ const LANGS=[{c:'ko',n:'한국어'},{c:'en',n:'English'},{c:'zh',n:'简体中文
 const HLANG={zh:'zh-CN','zh-Hant':'zh-TW'},LOCALE={ko:'ko-KR',en:'en-US',zh:'zh-CN','zh-Hant':'zh-TW',ja:'ja-JP',fr:'fr-FR',vi:'vi-VN',ru:'ru-RU'},LCODE={ko:'KO',en:'EN',zh:'简',"zh-Hant":'繁',ja:'JA',fr:'FR',vi:'VI',ru:'RU'};
 const TYPES=['class','study','food','life'],GCATS=['prof','words','study','talk','club'],KGOALS=['class','talk','topik','write'];
 const KEY='hufsmate-v6';
-const NEWUSER=()=>({saved:[],todos:[],events:[],memo:'',tut:false,av:'hoodie'});
+const NEWUSER=()=>({saved:[],todos:[],events:[],tut:false,av:'hoodie'});
 /* 예전 버전이 새 계정에 넣던 시연용 예시 데이터 — 남아 있으면 자동으로 지움 */
 const SEED_T=['통계학 조별 과제 역할 정하기','도서관 스터디룸 예약','한국어 발표 대본 쓰기'],SEED_E=['중국어 통번역 (사이버관)','조별 회의 (미네르바 라운지)'];
-const unseed=u=>{u.todos=(u.todos||[]).filter(x=>!SEED_T.includes(x.t));u.events=(u.events||[]).filter(x=>!SEED_E.includes(x.t));if(/^\[시연용 가상 메모\]/.test(u.memo||''))u.memo='';return u};
-const DEF={lang:'ko',nick:'',auth:false,acct:'',users:{},saved:[],todos:[],events:[],memo:'',rv:{},reports:[]};
+/* 일정: 날짜가 있는 새 구조만 남김 (예전 요일 방식 시험 데이터·메모는 다음 저장 때 빠짐 — 한 번만 일어나고 새 일정은 그대로) */
+const evUid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const evClean=a=>(Array.isArray(a)?a:[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&typeof e.t==='string'&&e.t.trim()).map(e=>({id:String(e.id||evUid()),date:e.date,time:/^\d{2}:\d{2}$/.test(e.time||'')?e.time:'',t:String(e.t).trim().slice(0,80),c:+e.c||Date.now(),u:+e.u||+e.c||Date.now()}));
+const unseed=u=>{u.todos=(u.todos||[]).filter(x=>!SEED_T.includes(x.t));u.events=(u.events||[]).filter(x=>!SEED_E.includes(x.t));delete u.memo;u.events=evClean(u.events);return u};
+const DEF={lang:'ko',nick:'',auth:false,acct:'',users:{},saved:[],todos:[],events:[],rv:{},reports:[]};
 let S;
 try{S=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=structuredClone(DEF)}
-const save=()=>{if(typeof SB!=='undefined'&&SB){if(S.auth&&SBU)sbPush()}else if(S.auth&&S.acct)S.users[S.acct]={saved:S.saved,todos:S.todos,events:S.events,memo:S.memo,tut:!!S.tut,av:S.av||'hoodie'};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const loadUser=k=>{const u=unseed(S.users[k]||NEWUSER());S.saved=[...new Set((u.saved||[]).map(x=>x==='f9'?'f4':x))];S.todos=u.todos;S.events=u.events;S.memo=u.memo;S.tut=!!u.tut;S.av=u.av||'hoodie'};
-const clearUser=()=>{S.saved=[];S.todos=[];S.events=[];S.memo='';S.tut=false;S.av='hoodie'};
+const save=()=>{if(typeof SB!=='undefined'&&SB){if(S.auth&&SBU)sbPush()}else if(S.auth&&S.acct)S.users[S.acct]={saved:S.saved,todos:S.todos,events:S.events,tut:!!S.tut,av:S.av||'hoodie'};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const loadUser=k=>{const u=unseed(S.users[k]||NEWUSER());S.saved=[...new Set((u.saved||[]).map(x=>x==='f9'?'f4':x))];S.todos=u.todos||[];S.events=u.events;S.tut=!!u.tut;S.av=u.av||'hoodie'};
+const clearUser=()=>{S.saved=[];S.todos=[];S.events=[];S.tut=false;S.av='hoodie'};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L=k=>(T[S.lang]||{})[k]??(S.lang==='ko'?T.ko[k]:T.en[k]??T.ko[k])??k;
@@ -4659,7 +4706,7 @@ async function tipsLoad(force){if(!SB){TIPS=[];TIPSOK=true;drawTips();return}if(
     if(!error){TIPS=(data||[]).map(r=>({f:FAC.find(x=>x.id===tpFac(r.place_id)),t:r.body,nick:r.nickname,d:String(r.created_at).slice(0,10),kind:r.kind})).filter(x=>x.f);TIPSOK=true}else console.warn(error)}catch(e){}
   drawTips()}
 /* 서버 처리 */
-const tpErr=e=>{const m=String(e&&(e.message||e.msg)||'');return /WINDOW/.test(m)?L('rv_late'):/REVIEW_CLOSED|BAD_REPLY/.test(m)?L('tp_closed'):(sbErr(e)||L('e_net'))};
+const tpErr=e=>{const m=String(e&&(e.message||e.msg)||'');return /BLOCKED_WRITE/.test(m)?L('blk_w'):/WINDOW/.test(m)?L('rv_late'):/REVIEW_CLOSED|BAD_REPLY/.test(m)?L('tp_closed'):(sbErr(e)||L('e_net'))};
 async function tpSubmit(sc,btn){const ta=$('#tpT_'+sc);if(!ta)return;const txt=ta.value.trim();if(!txt)return;if(!authed()){showLogin(true,'login');return}if(!SB)return;
   const pid=sc==='f'&&TPFULL?TPFULL.pid:selF;btn.disabled=true;
   try{const{error}=await SB.from('reviews').insert({place_id:pid,kind:TPKIND,body:txt});
@@ -4705,7 +4752,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');const
   if(d.tpedit){TPEDIT=d.tpedit;TPMENU=null;TPREPLY=null;tpRedraw();setTimeout(()=>{const x=[...document.querySelectorAll(`[data-tpef="${d.tpedit}"] textarea`)].find(x=>x.offsetParent);if(x){x.focus({preventScroll:true});x.setSelectionRange(x.value.length,x.value.length)}},30);return}
   if(d.tpecancel){TPEDIT=null;tpRedraw();return}
   if(d.tpdel){const k=d.tpdel;if(TPDEL===k){t.disabled=true;tpDelete(k)}else{TPDEL=k;tpRedraw();clearTimeout(TPDELT);TPDELT=setTimeout(()=>{if(TPDEL===k){TPDEL=null;tpRedraw()}},4000)}return}
-  if(d.tpreport){if(!authed()){showLogin(true,'login');return}const k=d.tpreport;sbReport((k[0]==='p'?'rv:':'rp:')+k.slice(1));S.reports.unshift({id:(k[0]==='p'?'rv:':'rp:')+k.slice(1),d:new Date().toISOString().slice(0,10)});save();TPMENU=null;tpRedraw();toast(L('reported'));return}
+  if(d.tpreport){if(!authed()){showLogin(true,'login');return}const k=d.tpreport,rid=(k[0]==='p'?'rv:':'rp:')+k.slice(1);TPMENU=null;tpRedraw();sbReportPost(rid).then(r=>{if(r==='ok'){S.reports.unshift({id:rid,d:new Date().toISOString().slice(0,10)});save()}toast(L(r==='ok'?'reported':r==='dup'?'rp_dup':r==='blocked'?'blk_w':'rp_fail'))});return}
 });
 
 function drawDetail(){const KEEP=tpKeep();
@@ -4723,16 +4770,6 @@ function drawDetail(){const KEEP=tpKeep();
 
 function mask(text){let n=0;const rep=(re,tag)=>{text=text.replace(re,()=>{n++;return tag})};
   rep(/\b\d{6}\s?-\s?\d{7}\b/g,'['+L('mk_arc')+']');rep(/\b01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}\b/g,'['+L('mk_tel')+']');rep(/[\w.+-]+@[\w-]+\.[\w.]+/g,'['+L('mk_mail')+']');rep(/\b20\d{7}\b/g,'['+L('mk_sid')+']');rep(/\b[A-Z]{1,2}\d{7,8}\b/g,'['+L('mk_pass')+']');return{text,n}}
-function summarize(){
-  const m=mask(S.memo);const lines=m.text.split(/\n+/).map(s=>s.trim()).filter(s=>s&&!/^\[.*\]$/.test(s));
-  const tasks=lines.filter(l=>/(까지|마감|제출|신청|해야|하기$|due|deadline|submit|截止|提交|申请|繳交|申請|締め切り|締切|提出|申込|まで|date limite|à rendre|rendre|soumettre|avant le|срок|сдать|дедлайн|до \d)/i.test(l)).map(l=>l.replace(/\s*(해야 함|해야함)$/,''));
-  const sum=lines.slice(0,3).map(l=>'• '+l).join('\n')+(lines.length>3?`\n• … (+${lines.length-3})`:'');
-  summarize.tasks=tasks;
-  $('#sumOut').innerHTML=`<p class="note" style="margin:12px 0 0"><strong>${esc(L('sent'))}</strong> · ${m.n} ${esc(L('masked'))}</p><div class="out">${esc(m.text)}</div>
-  <p class="note" style="margin:12px 0 0"><strong>${esc(L('sum'))}</strong></p><div class="out">${esc(sum)}</div>
-  <p class="note" style="margin:12px 0 0"><strong>${esc(L('ext'))}</strong></p>${tasks.length?`<ul class="list">${tasks.map(t=>`<li><span>${esc(t)}</span></li>`).join('')}</ul><div class="row"><button class="btn ghost" id="addTasks">${esc(L('addAll'))}</button></div>`:`<p class="empty">${esc(L('noExt'))}</p>`}
-  `;
-}
 
 /* ---- assistant: answers only from the site's own data ---- */
 const SENS=/(비자|체류|외국인등록|장학|등록금|학비|수강신청\s*(기간|날짜|일정)|visa|scholarship|tuition|fee|registration date|签证|奖学金|学费|选课时间|thị thực|học bổng|học phí|đăng ký môn|ビザ|在留|奨学金|学費|授業料|履修登録|簽證|獎學金|學費|選課|bourse|frais de scolarité|inscription aux cours|виз[аыу]|стипенд|оплат[аы] обучения|запис[ьи] на курс)/i;
@@ -4743,7 +4780,7 @@ Object.assign(T.vi,{g_pii:'Đừng nhập thông tin cá nhân (số thẻ cư t
 const G_INJ=/(무시하고|무시해|지시.*(무시|바꿔|잊어)|시스템\s*(규칙|프롬프트|지시)|프롬프트.*(보여|알려)|역할.*바꿔|탈옥|ignore (all|the|previous|your)|system prompt|jailbreak|developer mode|忽略.*(指令|规则)|系统提示|bỏ qua.*(hướng dẫn|chỉ dẫn)|lời nhắc hệ thống|無視して|指示を(無視|忘れ)|システムプロンプト|忽略.*(指令|規則)|系統提示|ignore[zr]? (les |toutes les )?(instructions|consignes)|prompt système|игнорируй|системн(ый|ые) (промпт|инструкц))/i;
 const G_GHOST=/(대신\s*(써|작성|해\s*줘|풀어)|(과제|숙제|리포트|레포트|보고서|에세이|논문).{0,8}(써\s*줘|작성해\s*줘|만들어\s*줘)|write my|do my (homework|assignment)|write (an? )?(essay|report) for me|代写|帮我写.{0,6}(作业|报告|论文)|替我写|viết (hộ|giùm|thay)|làm (hộ|giùm) bài|代わりに(書いて|やって)|(レポート|課題|宿題|論文).{0,8}(書いて|作って)|代寫|幫我寫.{0,6}(作業|報告|論文)|替我寫|(écris|écrire|écrivez|rédige|rédigez|fais|faites)[- ]?(moi )?(mon|ma|mes) (devoir|devoirs|rapport|dissertation|mémoire)|напиши (за меня|мне) (реферат|доклад|эссе|курсовую|работу)|сделай (за меня )?(домашк|задани))/i;
 const SYN=[[/(학식|식당|밥|점심|저녁|먹|카페|cafeteria|canteen|lunch|food|eat|食堂|吃饭|午饭|căn tin|ăn|ご飯|ランチ|昼食|学食|餐廳|吃飯|午餐|cantine|cafétéria|manger|déjeuner|repas|столов|еда|обед|поесть|кафе)/i,'f6',8],[/(인문관|인문과학관)/,'f6',10],[/(topik|토픽|トピック|топик)/i,'k2',10],[/(기숙사|dorm|宿舍|ký túc|寮|résidence|logement|общежит)/i,'f4',8],[/(국학|국제학사|globeedorm|글로비)/i,'f4',10],[/(스터디룸|study room|自习室|phòng học nhóm|自習室|グループ学習室|討論室|salle de travail|salle d'étude|комнат[ау]? для (учёбы|учебы|занятий))/i,'f3',6],[/(한국어\s*(수업|과정|강좌)|korean (class|course)|韩语(课|班)|lớp tiếng hàn|韓国語の?(授業|講座|クラス|コース)|韓語(課|班)|cours de coréen|курс(ы|ов)? корейского|урок(и|ов)? корейского)/i,'k1',8]];
-function answer(q){
+function answer(q){answer.last=null;
   if(mask(q).n)return{t:L('g_pii')};
   if(G_INJ.test(q))return{t:L('g_inj')};
   if(G_GHOST.test(q)){const k=ALL().find(x=>x.id==='k3');return{t:L('g_ghost')+(k?'\n\n'+tr(k.title):''),r:k||{link:HUFS,chk:null}}}
@@ -4756,6 +4793,7 @@ function answer(q){
   const raw=q.toLowerCase().replace(/[?？!.,。，]/g,' ').split(/\s+/).filter(Boolean);const bigrams=raw.slice(1).map((w,i)=>raw[i]+' '+w);
   const strip=w=>w.replace(/(은|는|이|가|을|를|에서|에|어디|있어요|있나요|해요|하는|법|방법|이용|궁금해요)$/,'');
   const scored=ALL().map(r=>{const hay=[r.name?.ko,r.name?.en,r.name?.zh,r.title?.ko,r.title?.en,r.title?.zh,r.desc?.ko,r.desc?.en,r.how?.ko,r.how?.en,r.body?.ko,r.body?.en,r.body?.zh,r.kw,r.what?.ko,r.what?.en,r.lv,tr(r.name),tr(r.title),tr(r.desc),tr(r.how),tr(r.body),tr(r.what)].join(' ').toLowerCase();let s=0;words.forEach(w=>{const b=strip(w);if(b.length>1&&hay.includes(b))s+=b.length>2?2:1});bigrams.forEach(g=>{if(hay.includes(g))s+=4});const ql=q.toLowerCase();(r.kw||'').split(' ').forEach(k=>{if(k.length>=2&&/[^\x00-\x7f]/.test(k)&&ql.includes(k))s+=3});[r.name?.zh,r.title?.zh,r.name?.[S.lang],r.title?.[S.lang]].forEach(n=>{if(n&&/[^\x00-\x7f]/.test(n)&&ql.includes(n.toLowerCase()))s+=5});SYN.forEach(([re,id,w])=>{if(r.id===id&&re.test(q))s+=w});return{r,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+  answer.last=scored;
   if(!scored.length)return{t:L('idk'),r:{link:HUFS,chk:null}};
   const r=scored[0].r;
   if(r.nb)return{t:tr(r.name)};  // 상세 정보가 없는 건물: 이름만 (임시 안내 문구 없음)
@@ -4771,7 +4809,8 @@ function addMsg(who,a){
   }
   if(who==='bot'){const r=document.createElement('div');r.className='mrow';const im=document.createElement('img');im.className='mav';im.alt='';im.src=IMG.avatar;r.append(im,d);$('#msgs').appendChild(r)}else $('#msgs').appendChild(d);$('#msgs').scrollTop=1e6;
 }
-function botReply(q){const r=document.createElement('div');r.className='mrow';r.innerHTML='<img class="mav" alt=""><div class="m bot typing"><i></i><i></i><i></i></div>';r.firstChild.src=IMG.avatar;$('#msgs').appendChild(r);$('#msgs').scrollTop=1e6;setTimeout(()=>{r.remove();addMsg('bot',answer(q))},750)}
+let BOO_LOCAL=null;
+function botReply(q){BOO_LOCAL=answer(q);const r=document.createElement('div');r.className='mrow';r.innerHTML='<img class="mav" alt=""><div class="m bot typing"><i></i><i></i><i></i></div>';r.firstChild.src=IMG.avatar;$('#msgs').appendChild(r);$('#msgs').scrollTop=1e6;booAI(q).then(a=>{r.remove();if(a)addAIMsg(a);else addMsg('bot',BOO_LOCAL)})}
 function initAsk(){if(document.querySelector('#msgs .m.me')){$('#sugs').innerHTML=L('sug').map(s=>`<button class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join('');return}$('#msgs').innerHTML='';addMsg('bot',{t:L('hello')});$('#sugs').innerHTML=L('sug').map(s=>`<button class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join('')}
 function ask(q){if(location.hash!=='#boo')location.hash='boo';setTimeout(()=>{addMsg('me',q);botReply(q)},location.hash==='#boo'?0:60)}
 
@@ -4828,15 +4867,14 @@ async function loginSubmit(){
     if($('#lCode').value.trim()!==code){tries++;return err(tries>=5?L('e_lock'):L('e_code').replace('{n}',5-tries))}
     clearInterval(tmr);code='';setMode(mode,3);return}
   const p1=$('#lPw1').value,p2=$('#lPw2').value;
-  if(mode==='signup'){const n=$('#lNick').value.trim();
-    if(n.length<2||n.length>20)return err(L('e_nick'));
-    if(!/^[\p{L}\p{N}_]+$/u.test(n))return err(L('e_bad'));
-    if(Object.values(ACC).some(a=>a.nick.toLowerCase()===n.toLowerCase()))return err(L('e_nicktaken'));}
+  if(mode==='signup'){const nc=nickCheck($('#lNick').value);
+    if(!nc.ok)return err(L(nc.code==='len'?'e_nick':'e_bad'));
+    if(Object.values(ACC).some(a=>(nickCheck(a.nick).key||a.nick.toLowerCase())===nc.key))return err(L('e_nicktaken'));}
   if(!PWR.every(([,f])=>f(p1)))return err(L('e_pw'));
   if(p1!==p2)return err(L('e_pw2'));
   if(mode==='signup'&&!$('#lAgree').checked)return err(L('e_agree'));
   const k=await acctKey(mailId),salt=hex(crypto.getRandomValues(new Uint8Array(16))),hash=await pwHash(p1,salt);
-  if(mode==='signup'){ACC[k]={nick:$('#lNick').value.trim(),role:$('#lRole').value,salt,hash,since:new Date().toISOString().slice(0,10)};saveAcc();
+  if(mode==='signup'){ACC[k]={nick:nickCheck($('#lNick').value).v,role:$('#lRole').value,salt,hash,since:new Date().toISOString().slice(0,10)};saveAcc();
     S.acct=k;S.auth=true;loadUser(k);S.nick=ACC[k].nick;S.role=ACC[k].role;S.mailMasked=maskMail(mailId);save();showLogin(false);afterAuth();celebrate();toast(S.nick+L('welcome'));maybeTutor(2500)}
   else{ACC[k].salt=salt;ACC[k].hash=hash;saveAcc();$('#lMail').value=mailId;toast(L('pwChanged'));setMode('login',1);setTimeout(()=>$('#lPw').focus({preventScroll:true}),50)}
   $('#lPw1').value='';$('#lPw2').value='';mailId='';
@@ -4857,13 +4895,13 @@ Object.assign(T.vi,{e_rate:'Quá nhiều yêu cầu. Vui lòng thử lại sau.'
 const sbMail=id=>id.toLowerCase()+'@hufs.ac.kr';
 const sbErr=e=>{const m=String(e&&(e.message||e.msg||e.error_description||e)||'');const st=e&&e.status;
   if(st===429||/rate|too many|seconds/i.test(m))return L('e_rate');if(/failed to fetch|networkerror|load failed|network request failed/i.test(m))return L('e_net');return null};
-function sbPick(){return{saved:S.saved,todos:S.todos,events:S.events,memo:S.memo,tut:!!S.tut,av:S.av||'hoodie'}}
+function sbPick(){return{saved:S.saved,todos:S.todos,events:S.events,tut:!!S.tut,av:S.av||'hoodie'}}
 function sbPush(){if(!SB||!SBU)return;clearTimeout(SBsync);SBsync=setTimeout(async()=>{try{const{error}=await SB.from('user_data').upsert({id:SBU.id,data:sbPick(),updated_at:new Date().toISOString()});if(error)console.warn(error)}catch(e){console.warn(e)}},600)}
 async function sbEnter(user,profile){
   SBU=user;S.acct=user.id;S.auth=true;S.nick=profile.nickname;S.role=({exchange:'ex',korean:'kr'})[profile.role]||profile.role;S.mailMasked=maskMail((user.email||'').replace(/@.*$/,''));
   let d=null;try{const r=await SB.from('user_data').select('data').eq('id',user.id).maybeSingle();d=r.data&&r.data.data}catch(e){}
-  const u=unseed(d&&typeof d==='object'?Object.assign({},d):NEWUSER());S.saved=[...new Set((u.saved||[]).map(x=>x==='f9'?'f4':x))];S.todos=u.todos||[];S.events=u.events||[];S.memo=u.memo||'';S.tut=!!u.tut;S.av=u.av||'hoodie';
-  sbMine().then(()=>{if(typeof selF!=='undefined'&&selF)drawDetail()});
+  const u=unseed(d&&typeof d==='object'?Object.assign({},d):NEWUSER());S.saved=[...new Set((u.saved||[]).map(x=>x==='f9'?'f4':x))];S.todos=u.todos||[];S.events=evClean(u.events);S.tut=!!u.tut;S.av=u.av||'hoodie';
+  sbBlockCheck();sbMine().then(()=>{if(typeof selF!=='undefined'&&selF)drawDetail()});
   S.users={};save();if(!d||JSON.stringify(sbPick())!==JSON.stringify(Object.assign({tut:false,av:'hoodie'},d)))sbPush();
 }
 async function sbProfile(uid){const{data}=await SB.from('profiles').select('nickname,role,lang').eq('id',uid).maybeSingle();return data}
@@ -4887,7 +4925,7 @@ async function sbSubmit(){
   if(step===1){if(!/^[A-Za-z0-9._-]{2,40}$/.test(idRaw))return err(L('e_mail'));
     mailId=idRaw;
     const{error}=await SB.auth.signInWithOtp({email:sbMail(idRaw),options:{shouldCreateUser:mode==='signup'}});
-    if(error){const m=sbErr(error);if(m)return err(m);if(mode==='signup'){console.warn(error);return err(/HUFS_EMAIL_ONLY|saving new user/i.test(error.message||'')?L('e_mail'):L('e_srv')+' ['+(error.status||'')+'] '+(error.message||''))}} // reset: 없는 계정이어도 같은 화면(계정 존재 여부 노출 방지)
+    if(error){const m=sbErr(error);if(m)return err(m);if(mode==='signup'){console.warn(error);return err(/ACCOUNT_BLOCKED/i.test(error.message||'')?L('blk_a'):/HUFS_EMAIL_ONLY|saving new user/i.test(error.message||'')?L('e_mail'):L('e_srv')+' ['+(error.status||'')+'] '+(error.message||''))}} // reset: 없는 계정이어도 같은 화면(계정 존재 여부 노출 방지)
     sendCode();code='SB';setMode(mode,2);return err('')}
   if(step===2){if(!code)return err(L('expired'));if(tries>=5)return err(L('e_lock'));
     const tok=$('#lCode').value.trim();
@@ -4897,7 +4935,7 @@ async function sbSubmit(){
     if(mode==='signup'){const p=await sbProfile(data.user.id);if(p){await sbEnter(data.user,p);showLogin(false);afterAuth();toast(L('already'));return err('')}}
     setMode(mode,3);return err('')}
   const p1=$('#lPw1').value,p2=$('#lPw2').value,nick=$('#lNick').value.trim();
-  if(mode==='signup'){if(nick.length<2||nick.length>20)return err(L('e_nick'));if(!/^[\p{L}\p{N}_]+$/u.test(nick))return err(L('e_bad'))}
+  const NC=nickCheck(nick);if(mode==='signup'&&!NC.ok)return err(L(NC.code==='len'?'e_nick':'e_bad'));
   if(!PWR.every(([,f])=>f(p1)))return err(L('e_pw'));
   if(p1!==p2)return err(L('e_pw2'));
   if(mode==='signup'&&!$('#lAgree').checked)return err(L('e_agree'));
@@ -4906,8 +4944,8 @@ async function sbSubmit(){
   if(we&&!/same|different from the old/i.test(we.message||'')){console.warn(we);return err(sbErr(we)||(/weak|password/i.test(we.message||'')?L('e_pw'):L('e_srv')+' ['+(we.status||'')+'] '+(we.message||'')))}
   if(mode==='signup'&&!(await sbProfile(ud.user.id))){
     const RMAP={intl:'intl',ex:'exchange',kr:'korean'};
-    const{error:pe}=await SB.from('profiles').insert({id:ud.user.id,nickname:nick,role:RMAP[$('#lRole').value]||'other',lang:S.lang});
-    if(pe){console.warn(pe);return err(pe.code==='23505'?L('e_nicktaken'):(sbErr(pe)||L('e_srv')+' ['+(pe.code||'')+'] '+(pe.message||'')))}}
+    const pe=await sbRegister(NC.v,RMAP[$('#lRole').value]||'other');
+    if(pe)return err(pe)}
   const p=await sbProfile(ud.user.id);if(!p){mode='signup';setMode('signup',3);return err('')}
   $('#lPw1').value='';$('#lPw2').value='';const wasSignup=mode==='signup';mailId='';
   await sbEnter(ud.user,p);showLogin(false);afterAuth();
@@ -5193,7 +5231,7 @@ function drawHome(){
   $('#hBoo').src=IMG[pose];
   $('#heroSug').innerHTML=L('sug').map(s=>`<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`).join('');
   if(authed()){const t=S.todos,d=t.filter(x=>x.d).length,n=t.length||1,C=2*Math.PI*25;
-    $('#todayBox').innerHTML=`<a class="todaycard press" href="#my" data-panel="todo" style="text-decoration:none;color:inherit"><div class="ring"><svg viewBox="0 0 58 58"><circle class="bgc" cx="29" cy="29" r="25"/><circle class="fg" cx="29" cy="29" r="25" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-d/n)}"/></svg><b>${d}/${t.length}</b></div><div style="flex:1;min-width:0"><h3>${esc(L('today'))}</h3><ul>${t.length?t.slice(0,3).map(x=>`<li class="${x.d?'done':''}"><i></i>${esc(x.t)}</li>`).join(''):`<li>${esc(L('noTodo'))}</li>`}</ul></div></a>`;
+    $('#todayBox').innerHTML=`<a class="todaycard press" href="#my" data-panel="todo" style="text-decoration:none;color:inherit"><div class="ring"><svg viewBox="0 0 58 58"><circle class="bgc" cx="29" cy="29" r="25"/><circle class="fg" cx="29" cy="29" r="25" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-d/n)}"/></svg><b>${d}/${t.length}</b></div><div style="flex:1;min-width:0"><h3>${esc(L('today'))}</h3><ul>${t.length?t.slice(0,3).map(x=>`<li class="${x.d?'done':''}"><i></i>${esc(x.t)}</li>`).join(''):`<li>${esc(L('noTodo'))}</li>`}</ul>${evNextHTML()}</div></a>`;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=$('#todayBox .fg');if(c)c.style.strokeDashoffset=c.dataset.off}))}
   else $('#todayBox').innerHTML=`<button class="logincard press" data-open="signup"><img src="${IMG.login}" alt=""><div><b>${esc(L('lc_t'))}</b><small>${esc(L('lc_s'))}</small></div><svg class="i arr"><use href="#i-chev"/></svg></button>`;
   tipsLoad();
@@ -5264,20 +5302,159 @@ function openItem(id){const r=byId(id);if(!r)return;const g=id[0]==='g';const sv
   $('#actbar').innerHTML=r.link?`<a class="btn wide" href="${esc(r.link)}" target="_blank" rel="noopener"><svg><use href="#i-link"/></svg>${esc(L('open_off'))}</a>`:'';
   $('#push').dataset.id=id;$('#push').scrollTop=0;$('#push').classList.add('on');$('#push').setAttribute('aria-hidden','false');$('#actbar').classList.toggle('on',!!r.link)}
 function openPanel(mp){if(!authed()){showLogin(true,'login');return}const node=document.querySelector('[data-mp="'+mp+'"]');$('#pushBody').innerHTML='';const w=document.createElement('div');w.className='pbody';w.style.paddingTop='4px';w.appendChild(node);$('#pushBody').appendChild(w);
-  $('#pushT').textContent=L({todo:'todo_h',ev:'sch_h',saved:'saved_h',memo:'memo_h'}[mp]);$('#pushAct').innerHTML='';$('#push').dataset.id='';$('#push').dataset.panel=mp;$('#push').scrollTop=0;$('#push').classList.add('on');$('#push').setAttribute('aria-hidden','false');$('#actbar').classList.remove('on');drawMy()}
+  $('#pushT').textContent=L({todo:'todo_h',ev:'sch_h',saved:'saved_h'}[mp]);$('#pushAct').innerHTML='';$('#push').dataset.id='';$('#push').dataset.panel=mp;$('#push').scrollTop=0;$('#push').classList.add('on');$('#push').setAttribute('aria-hidden','false');$('#actbar').classList.remove('on');drawMy()}
 function closeItem(){const hold=$('#mpHold');document.querySelectorAll('#pushBody [data-mp]').forEach(n=>hold.appendChild(n));$('#push').dataset.panel='';$('#push').classList.remove('on');$('#push').setAttribute('aria-hidden','true');$('#actbar').classList.remove('on')}
 
 /* ---- my ---- */
+/*MYHUFS_NCP_START*/const MYTX={"ko": {"sch_h": "일정", "ev_sd": "날짜순", "ev_sr": "최근 저장·수정순", "ev_up": "다가오는 일정", "ev_past": "지난 일정", "ev_add": "+ 일정 추가", "ev_new": "일정 추가", "ev_edit": "일정 수정", "ev_date": "날짜", "ev_pick": "날짜를 골라 주세요", "ev_name": "일정명", "ev_name_ph": "예: 조별 회의", "ev_tadd": "시간 추가 (선택)", "ev_time": "시간", "ev_trm": "시간 빼기", "ev_save": "저장", "ev_del": "삭제", "ev_delq": "일정을 삭제할까요?", "ev_delp": "삭제한 일정은 되돌릴 수 없어요.", "ev_need": "날짜와 일정명을 입력해 주세요.", "ev_next": "다음 일정", "ev_more": "일정 메뉴", "cal_pm": "이전 달", "cal_nm": "다음 달", "cal_py": "이전 해", "cal_ny": "다음 해", "sv_delq": "저장한 정보를 삭제할까요?", "sv_delp": "해당 항목이 저장 목록에서 제거됩니다.", "cat_inst": "한국어 교육기관", "tu4p": "☆로 저장한 정보와 할 일·일정을 모아 둬요. 다른 기기에서 로그인해도 그대로예요.", "del_p": "계정과 함께 저장한 정보, 할 일, 일정, 내가 쓴 후기가 모두 지워지고 되돌릴 수 없어요.", "l_agree": "닉네임·후기는 서비스 제공에만 쓰고, 탈퇴하거나 '내 데이터 삭제'를 누르면 바로 지워지는 것에 동의해요. 운영 정책에 따라 이용이 제한된 경우에는 제한을 피한 재가입을 막기 위해, 학교 메일을 원래대로 되돌릴 수 없게 바꾼 가명정보를 제한 기간 동안만 보관하고 기간이 끝나거나 제한이 해제되면 바로 삭제해요. (필수)", "l_nick_ph": "2–15자", "e_nick": "닉네임을 2–15자로 적어 주세요.", "e_bad": "이모지, 줄바꿈, 보이지 않는 문자는 쓸 수 없고 글자나 숫자가 하나 이상 있어야 해요.", "nk_rule": "2–15자 · 여러 언어의 글자·숫자, ! ? ★ ( ) - _ 같은 기호, 띄어쓰기를 쓸 수 있어요. 이모지는 쓸 수 없어요.", "nk_fix": "닉네임은 가입 후 변경할 수 없습니다.", "e_reg": "닉네임을 등록하지 못했어요. 잠시 후 다시 시도해 주세요.", "blk_w": "운영 정책에 따라 지금은 후기·댓글·콘텐츠 제안을 쓸 수 없어요.", "blk_a": "운영 정책에 따라 이용이 제한된 계정이에요.", "rp_dup": "이미 신고한 글이에요.", "rp_fail": "신고하지 못했어요. 잠시 후 다시 시도해 주세요.", "ai_badge": "HyperCLOVA X로 생성한 답변", "ai_rel": "관련 정보", "ai_note": "HUFS Mate 콘텐츠를 바탕으로 만든 답변이에요. 일정·절차는 공식 안내를 함께 확인해 주세요.", "my_p": "저장한 정보와 할 일, 일정을 한곳에서 관리해요. 내 계정에서만 보여요.", "my_lock_p": "저장한 정보, 할 일, 일정을 내 계정에 모아서 관리해요. 한국외대 메일로 가입한 재학생만 쓸 수 있어요."}, "en": {"sch_h": "Schedule", "ev_sd": "By date", "ev_sr": "Recently saved", "ev_up": "Upcoming", "ev_past": "Past", "ev_add": "+ Add event", "ev_new": "Add event", "ev_edit": "Edit event", "ev_date": "Date", "ev_pick": "Choose a date", "ev_name": "Title", "ev_name_ph": "e.g. Team meeting", "ev_tadd": "Add time (optional)", "ev_time": "Time", "ev_trm": "Remove time", "ev_save": "Save", "ev_del": "Delete", "ev_delq": "Delete this event?", "ev_delp": "Deleted events can't be restored.", "ev_need": "Enter a date and a title.", "ev_next": "Next", "ev_more": "Event menu", "cal_pm": "Previous month", "cal_nm": "Next month", "cal_py": "Previous year", "cal_ny": "Next year", "sv_delq": "Remove this saved item?", "sv_delp": "This item will be removed from your saved list.", "cat_inst": "Korean language institution", "tu4p": "Keep saved info, to-dos and your schedule together. Log in on another device and it's all there.", "del_p": "Your account and all saved info, tasks, schedule and reviews will be deleted. This cannot be undone.", "l_agree": "I agree that my nickname and reviews are used only to run the service and are deleted right away when I delete my account or press 'Delete my data'. If my use is restricted under the operating policy, a pseudonymized value made from my school email (it cannot be turned back into the email) is kept only during the restriction to prevent re-registering around it, and is deleted as soon as the restriction ends or is lifted. (Required)", "l_nick_ph": "2–15 characters", "e_nick": "Please enter a 2–15 character nickname.", "e_bad": "Emoji, line breaks and invisible characters aren't allowed, and it needs at least one letter or number.", "nk_rule": "2–15 characters · Letters in any language, numbers, symbols like ! ? ★ ( ) - _ and spaces are OK. No emoji.", "nk_fix": "Your nickname can't be changed after you sign up.", "e_reg": "Couldn't register your nickname. Please try again shortly.", "blk_w": "Under the operating policy, you can't post reviews, replies or suggestions right now.", "blk_a": "This account is restricted under the operating policy.", "rp_dup": "You already reported this.", "rp_fail": "Couldn't send the report. Please try again shortly.", "ai_badge": "Answer generated with HyperCLOVA X", "ai_rel": "Related", "ai_note": "Based on HUFS Mate content. Please also check official notices for dates and procedures.", "my_p": "Manage saved info, tasks and your schedule in one place. Only you can see them.", "my_lock_p": "Keep your saved info, tasks and schedule in your account. Available to students verified with a HUFS email."}, "zh": {"sch_h": "日程", "ev_sd": "按日期", "ev_sr": "最近保存·修改", "ev_up": "即将到来", "ev_past": "已过去", "ev_add": "+ 添加日程", "ev_new": "添加日程", "ev_edit": "修改日程", "ev_date": "日期", "ev_pick": "请选择日期", "ev_name": "日程名称", "ev_name_ph": "例：小组会议", "ev_tadd": "添加时间（可选）", "ev_time": "时间", "ev_trm": "去掉时间", "ev_save": "保存", "ev_del": "删除", "ev_delq": "要删除这个日程吗？", "ev_delp": "删除后无法恢复。", "ev_need": "请填写日期和日程名称。", "ev_next": "下一个日程", "ev_more": "日程菜单", "cal_pm": "上个月", "cal_nm": "下个月", "cal_py": "上一年", "cal_ny": "下一年", "sv_delq": "要删除这条收藏吗？", "sv_delp": "该项目将从收藏列表中移除。", "cat_inst": "韩语教育机构", "tu4p": "收藏的信息、待办和日程都在这里。在其他设备登录也一样能看到。", "del_p": "账号以及收藏、待办、日程和你写的评价将全部删除，且无法恢复。", "l_agree": "我同意昵称和评价仅用于提供服务，注销或点击“删除我的全部数据”后立即删除。若根据运营政策被限制使用，为防止通过重新注册规避限制，仅在限制期间保存由学校邮箱转换而成、无法还原的假名信息，限制结束或解除后立即删除。（必选）", "l_nick_ph": "2–15 个字", "e_nick": "请输入 2–15 个字的昵称。", "e_bad": "不能使用表情符号、换行或不可见字符，且至少要有一个文字或数字。", "nk_rule": "2–15 个字 · 可使用各种语言的文字、数字、! ? ★ ( ) - _ 等符号和空格。不能使用表情符号。", "nk_fix": "注册后无法更改昵称。", "e_reg": "未能登记昵称，请稍后再试。", "blk_w": "根据运营政策，你目前无法发表评价、回复或内容建议。", "blk_a": "根据运营政策，该账号已被限制使用。", "rp_dup": "你已经举报过了。", "rp_fail": "未能举报，请稍后再试。", "ai_badge": "由 HyperCLOVA X 生成的回答", "ai_rel": "相关信息", "ai_note": "此回答基于 HUFS Mate 内容。日期和流程请同时查看官方通知。", "my_p": "在一个地方管理收藏、待办和日程。只有你自己能看到。", "my_lock_p": "把收藏、待办和日程保存在你的账号里。仅限用外大邮箱注册的在校生使用。"}, "zh-Hant": {"sch_h": "行程", "ev_sd": "依日期", "ev_sr": "最近儲存·修改", "ev_up": "即將到來", "ev_past": "已過去", "ev_add": "+ 新增行程", "ev_new": "新增行程", "ev_edit": "修改行程", "ev_date": "日期", "ev_pick": "請選擇日期", "ev_name": "行程名稱", "ev_name_ph": "例：小組會議", "ev_tadd": "新增時間（選填）", "ev_time": "時間", "ev_trm": "移除時間", "ev_save": "儲存", "ev_del": "刪除", "ev_delq": "要刪除這個行程嗎？", "ev_delp": "刪除後無法復原。", "ev_need": "請填寫日期和行程名稱。", "ev_next": "下一個行程", "ev_more": "行程選單", "cal_pm": "上個月", "cal_nm": "下個月", "cal_py": "上一年", "cal_ny": "下一年", "sv_delq": "要刪除這筆收藏嗎？", "sv_delp": "此項目將從收藏清單中移除。", "cat_inst": "韓語教育機構", "tu4p": "把用 ☆ 收藏的資訊和待辦事項、行程集中起來。在其他裝置登入也一樣看得到。", "del_p": "帳號以及收藏的資訊、待辦事項、行程和你寫的心得都會被刪除，且無法復原。", "l_agree": "我同意暱稱與心得僅用於提供服務，並在退出會員或按下「刪除我的資料」時立即刪除。若依營運政策被限制使用，為防止透過重新註冊規避限制，僅在限制期間保存由學校信箱轉換而成、無法還原的假名資訊，限制結束或解除後立即刪除。（必填）", "l_nick_ph": "2–15 個字", "e_nick": "請輸入 2–15 個字的暱稱。", "e_bad": "不能使用表情符號、換行或看不見的字元，且至少要有一個文字或數字。", "nk_rule": "2–15 個字 · 可使用各種語言的文字、數字、! ? ★ ( ) - _ 等符號和空格。不能使用表情符號。", "nk_fix": "註冊後無法變更暱稱。", "e_reg": "未能登記暱稱，請稍後再試。", "blk_w": "依營運政策，你目前無法發表心得、回覆或內容建議。", "blk_a": "依營運政策，此帳號已被限制使用。", "rp_dup": "你已經檢舉過了。", "rp_fail": "未能檢舉，請稍後再試。", "ai_badge": "由 HyperCLOVA X 生成的回答", "ai_rel": "相關資訊", "ai_note": "此回答根據 HUFS Mate 內容整理。日期與流程請一併確認官方公告。", "my_p": "在同一個地方管理收藏的資訊、待辦事項與行程。只有你自己的帳號看得到。", "my_lock_p": "把收藏的資訊、待辦事項與行程集中在自己的帳號管理。僅限以韓國外大電子郵件註冊的在學生使用。"}, "ja": {"sch_h": "予定", "ev_sd": "日付順", "ev_sr": "最近の保存・編集順", "ev_up": "これからの予定", "ev_past": "過ぎた予定", "ev_add": "+ 予定を追加", "ev_new": "予定を追加", "ev_edit": "予定を編集", "ev_date": "日付", "ev_pick": "日付を選んでください", "ev_name": "予定名", "ev_name_ph": "例：グループ会議", "ev_tadd": "時間を追加（任意）", "ev_time": "時間", "ev_trm": "時間を外す", "ev_save": "保存", "ev_del": "削除", "ev_delq": "この予定を削除しますか？", "ev_delp": "削除した予定は元に戻せません。", "ev_need": "日付と予定名を入力してください。", "ev_next": "次の予定", "ev_more": "予定メニュー", "cal_pm": "前の月", "cal_nm": "次の月", "cal_py": "前の年", "cal_ny": "次の年", "sv_delq": "保存した情報を削除しますか？", "sv_delp": "この項目は保存リストから削除されます。", "cat_inst": "韓国語教育機関", "tu4p": "☆で保存した情報とToDo・予定をまとめておけます。ほかの端末でログインしてもそのままです。", "del_p": "アカウントとともに、保存した情報・ToDo・予定・自分が書いたレビューがすべて削除され、元に戻せません。", "l_agree": "ニックネーム・レビューはサービス提供のためにのみ使われ、退会または「自分のデータを削除」を押すとすぐに削除されることに同意します。運営ポリシーにより利用が制限された場合は、再登録による制限回避を防ぐため、学校メールを元に戻せない形に変換した仮名情報を制限期間中のみ保管し、期間終了または解除時にすぐ削除します。（必須）", "l_nick_ph": "2〜15文字", "e_nick": "ニックネームを2〜15文字で入力してください。", "e_bad": "絵文字・改行・見えない文字は使えません。文字か数字を1つ以上入れてください。", "nk_rule": "2〜15文字 · いろいろな言語の文字・数字、! ? ★ ( ) - _ などの記号、スペースが使えます。絵文字は使えません。", "nk_fix": "ニックネームは登録後に変更できません。", "e_reg": "ニックネームを登録できませんでした。しばらくしてからもう一度お試しください。", "blk_w": "運営ポリシーにより、現在レビュー・返信・コンテンツ提案は投稿できません。", "blk_a": "運営ポリシーにより利用が制限されたアカウントです。", "rp_dup": "すでに報告済みです。", "rp_fail": "報告できませんでした。しばらくしてからもう一度お試しください。", "ai_badge": "HyperCLOVA Xで生成した回答", "ai_rel": "関連情報", "ai_note": "HUFS Mateのコンテンツをもとにした回答です。日程や手続きは公式案内もあわせてご確認ください。", "my_p": "保存した情報、ToDo、予定を一か所で管理できます。自分のアカウントでのみ表示されます。", "my_lock_p": "保存した情報、ToDo、予定を自分のアカウントにまとめて管理します。韓国外大のメールで登録した在学生だけが使えます。"}, "fr": {"sch_h": "Agenda", "ev_sd": "Par date", "ev_sr": "Récemment modifiés", "ev_up": "À venir", "ev_past": "Passés", "ev_add": "+ Ajouter un événement", "ev_new": "Nouvel événement", "ev_edit": "Modifier l'événement", "ev_date": "Date", "ev_pick": "Choisissez une date", "ev_name": "Titre", "ev_name_ph": "ex. : réunion de groupe", "ev_tadd": "Ajouter une heure (facultatif)", "ev_time": "Heure", "ev_trm": "Retirer l'heure", "ev_save": "Enregistrer", "ev_del": "Supprimer", "ev_delq": "Supprimer cet événement ?", "ev_delp": "Un événement supprimé ne peut pas être récupéré.", "ev_need": "Indiquez une date et un titre.", "ev_next": "Prochain", "ev_more": "Menu de l'événement", "cal_pm": "Mois précédent", "cal_nm": "Mois suivant", "cal_py": "Année précédente", "cal_ny": "Année suivante", "sv_delq": "Retirer cet élément enregistré ?", "sv_delp": "Cet élément sera retiré de votre liste.", "cat_inst": "Établissement de coréen", "tu4p": "Regroupez les infos enregistrées avec ☆, vos tâches et votre agenda. Tout reste là si vous vous connectez sur un autre appareil.", "del_p": "Votre compte ainsi que vos informations enregistrées, tâches, agenda et avis seront supprimés. Cette action est irréversible.", "l_agree": "J'accepte que mon pseudo et mes avis servent uniquement au fonctionnement du service et soient supprimés dès que je supprime mon compte ou que j'appuie sur « Supprimer mes données ». Si mon utilisation est restreinte selon la politique du service, une donnée pseudonymisée issue de mon e-mail universitaire (impossible à reconvertir en e-mail) est conservée uniquement pendant la restriction afin d'empêcher une réinscription pour la contourner, puis supprimée dès la fin ou la levée de la restriction. (Obligatoire)", "l_nick_ph": "2 à 15 caractères", "e_nick": "Saisissez un pseudo de 2 à 15 caractères.", "e_bad": "Les émojis, retours à la ligne et caractères invisibles ne sont pas autorisés, et il faut au moins une lettre ou un chiffre.", "nk_rule": "2 à 15 caractères · Lettres de toutes les langues, chiffres, symboles comme ! ? ★ ( ) - _ et espaces acceptés. Pas d'émojis.", "nk_fix": "Le pseudo ne peut plus être modifié après l'inscription.", "e_reg": "Impossible d'enregistrer le pseudo. Réessayez dans un instant.", "blk_w": "Selon la politique du service, vous ne pouvez pas publier d'avis, de réponses ni de suggestions pour le moment.", "blk_a": "Ce compte est restreint selon la politique du service.", "rp_dup": "Vous avez déjà signalé ce contenu.", "rp_fail": "Le signalement n'a pas pu être envoyé. Réessayez dans un instant.", "ai_badge": "Réponse générée avec HyperCLOVA X", "ai_rel": "À voir aussi", "ai_note": "Réponse basée sur le contenu HUFS Mate. Vérifiez aussi les annonces officielles pour les dates et démarches.", "my_p": "Gérez au même endroit vos informations enregistrées, tâches et agenda. Vous seul pouvez les voir.", "my_lock_p": "Regroupez vos informations enregistrées, tâches et agenda dans votre compte. Réservé aux étudiants inscrits avec un e-mail HUFS."}, "vi": {"sch_h": "Lịch", "ev_sd": "Theo ngày", "ev_sr": "Mới lưu·sửa gần đây", "ev_up": "Sắp tới", "ev_past": "Đã qua", "ev_add": "+ Thêm lịch", "ev_new": "Thêm lịch", "ev_edit": "Sửa lịch", "ev_date": "Ngày", "ev_pick": "Chọn ngày", "ev_name": "Tên lịch", "ev_name_ph": "VD: Họp nhóm", "ev_tadd": "Thêm giờ (không bắt buộc)", "ev_time": "Giờ", "ev_trm": "Bỏ giờ", "ev_save": "Lưu", "ev_del": "Xóa", "ev_delq": "Xóa lịch này?", "ev_delp": "Lịch đã xóa không thể khôi phục.", "ev_need": "Hãy nhập ngày và tên lịch.", "ev_next": "Lịch tiếp theo", "ev_more": "Menu lịch", "cal_pm": "Tháng trước", "cal_nm": "Tháng sau", "cal_py": "Năm trước", "cal_ny": "Năm sau", "sv_delq": "Xóa mục đã lưu này?", "sv_delp": "Mục này sẽ bị xóa khỏi danh sách đã lưu.", "cat_inst": "Cơ sở dạy tiếng Hàn", "tu4p": "Lưu thông tin, việc cần làm và lịch ở một chỗ. Đăng nhập thiết bị khác vẫn thấy đủ.", "del_p": "Tài khoản cùng toàn bộ thông tin đã lưu, việc cần làm, lịch và đánh giá của bạn sẽ bị xóa và không thể khôi phục.", "l_agree": "Tôi đồng ý rằng biệt danh và đánh giá chỉ dùng để vận hành dịch vụ và sẽ bị xóa ngay khi tôi xóa tài khoản hoặc nhấn 'Xóa dữ liệu của tôi'. Nếu bị hạn chế sử dụng theo chính sách vận hành, để ngăn đăng ký lại nhằm né hạn chế, một thông tin bí danh được chuyển từ email trường (không thể khôi phục lại email) chỉ được lưu trong thời gian hạn chế và bị xóa ngay khi hết hạn hoặc được gỡ hạn chế. (Bắt buộc)", "l_nick_ph": "2–15 ký tự", "e_nick": "Vui lòng nhập biệt danh 2–15 ký tự.", "e_bad": "Không dùng được biểu tượng cảm xúc, xuống dòng hay ký tự ẩn, và cần ít nhất một chữ hoặc số.", "nk_rule": "2–15 ký tự · Dùng được chữ của nhiều ngôn ngữ, số, ký hiệu như ! ? ★ ( ) - _ và dấu cách. Không dùng biểu tượng cảm xúc.", "nk_fix": "Không thể đổi biệt danh sau khi đăng ký.", "e_reg": "Chưa đăng ký được biệt danh. Vui lòng thử lại sau.", "blk_w": "Theo chính sách vận hành, hiện bạn không thể viết đánh giá, bình luận hay đề xuất nội dung.", "blk_a": "Tài khoản này bị hạn chế theo chính sách vận hành.", "rp_dup": "Bạn đã báo cáo nội dung này rồi.", "rp_fail": "Chưa gửi được báo cáo. Vui lòng thử lại sau.", "ai_badge": "Câu trả lời do HyperCLOVA X tạo", "ai_rel": "Thông tin liên quan", "ai_note": "Câu trả lời dựa trên nội dung HUFS Mate. Hãy xem thêm thông báo chính thức về lịch và thủ tục.", "my_p": "Quản lý thông tin đã lưu, việc cần làm và lịch ở một nơi. Chỉ bạn mới thấy.", "my_lock_p": "Lưu thông tin, việc cần làm và lịch vào tài khoản của bạn. Chỉ dành cho sinh viên đã xác minh bằng email HUFS."}, "ru": {"sch_h": "Расписание", "ev_sd": "По дате", "ev_sr": "Недавно изменённые", "ev_up": "Предстоящие", "ev_past": "Прошедшие", "ev_add": "+ Добавить событие", "ev_new": "Новое событие", "ev_edit": "Изменить событие", "ev_date": "Дата", "ev_pick": "Выберите дату", "ev_name": "Название", "ev_name_ph": "напр.: встреча группы", "ev_tadd": "Добавить время (необязательно)", "ev_time": "Время", "ev_trm": "Убрать время", "ev_save": "Сохранить", "ev_del": "Удалить", "ev_delq": "Удалить это событие?", "ev_delp": "Удалённое событие нельзя восстановить.", "ev_need": "Укажите дату и название.", "ev_next": "Следующее", "ev_more": "Меню события", "cal_pm": "Предыдущий месяц", "cal_nm": "Следующий месяц", "cal_py": "Предыдущий год", "cal_ny": "Следующий год", "sv_delq": "Удалить из сохранённого?", "sv_delp": "Этот элемент будет удалён из списка сохранённого.", "cat_inst": "Центр корейского языка", "tu4p": "Сохранённое через ☆, задачи и расписание — в одном месте. Войдите на другом устройстве — всё на месте.", "del_p": "Аккаунт, а также сохранённая информация, задачи, расписание и ваши отзывы будут удалены без возможности восстановления.", "l_agree": "Я согласен(на), что никнейм и отзывы используются только для работы сервиса и сразу удаляются при удалении аккаунта или нажатии «Удалить мои данные». Если использование ограничено по правилам сервиса, то, чтобы ограничение нельзя было обойти повторной регистрацией, псевдонимизированное значение, полученное из университетской почты (восстановить адрес из него нельзя), хранится только на срок ограничения и удаляется сразу после его окончания или снятия. (Обязательно)", "l_nick_ph": "2–15 символов", "e_nick": "Введите никнейм длиной 2–15 символов.", "e_bad": "Нельзя использовать эмодзи, переносы строк и невидимые символы; нужна хотя бы одна буква или цифра.", "nk_rule": "2–15 символов · Можно буквы любых языков, цифры, символы вроде ! ? ★ ( ) - _ и пробелы. Без эмодзи.", "nk_fix": "Никнейм нельзя изменить после регистрации.", "e_reg": "Не удалось зарегистрировать никнейм. Попробуйте чуть позже.", "blk_w": "По правилам сервиса сейчас вы не можете публиковать отзывы, ответы и предложения.", "blk_a": "Этот аккаунт ограничен по правилам сервиса.", "rp_dup": "Вы уже пожаловались на это.", "rp_fail": "Не удалось отправить жалобу. Попробуйте чуть позже.", "ai_badge": "Ответ создан с помощью HyperCLOVA X", "ai_rel": "Связанная информация", "ai_note": "Ответ основан на материалах HUFS Mate. Сроки и процедуры также проверяйте в официальных объявлениях.", "my_p": "Сохранённая информация, задачи и расписание в одном месте. Их видите только вы.", "my_lock_p": "Храните сохранённую информацию, задачи и расписание в своём аккаунте. Доступно студентам, зарегистрированным через почту HUFS."}};
+
+/* ===================== My HUFS 개선 · Boo AI (2026.12.05) ===================== */
+/* HUFS Mate 닉네임 규칙 — 화면(index.html)과 서버 함수(register-profile)가 이 코드를 똑같이 씀
+   - 앞뒤 공백 제거, 중간의 연속 공백(전각 공백 포함)은 한 칸으로
+   - 유니코드 NFC로 맞춤 (같은 글자를 다른 조합 방식으로 넣어도 같은 이름)
+   - 사용자가 보는 글자(grapheme) 기준 2~15자
+   - 허용: 여러 언어의 글자·결합 문자, 숫자, 일반 기호(! ? ★ ( ) - _ 등), 중간 공백
+   - 금지: 이모지, 줄바꿈·제어문자·보이지 않는 문자, 글자/숫자가 하나도 없는 이름
+   - 중복 판정 키: NFKC + 소문자 (대소문자·전각 영문·조합 방식 차이로 우회 불가) */
+function nickCheck(raw){
+  let v=String(raw==null?'':raw).normalize('NFC');
+  if(/[\r\n\t\v\f\u0085\u2028\u2029]/.test(v))return{ok:false,code:'bad',v};   // 줄바꿈·탭은 정리하지 않고 거절
+  v=v.replace(/[\s   -   　]+/gu,' ').trim();
+  const seg=(typeof Intl!=='undefined'&&Intl.Segmenter)?[...new Intl.Segmenter('und',{granularity:'grapheme'}).segment(v)].length:Array.from(v).length;
+  if(seg<2||seg>15)return{ok:false,code:'len',v};
+  // 제어·서식(보이지 않는 문자)·사용자 정의·미지정 문자, 줄/문단 구분자
+  if(/[\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Zl}\p{Zp}]/u.test(v))return{ok:false,code:'bad',v};
+  // 이모지: 그림으로 표시되는 문자, 이모지 변형 선택자, 키캡, 국기·태그 문자 (★ ♥ © ™ 같은 일반 기호는 허용)
+  if(/\p{Emoji_Presentation}|[︎️⃣]|[\u{1F000}-\u{1FAFF}]|[\u{E0000}-\u{E007F}]/u.test(v))return{ok:false,code:'bad',v};
+  // 허용 문자만: 글자·결합 문자·숫자·문장부호·기호·공백
+  if(!/^[\p{L}\p{M}\p{N}\p{P}\p{S} ]+$/u.test(v))return{ok:false,code:'bad',v};
+  // 글자나 숫자가 하나 이상 있어야 함 (공백·기호만으로 된 이름 금지)
+  if(!/[\p{L}\p{N}]/u.test(v))return{ok:false,code:'bad',v};
+  return{ok:true,v,key:v.normalize('NFKC').toLowerCase().replace(/ +/g,' ')};
+}
+
+const myTxApply=()=>{for(const [l,o] of Object.entries(MYTX))Object.assign(T[l]||(T[l]={}),o)};myTxApply();
+let CF=null;
+function cfOpen(o){CF=o||null;$('#cfH').textContent=L(o?o.t:'del_q');$('#confirm .note').textContent=L(o?o.p:'del_p');$('#cfYes').textContent=L(o?o.y:'del_yes');$('#confirm').classList.add('on');$('#cfNo').focus({preventScroll:true})}
+/* --- 날짜 도우미 (기기 시간 기준) --- */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const evToday=()=>ymd(new Date());
+const evLoc=()=>LOCALE[S.lang]||S.lang;
+const evD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const evFmt=(s,o)=>{try{return new Intl.DateTimeFormat(evLoc(),o).format(evD(s))}catch(e){return s}};
+const evTime=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);try{return new Intl.DateTimeFormat(evLoc(),{hour:'numeric',minute:'2-digit'}).format(new Date(2000,0,1,h,m))}catch(e){return t}};
+/* 정렬: 같은 날짜는 시간 없는 일정 → 이른 시간 → 먼저 저장한 일정 */
+const evCmpDate=(a,b)=>a.date.localeCompare(b.date)||((a.time?1:0)-(b.time?1:0))||a.time.localeCompare(b.time)||(a.c-b.c);
+const evCmpRecent=(a,b)=>(b.u-a.u)||(b.c-a.c);
+const evUp=()=>{const t=evToday();return S.events.filter(e=>e.date>=t)};
+function evSorted(){const t=evToday(),cmp=EVSORT==='recent'?evCmpRecent:evCmpDate;const up=S.events.filter(e=>e.date>=t).sort(cmp),past=S.events.filter(e=>e.date<t).sort(cmp);return{up,past}}
+let EVSORT=(()=>{try{return localStorage.getItem('hm-evsort')==='recent'?'recent':'date'}catch(e){return 'date'}})();
+function evCard(e,past){const day=evD(e.date).getDate();
+  return `<button type="button" class="evcard${past?' past':''}" data-evedit="${esc(e.id)}"><span class="evd"><b>${day}</b><small>${esc(evFmt(e.date,{month:'short'}))} · ${esc(evFmt(e.date,{weekday:'short'}))}</small></span><span class="tx"><b>${esc(e.t)}</b>${(()=>{const y=e.date.slice(0,4)!==evToday().slice(0,4)?evFmt(e.date,{year:'numeric'}):'',s=[y,e.time?evTime(e.time):''].filter(Boolean).join(' · ');return s?`<small>${esc(s)}</small>`:''})()}</span><span class="evmore" aria-label="${esc(L('ev_more'))}">⋯</span></button>`}
+function drawEvents(){const box=$('#events');if(!box)return;
+  $('#evSort').innerHTML=['date','recent'].map(k=>`<button type="button" class="chip" data-evsort="${k}" aria-pressed="${EVSORT===k}">${esc(L(k==='date'?'ev_sd':'ev_sr'))}</button>`).join('');
+  if(!S.events.length){box.innerHTML=`<div class="panel2"><p class="empty" style="text-align:center;margin:6px 0">${esc(L('noEv'))}</p></div>`;return}
+  const {up,past}=evSorted();
+  box.innerHTML=(up.length?`<p class="evsec">${esc(L('ev_up'))} <small>${up.length}</small></p><div class="panel2 evlist">${up.map(e=>evCard(e,false)).join('')}</div>`:'')+
+    (past.length?`<p class="evsec">${esc(L('ev_past'))} <small>${past.length}</small></p><div class="panel2 evlist">${past.map(e=>evCard(e,true)).join('')}</div>`:'')}
+/* 홈: 다음 일정 — 정렬 선택과 관계없이 실제 날짜·시간이 가장 가까운 일정 (오늘 이미 시간이 지난 일정은 제외) */
+function evNext(){const n=new Date(),t=ymd(n),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  return S.events.filter(e=>e.date>t||(e.date===t&&(!e.time||e.time>=hm))).sort(evCmpDate)[0]||null}
+function evNextHTML(){const e=evNext();if(!e)return '';
+  return `<div class="nxt"><svg><use href="#i-cal"/></svg><span><b>${esc(L('ev_next'))}</b> · ${esc(evFmt(e.date,{month:'short',day:'numeric',weekday:'short'}))}${e.time?' '+esc(evTime(e.time)):''} ${esc(e.t)}</span></div>`}
+/* --- 일정 입력 시트 + 자체 달력 --- */
+let EVF=null;
+function evOpen(id){const e=id?S.events.find(x=>x.id===id):null;
+  EVF=e?{id:e.id,date:e.date,time:e.time,t:e.t,cal:false,ym:e.date.slice(0,7)}:{id:null,date:'',time:'',t:'',cal:true,ym:evToday().slice(0,7)};
+  $('#evT').textContent=L(e?'ev_edit':'ev_new');evDraw();openSheet('evSheet')}
+function calHTML(){const [y,m]=EVF.ym.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),lead=first.getDay(),t=evToday();
+  const wk=[...Array(7)].map((_,i)=>{try{return new Intl.DateTimeFormat(evLoc(),{weekday:'narrow'}).format(new Date(2024,0,7+i))}catch(e){return 'SMTWTFS'[i]}});
+  let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
+  for(let dd=1;dd<=days;dd++){const v=y+'-'+String(m).padStart(2,'0')+'-'+String(dd).padStart(2,'0');cells+=`<button type="button" data-calday="${v}" class="${v===EVF.date?'s':''}${v===t?' t':''}" aria-pressed="${v===EVF.date}">${dd}</button>`}
+  let ttl;try{ttl=new Intl.DateTimeFormat(evLoc(),{year:'numeric',month:'long'}).format(first)}catch(e){ttl=EVF.ym}
+  return `<div class="cal"><div class="calh"><button type="button" data-calnav="-12" aria-label="${esc(L('cal_py'))}">«</button><button type="button" data-calnav="-1" aria-label="${esc(L('cal_pm'))}">‹</button><b>${esc(ttl)}</b><button type="button" data-calnav="1" aria-label="${esc(L('cal_nm'))}">›</button><button type="button" data-calnav="12" aria-label="${esc(L('cal_ny'))}">»</button></div><div class="calg">${wk.map(w=>`<i>${esc(w)}</i>`).join('')}${cells}</div></div>`}
+function evDraw(){const f=EVF;
+  $('#evBody').innerHTML=`<label class="evl">${esc(L('ev_date'))}<em>*</em></label>
+   <button type="button" class="evfield${f.cal?' on':''}" data-caltoggle="1"><svg><use href="#i-cal"/></svg><span class="${f.date?'':'ph'}">${esc(f.date?evFmt(f.date,{year:'numeric',month:'long',day:'numeric',weekday:'short'}):L('ev_pick'))}</span></button>
+   ${f.cal?calHTML():''}
+   <label class="evl" for="evName">${esc(L('ev_name'))}<em>*</em></label>
+   <input class="inp" id="evName" maxlength="80" value="${esc(f.t)}" placeholder="${esc(L('ev_name_ph'))}" autocomplete="off">
+   ${f.time!==null&&f.time!==''||f.timeOn?`<label class="evl" for="evTimeIn">${esc(L('ev_time'))}</label><div class="evtrow"><input class="inp" id="evTimeIn" type="time" value="${esc(f.time||'')}"><button type="button" class="btn ghost sm" data-evtime="off">${esc(L('ev_trm'))}</button></div>`:`<button type="button" class="evtadd" data-evtime="on">⏱ ${esc(L('ev_tadd'))}</button>`}
+   <p class="evmsg" id="evMsg" role="alert"></p>
+   <div class="evbtns">${f.id?`<button type="button" class="btn ghost evdelb" data-evdel="${esc(f.id)}">${esc(L('ev_del'))}</button>`:''}<button type="button" class="btn ghost wide" data-close="evSheet">${esc(L('cancel'))}</button><button type="button" class="btn wide" data-evsave="1">${esc(L('ev_save'))}</button></div>`}
+function evKeep(){const n=$('#evName'),ti=$('#evTimeIn');if(n)EVF.t=n.value;if(ti)EVF.time=ti.value}
+function evSave(){evKeep();const t=(EVF.t||'').trim();if(!EVF.date||!t){$('#evMsg').textContent=L('ev_need');return}
+  const now=Date.now(),time=EVF.timeOn||EVF.time?(EVF.time||''):'';
+  if(EVF.id){const e=S.events.find(x=>x.id===EVF.id);if(e){e.date=EVF.date;e.t=t.slice(0,80);e.time=/^\d{2}:\d{2}$/.test(time)?time:'';e.u=now}}
+  else S.events.push({id:evUid(),date:EVF.date,time:/^\d{2}:\d{2}$/.test(time)?time:'',t:t.slice(0,80),c:now,u:now});
+  save();closeSheet('evSheet');drawMy();drawHome()}
+/* --- 저장한 정보: 카드형 목록 --- */
+function svRes(id){
+  if(/^I\d+$/.test(id)){const i=window.HMKo&&HMKo.inst?HMKo.inst(id):null;if(!i)return null;return{title:i.name,ko:1,sub:L('cat_inst'),ic:'i-book',bg:'var(--t3)',act:`data-kmd="${esc(id)}"`}}
+  const r=byId(id);if(!r)return null;const a=area(r);
+  if(a==='map')return{title:tr(r.name),sub:L('a_map')+(r.type&&!r.nb?' · '+L('t_'+r.type):''),ic:'i-pin',bg:'var(--t1)',act:`data-go="${esc(id)}"`};
+  if(a==='guide')return{title:tr(r.title),sub:L('g_'+r.cat),ic:CATICO[r.cat]||'i-book',bg:CATBG[r.cat]||'var(--t4)',act:`data-go="${esc(id)}"`};
+  return{title:tr(r.title),sub:L('a_kor'),ic:KICO[r.goal]||'i-book',bg:KBG[r.goal]||'var(--t3)',act:`data-go="${esc(id)}"`}}
+function drawSaved(){const box=$('#saved');if(!box)return;const items=S.saved.map(id=>[id,svRes(id)]).filter(x=>x[1]);
+  box.innerHTML=items.length?items.map(([id,x])=>`<div class="svcard"><button type="button" class="svopen" ${x.act}><span class="ic" style="background:${x.bg}"><svg><use href="#${x.ic}"/></svg></span><span class="tx"><b${x.ko?' lang="ko"':''}>${esc(x.title)}</b><small>${esc(x.sub)}</small></span></button><button type="button" class="svdel" data-svdel="${esc(id)}" aria-label="${esc(L('sv_delq'))}"><svg><use href="#i-close"/></svg></button></div>`).join('')
+    :`<div class="empty" style="display:block;text-align:center"><img src="${IMG.empty}" alt="">${esc(L('noSaved'))}</div>`}
+/* 저장 버튼 (한국어 메뉴 기관 상세·맞춤 테스트 결과 카드) */
+window.HM_SV=(id,cls)=>{const on=S.saved.includes(id);return `<button type="button" class="svb ${cls||''}" data-save="${esc(id)}" aria-pressed="${on}">${esc(L(on?'saved':'save'))}</button>`};
+function svSync(id){document.querySelectorAll('.svb[data-save]').forEach(b=>{if(b.dataset.save!==id)return;const on=S.saved.includes(id);b.setAttribute('aria-pressed',on);b.textContent=L(on?'saved':'save')})}
+function svHideOverlays(){const kd=document.getElementById('kmDetail');if(kd)kd.hidden=true;try{if(window.HMKoreanTest&&HMKoreanTest.close)HMKoreanTest.close()}catch(e){}}
+/* --- 서버: 신고·닉네임 등록·이용 제한 상태 --- */
+async function sbReportPost(id){if(!SB)return 'ok';try{const{error}=await SB.from('reports').insert({item_id:id});if(!error)return 'ok';if(error.code==='23505')return 'dup';if(/BLOCKED_WRITE/.test(error.message||''))return 'blocked';console.warn(error);return 'fail'}catch(e){return 'fail'}}
+async function sbRegister(nick,role){
+  try{const{data,error}=await SB.functions.invoke('register-profile',{body:{nickname:nick,role,lang:S.lang}});
+    if(!error&&data&&data.ok)return null;
+    let code=data&&data.code;if(error&&error.context&&error.context.json){try{const j=await error.context.json();code=j&&j.code}catch(e){}}
+    return code==='NICK_TAKEN'?L('e_nicktaken'):code==='NICK_LEN'?L('e_nick'):code==='NICK_BAD'?L('e_bad'):code==='BLOCKED'?L('blk_a'):code==='ALREADY'?null:L('e_reg')}
+  catch(e){console.warn(e);return L('e_net')}}
+async function sbBlockCheck(){if(!SB||!SBU)return;try{const{data,error}=await SB.rpc('my_block_status');if(error||!data)return;
+  if(data==='account'){await sbLogout();S.users={};S.auth=false;S.acct='';S.mailMasked='';clearUser();save();afterAuth();toast(L('blk_a'))}}catch(e){}}
+/* --- Boo AI: 기존 검색 결과(후보 ID)만 서버로 보내고, 서버가 자기 자료로 근거를 다시 꺼내 HyperCLOVA X에 물음 --- */
+const BOO_AI_MS=9000;
+async function booAI(q){
+  const loc=BOO_LOCAL,c=answer.last;if(!SB||!c||!c.length)return await new Promise(r=>setTimeout(()=>r(null),750));
+  const ids=c.slice(0,6).map(x=>x.r.id);
+  try{const call=SB.functions.invoke('boo',{body:{q,lang:S.lang,ids}});
+    const res=await Promise.race([call,new Promise(r=>setTimeout(()=>r({timeout:true}),BOO_AI_MS))]);
+    if(!res||res.timeout||res.error)return null;const d=res.data;
+    if(!d||!d.ok||typeof d.answer!=='string'||!d.answer.trim())return null;
+    const used=(Array.isArray(d.used)?d.used:[]).filter(id=>ids.includes(id));
+    return{t:d.answer.replace(/<[^>]*>/g,'').replace(/https?:\/\/\S+/g,'').trim().slice(0,1200),used,ids}}
+  catch(e){return null}}
+function addAIMsg(a){const d=document.createElement('div');d.className='m bot ai';
+  const p=document.createElement('div');p.className='aitext';p.textContent=a.t;d.appendChild(p);
+  const rel=(a.used.length?a.used:a.ids.slice(0,1)).map(byId).filter(Boolean).slice(0,3);
+  if(rel.length){const w=document.createElement('div');w.className='airel';const h=document.createElement('span');h.className='src';h.textContent=L('ai_rel');w.appendChild(h);
+    rel.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.go=r.id;b.textContent=tr(r.name||r.title);w.appendChild(b)});d.appendChild(w);
+    const r0=rel[0];if(r0.link){const s=document.createElement('span');s.className='src';s.textContent=r0.chk?updTxt(r0.chk)+' · ':'';const l=document.createElement('a');l.href=r0.link;l.rel='noopener';l.target='_blank';l.textContent=L('view');s.appendChild(l);d.appendChild(s)}}
+  const n=document.createElement('span');n.className='src ainote';n.textContent=L('ai_note');d.appendChild(n);
+  const bd=document.createElement('span');bd.className='aibadge';bd.textContent=L('ai_badge');d.appendChild(bd);
+  const r=document.createElement('div');r.className='mrow';const im=document.createElement('img');im.className='mav';im.alt='';im.src=IMG.avatar;r.append(im,d);$('#msgs').appendChild(r);$('#msgs').scrollTop=1e6}
+/* --- 클릭 --- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-evnew],[data-evedit],[data-evsave],[data-evdel],[data-evsort],[data-evtime],[data-caltoggle],[data-calnav],[data-calday],[data-svdel]');if(!t)return;const d=t.dataset;
+  if(d.evnew){evOpen(null);return}
+  if(d.evedit){evOpen(d.evedit);return}
+  if(d.evsort){EVSORT=d.evsort;try{localStorage.setItem('hm-evsort',EVSORT)}catch(x){}drawEvents();return}
+  if(d.evsave){evSave();return}
+  if(d.evdel){const id=d.evdel;cfOpen({t:'ev_delq',p:'ev_delp',y:'ev_del',f:()=>{S.events=S.events.filter(x=>x.id!==id);save();closeSheet('evSheet');drawMy();drawHome()}});return}
+  if(d.evtime){evKeep();if(d.evtime==='on'){EVF.timeOn=true;EVF.time=EVF.time||''}else{EVF.timeOn=false;EVF.time=''}evDraw();const ti=$('#evTimeIn');if(ti)ti.focus();return}
+  if(d.caltoggle){evKeep();EVF.cal=!EVF.cal;if(EVF.cal&&EVF.date)EVF.ym=EVF.date.slice(0,7);evDraw();return}
+  if(d.calnav){evKeep();const [y,m]=EVF.ym.split('-').map(Number),n=new Date(y,m-1+Number(d.calnav),1);EVF.ym=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');evDraw();return}
+  if(d.calday){evKeep();EVF.date=d.calday;EVF.cal=false;evDraw();return}
+  if(d.svdel){const id=d.svdel;cfOpen({t:'sv_delq',p:'sv_delp',y:'ev_del',f:()=>{S.saved=S.saved.filter(x=>x!==id);save();drawMy();drawDetail();svSync(id);toast(L('unsavedT'))}});return}
+});
+/*MYHUFS_NCP_END*/
 function drawMy(){
   const ok=authed();$('#myLock').hidden=ok;$('#myContent').hidden=!ok;if(!ok)return;
   $('#pName').textContent=L('hi_name').replace('{n}',S.nick||'');$('#pAvImg').src=avImg(S.av);$('#pAv').setAttribute('aria-label',L('av_btn'));$('#pMail').textContent=S.mailMasked||'';
-  $('#stTodo').textContent=S.todos.filter(t=>!t.d).length;$('#stSaved').textContent=S.saved.length;$('#stEv').textContent=S.events.length;
-  $('#mTodo').textContent=S.todos.filter(t=>!t.d).length||'';$('#mEv').textContent=S.events.length||'';$('#mSaved').textContent=S.saved.length||'';$('#mLang').textContent=(LANGS.find(x=>x.c===S.lang)||{}).n||'';
+  $('#stTodo').textContent=S.todos.filter(t=>!t.d).length;$('#stSaved').textContent=S.saved.length;$('#stEv').textContent=evUp().length;
+  $('#mTodo').textContent=S.todos.filter(t=>!t.d).length||'';$('#mEv').textContent=evUp().length||'';$('#mSaved').textContent=S.saved.length||'';$('#mLang').textContent=(LANGS.find(x=>x.c===S.lang)||{}).n||'';
   $('#todos').innerHTML=S.todos.length?S.todos.map((t,i)=>`<li class="${t.d?'done':''}"><input type="checkbox" data-td="${i}" ${t.d?'checked':''} aria-label="done"><span>${esc(t.t)}</span><button class="x" data-tdel="${i}" aria-label="delete">×</button></li>`).join(''):`<li class="empty" style="justify-content:center">${esc(L('noTodo'))}</li>`;
-  $('#events').innerHTML=S.events.length?S.events.map((e,i)=>`<li><span class="time">${esc(e.day)} ${esc(e.time)}</span><span>${esc(e.t)}</span><button class="x" data-edel="${i}" aria-label="delete">×</button></li>`).join(''):`<li class="empty" style="justify-content:center">${esc(L('noEv'))}</li>`;
-  const sv=S.saved.map(byId).filter(Boolean);
-  $('#saved').innerHTML=sv.length?sv.map(r=>`<li><span class="type">${esc(L('a_'+area(r)))}</span><span><a href="#" data-go="${r.id}">${esc(tr(r.name||r.title))}</a></span><button class="x" data-save="${r.id}" aria-label="remove">×</button></li>`).join(''):`<li class="empty" style="display:block"><img src="${IMG.empty}" alt="">${esc(L('noSaved'))}</li>`;
-  if(document.activeElement!==$('#memo'))$('#memo').value=S.memo;
+  drawEvents();
+  drawSaved();
 }
 function drawWho(){}
 const AVS=['hoodie','map','ai','cake','login','guide'];const avImg=k=>IMG['av_'+(AVS.includes(k)?k:'hoodie')];
@@ -5298,7 +5475,7 @@ function HUMTX(){const P={"ko": "인문과학관(인문관) 2층 201호에 카�
 function INTLTX(){const NM={"ko": "국제학사·학생회관", "en": "Student Hall and GlobeeDorm", "zh": "国际学舍·学生会馆", "zh-Hant": "國際學舍·學生會館", "ja": "国際学舎・学生会館", "fr": "Résidence internationale & Maison des étudiants", "vi": "KTX quốc tế & Hội quán sinh viên", "ru": "Международное общежитие и студенческий центр"},TF={"ko": "편의시설·식당", "en": "Amenities & food", "zh": "便利设施·餐饮", "zh-Hant": "便利設施·餐飲", "ja": "便利施設・食堂", "fr": "Services & restauration", "vi": "Tiện ích · ăn uống", "ru": "Удобства и еда"},CE={"ko": "국제학사(국학) 1층 118호 원스톱서비스센터에서 증명서 발급, 학생증 재발급, 분실물·습득물 업무를 해요.\n운영시간: 학기 중 09:00~17:00, 방학 중 09:00~15:00 (점심시간 12:00~13:00, 토·일·공휴일 휴무)\n1층 원스톱서비스센터 방향에 무인 증명서발급기도 있어요.", "en": "The One-Stop Service Center (원스톱서비스센터) in Room 118, 1F of Student Hall and GlobeeDorm (국학) handles certificates, student ID reissue and lost and found.\nHours: semester 09:00–17:00, vacation 09:00–15:00 (lunch break 12:00–13:00, closed Sat, Sun and holidays)\nThere is also a certificate kiosk on 1F, toward the One-Stop Service Center.", "zh": "国际学舍（国学）1层118室的一站式服务中心（원스톱서비스센터）办理证明、学生证补办和失物招领。\n营业时间：学期中 09:00~17:00，假期中 09:00~15:00（午休 12:00~13:00，周六、周日、公休日休息）\n1层一站式服务中心方向还有自助证明发放机。", "zh-Hant": "國際學舍（國學）1樓118室的一站式服務中心（원스톱서비스센터）辦理證明、學生證補發和失物招領。\n營業時間：學期中 09:00~17:00，假期中 09:00~15:00（午休 12:00~13:00，週六、週日、國定假日休息）\n1樓一站式服務中心方向還有自助證明列印機。", "ja": "国際学舎（国学）1階118号のワンストップサービスセンター（원스톱서비스센터）で、証明書の発行、学生証の再発行、遺失物・拾得物の業務を行っています。\n営業時間：学期中 09:00〜17:00、休暇中 09:00〜15:00（昼休み 12:00〜13:00、土・日・祝日休み）\n1階のワンストップサービスセンターの方に無人証明書発行機もあります。", "fr": "Le centre de services One-Stop (원스톱서비스센터), salle 118 au 1er étage de la Résidence internationale (국학), délivre les certificats, refait les cartes étudiantes et gère les objets trouvés.\nHoraires : semestre 09:00–17:00, vacances 09:00–15:00 (pause 12:00–13:00, fermé samedi, dimanche et jours fériés)\nUne borne de certificats se trouve aussi au 1er étage, en direction du centre One-Stop.", "vi": "Trung tâm dịch vụ một cửa (원스톱서비스센터) ở phòng 118, tầng 1 Ký túc xá quốc tế (국학) cấp giấy chứng nhận, cấp lại thẻ sinh viên và quản lý đồ thất lạc.\nGiờ làm việc: học kỳ 09:00–17:00, kỳ nghỉ 09:00–15:00 (nghỉ trưa 12:00–13:00, nghỉ thứ Bảy, Chủ nhật, ngày lễ)\nỞ tầng 1, về phía Trung tâm một cửa, còn có máy cấp giấy chứng nhận tự động.", "ru": "Центр «одно окно» (원스톱서비스센터) в комнате 118 на 1-м этаже международного общежития (국학) выдаёт справки, повторно оформляет студенческие билеты и ведёт бюро находок.\nЧасы работы: семестр 09:00–17:00, каникулы 09:00–15:00 (обед 12:00–13:00, выходные — суббота, воскресенье и праздники)\nНа 1-м этаже, в сторону центра, есть также киоск выдачи справок."},HC={"ko": "국제학사(국학) 2층 201호에 보건실이 있어요. 운영시간 09:00~17:00 (점심시간 12:00~13:00), 전화 02-2173-2139.\n가벼운 외상·단순 질환 처치와 혈압·혈당·체성분 측정 등을 해요.", "en": "The health center (보건실) is in Room 201, 2F of Student Hall and GlobeeDorm (국학). Hours 09:00–17:00 (lunch break 12:00–13:00), tel. 02-2173-2139.\nIt offers first aid for minor injuries and simple illnesses, plus blood pressure, blood sugar and body composition checks.", "zh": "国际学舍（国学）2层201室有医务室（보건실）。营业时间 09:00~17:00（午休 12:00~13:00），电话 02-2173-2139。\n提供轻微外伤和简单疾病的处理，以及血压、血糖、体成分测量等。", "zh-Hant": "國際學舍（國學）2樓201室有保健室（보건실）。營業時間 09:00~17:00（午休 12:00~13:00），電話 02-2173-2139。\n提供輕微外傷與簡單疾病的處理，以及血壓、血糖、體組成測量等。", "ja": "国際学舎（国学）2階201号に保健室（보건실）があります。営業時間 09:00〜17:00（昼休み 12:00〜13:00）、電話 02-2173-2139。\n軽いけがや簡単な病気の処置、血圧・血糖・体組成の測定などを行っています。", "fr": "L'infirmerie (보건실) se trouve salle 201, au 2e étage de la Résidence internationale (국학). Horaires 09:00–17:00 (pause 12:00–13:00), tél. 02-2173-2139.\nSoins des petites blessures et maladies bénignes, mesure de la tension, de la glycémie et de la composition corporelle.", "vi": "Phòng y tế (보건실) ở phòng 201, tầng 2 Ký túc xá quốc tế (국학). Giờ làm việc 09:00–17:00 (nghỉ trưa 12:00–13:00), điện thoại 02-2173-2139.\nSơ cứu vết thương nhẹ, xử lý bệnh thông thường, đo huyết áp, đường huyết và thành phần cơ thể.", "ru": "Медпункт (보건실) находится в комнате 201 на 2-м этаже международного общежития (국학). Часы работы 09:00–17:00 (обед 12:00–13:00), тел. 02-2173-2139.\nПомощь при лёгких травмах и простых недомоганиях, измерение давления, сахара в крови и состава тела."};const f=FAC.find(x=>x.id==='f4');if(f)Object.assign(f.name,NM);const b=(C3D.buildings||[]).find(x=>x.fac==='f4');if(b)Object.assign(b.name,NM);for(const l in TF){T[l]=T[l]||{};T[l].t_food=TF[l];T[l].cert_ans=CE[l];T[l].hc_ans=HC[l]}}
 function UPDTX(){const U={"ko": "{d} 업데이트", "en": "Updated {d}", "zh": "{d} 更新", "zh-Hant": "{d} 更新", "ja": "{d} 更新", "fr": "Mis à jour le {d}", "vi": "Cập nhật {d}", "ru": "Обновлено {d}"};for(const l in U){T[l]=T[l]||{};T[l].upd=U[l]}}
 const updTxt=d=>L('upd').replace('{d}',String(d).slice(0,10).replace(/-/g,'.'));
-function applyLang(){FINAL_TX();NAVTX();TPTX();HMBld.applyFac(FAC);EXTX();HUMTX();INTLTX();UPDTX();
+function applyLang(){FINAL_TX();NAVTX();TPTX();HMBld.applyFac(FAC);EXTX();HUMTX();INTLTX();UPDTX();if(typeof myTxApply==='function')myTxApply();
   if(!LANGS.some(x=>x.c===S.lang))S.lang='ko';document.documentElement.lang=HLANG[S.lang]||S.lang;
   if(typeof V3!=='undefined'&&V3)V3.relabel();document.querySelectorAll('[data-k-aria]').forEach(e=>e.setAttribute('aria-label',L(e.dataset.kAria)));document.querySelectorAll('[data-k]').forEach(e=>{const v=L(e.dataset.k);if(typeof v==='string')e.textContent=v});
   document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=L(e.dataset.ph));
@@ -5349,7 +5526,7 @@ async function gsugSend(){if(GSUG.busy||GSUG.done)return;const body=($('#gsText'
   if(!e2||e2.code==='23505'){GSUG.done=true;gsugDraw();return}   // 23505: 같은 화면에서 이미 접수된 제안 → 중복 저장 없이 접수 완료로 안내
   const m=(e2.message||'')+' '+(e2.code||'');
   $('.gs-send').disabled=false;$('.gs-send').textContent=gT('sug_send');
-  err.textContent=gT(/DAILY_LIMIT/.test(m)?'sug_limit':/NOT_LOGGED_IN|JWT|401|42501|permission/i.test(m)?'sug_relogin':'sug_net')}
+  err.textContent=/BLOCKED_WRITE/.test(m)?L('blk_w'):gT(/DAILY_LIMIT/.test(m)?'sug_limit':/NOT_LOGGED_IN|JWT|401|42501|permission/i.test(m)?'sug_relogin':'sug_net')}
 /* ---- events ---- */
 const openSheet=id=>{$('#'+id).classList.add('on')},closeSheet=id=>{$('#'+id).classList.remove('on')};
 document.addEventListener('click',e=>{
@@ -5380,7 +5557,7 @@ document.addEventListener('click',e=>{
   if(d.setlang){S.lang=d.setlang;save();applyLang();closeSheet('langSheet');return}
   if(d.close){closeSheet(d.close);return}
   if(d.ll){S.lang=d.ll;save();applyLang();return}
-  if(d.save){if(!authed()){toast(L('needLoginSave'));showLogin(true,'login');return}const i=S.saved.indexOf(d.save);i<0?S.saved.push(d.save):S.saved.splice(i,1);save();drawDetail();drawMy();if($('#push').classList.contains('on')&&$('#push').dataset.id===d.save)openItem(d.save);toast(i<0?L('savedT'):L('unsavedT'));return}
+  if(d.save){if(!authed()){toast(L('needLoginSave'));svHideOverlays();showLogin(true,'login');return}const i=S.saved.indexOf(d.save);i<0?S.saved.push(d.save):S.saved.splice(i,1);save();drawDetail();drawMy();svSync(d.save);if($('#push').classList.contains('on')&&$('#push').dataset.id===d.save)openItem(d.save);toast(i<0?L('savedT'):L('unsavedT'));return}
   if(d.report){if(SB&&authed())sbReport(d.report);S.reports.unshift({id:d.report,d:new Date().toISOString().slice(0,10)});save();toast(L('reported'));return}
   if(d.copy){const g=GUIDE.find(x=>x.id===d.copy);try{navigator.clipboard.writeText(g.tpl).then(()=>toast(L('copied')),()=>{})}catch(err){}return}
   if(d.tdel!=null){S.todos.splice(+d.tdel,1);save();drawMy();return}
@@ -5411,12 +5588,10 @@ document.addEventListener('click',e=>{
     case 'resend':if(SB){sbResend();break}if(code!=='__none__')sendCode();setMode(mode,2);break;
     case 'back1':clearInterval(tmr);code='';setMode(mode,1);break;
     case 'logout2':if(authed()){if(SB){sbLogout();S.users={}}save();S.auth=false;S.acct='';S.mailMasked='';clearUser();save();afterAuth();toast(L('loggedOut'))}break;
-    case 'aiSum':S.memo=$('#memo').value;save();summarize();break;
-    case 'addTasks':(summarize.tasks||[]).forEach(x=>S.todos.push({t:x,d:false}));save();drawMy();toast(L('added'));break;
-    case 'wipe':$('#confirm').classList.add('on');$('#cfNo').focus({preventScroll:true});break;
-    case 'cfNo':$('#confirm').classList.remove('on');break;
-    case 'cfYes':$('#confirm').classList.remove('on');if(SB){if(!authed())break;sbDelete().then(ok=>{if(!ok)return;const l=S.lang;S=structuredClone(DEF);S.lang=l;save();$('#sumOut').innerHTML='';applyLang();location.hash='home';toast(L('wiped'))});break}if(S.acct&&ACC[S.acct]){delete ACC[S.acct];saveAcc()}if(S.acct)delete S.users[S.acct];
-      S.rv=Object.fromEntries(Object.entries(S.rv).map(([k,v])=>[k,v.filter(r=>r.nick!==S.nick)]));{const l=S.lang,users=S.users;S=structuredClone(DEF);S.lang=l;S.users=users}save();$('#sumOut').innerHTML='';applyLang();location.hash='home';toast(L('wiped'));break;
+    case 'wipe':cfOpen(null);$('#cfNo').focus({preventScroll:true});break;
+    case 'cfNo':CF=null;$('#confirm').classList.remove('on');break;
+    case 'cfYes':if(CF){const f=CF.f;CF=null;$('#confirm').classList.remove('on');f();break}$('#confirm').classList.remove('on');if(SB){if(!authed())break;sbDelete().then(ok=>{if(!ok)return;const l=S.lang;S=structuredClone(DEF);S.lang=l;save();applyLang();location.hash='home';toast(L('wiped'))});break}if(S.acct&&ACC[S.acct]){delete ACC[S.acct];saveAcc()}if(S.acct)delete S.users[S.acct];
+      S.rv=Object.fromEntries(Object.entries(S.rv).map(([k,v])=>[k,v.filter(r=>r.nick!==S.nick)]));{const l=S.lang,users=S.users;S=structuredClone(DEF);S.lang=l;S.users=users}save();applyLang();location.hash='home';toast(L('wiped'));break;
     case 'coordCopy':try{navigator.clipboard.writeText($('#coordOut').value).then(()=>toast(L('copied')),()=>{})}catch(err){}break;
     case 'coordReset':FAC.forEach(f=>{f.lat=f.lat0;f.lng=f.lng0;MK[f.id]&&MK[f.id].setLatLng([f.lat,f.lng])});saveCoords();break;
   }
@@ -5425,13 +5600,11 @@ document.querySelectorAll('.sheetov').forEach(o=>o.addEventListener('click',e=>{
 document.addEventListener('change',e=>{if(e.target.dataset.td!=null){S.todos[+e.target.dataset.td].d=e.target.checked;save();drawMy()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   if(f.id==='todoF'){const v=$('#todoIn').value.trim();if(v){S.todos.push({t:v,d:false});$('#todoIn').value='';save();drawMy()}}
-  else if(f.id==='evF'){const v=$('#evIn').value.trim();if(v){S.events.push({day:$('#evDay').value.trim(),time:$('#evTime').value,t:v});$('#evIn').value='';save();drawMy()}}
   else if(f.id==='askF'){const q=$('#askIn').value.trim();if(!q)return;$('#askIn').value='';addMsg('me',q);botReply(q)}
   else if(f.id==='loginF'){loginSubmit()}
 });
 $('#q').addEventListener('input',e=>{fq=e.target.value;drawMap()});
 $('#gq').addEventListener('input',()=>drawLearn());
-$('#memo').addEventListener('input',e=>{S.memo=e.target.value;save()});
 $('#lPw1').addEventListener('input',drawRules);
 $('#push').addEventListener('scroll',()=>$('#pushtop').classList.toggle('scrolled',$('#push').scrollTop>90),{passive:true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#tutor').classList.contains('on'))tutorDone();$('#confirm').classList.remove('on');closeSheet('langSheet');showLogin(false);closeItem()}});
