@@ -1416,6 +1416,12 @@ html:is(:lang(fr),:lang(ru),:lang(vi),:lang(en)) :is(body,.kt,.km,.kt-banner){wo
 .meta .upd{color:var(--mute)}
 
 /* ===== My HUFS 일정·저장한 정보 · Boo AI ===== */
+.tpbox{position:relative}.tpbox textarea{display:block;width:100%;box-sizing:border-box;padding-right:54px}
+.tpsend{position:absolute;right:14px;bottom:12px;width:38px;height:38px;display:grid;place-items:center;border:0;background:none;color:var(--navy);border-radius:10px;cursor:pointer}
+.tpsend svg{width:23px;height:23px;fill:currentColor}
+.tpbox textarea:placeholder-shown+.tpsend{color:#c3ccd4;pointer-events:none}
+.tpsend:disabled{opacity:.5}
+.tpsec{padding-bottom:80px}
 .evsort{display:flex;gap:6px;margin:2px 0 10px}
 .evsec{margin:12px 4px 6px;font-size:13px;font-weight:800;color:var(--mute)}.evsec small{color:var(--g);margin-left:2px}
 .evlist{padding:0}
@@ -2539,7 +2545,7 @@ window.HM_KO_DATA={
    eligibility_original:"국내 대학 재학 외국인 유학생",eligibility_review:"student",cond:[{k:"who",v:"국내 대학 재학 외국인 유학생"}],
    links:[{type:"official",url:"https://global.cufs.ac.kr/page/view.do?menuId=MENU000696&pageId=PAGE000307"}],
    tags:["study","challenge"],topics:["report","presentation","topik"],source_checked_at:"2026-12-03"},
-  {id:"I02",ref:"A02",approved:true,name:"한국외대 한국어문화교육원",cat:"univ",campus:true,gu:"동대문구",
+  {id:"I02",ref:"A02",approved:true,no_rec:true,name:"한국외대 한국어문화교육원",cat:"univ",campus:true,gu:"동대문구",
    place:"외국어연수평가원 5층 506호",address:"서울 동대문구 이문로 107 외국어연수평가원 5층 506호",tel:["02-2173-2262"],email:["korean5@hufs.ac.kr"],
    eligibility_original:null,eligibility_review:"by_program",cond:[],
    links:[{type:"notice",url:"https://dep.hufs.ac.kr/hufskorean/13688/subview.do"},{type:"location",url:"https://dep.hufs.ac.kr/hufskorean/13759/subview.do"}],
@@ -3333,7 +3339,7 @@ function evalInstOnly(i,f){
 /* ---- 추천 ---- */
 function recommend(a,today){
   today=today||new Date();const f=toFilters(a);
-  const pr=progs().map(p=>evalProgram(p,f,today)).filter(Boolean);
+  const pr=progs().filter(p=>!(inst(p.inst)||{}).no_rec).map(p=>evalProgram(p,f,today)).filter(Boolean);  // no_rec: 어학당(어학연수) 과정 — 학위과정 유학생 대상 추천에서 제외
   // ① 지금 신청 가능 = 유학생 명시 + 공식 모집 중·예정 + 날짜 경고 없음 + 비용 조건 확인됨
   const now=pr.filter(r=>(r.why[0]!=='tag:general'||f.goal==='study'||f.goal==='social')&&(r.elig==='student'||r.elig==='open')&&(r.status==='open'||r.status==='upcoming')&&!r.flags.length&&!(f.cost==='free'&&r.fee!=='free')).sort((x,y)=>y.s-x.s);
   // ② 기관 단위로 묶기 (지난 회차는 '운영 사례'로만)
@@ -4674,7 +4680,7 @@ function tpReply(r,sc){const mine=authed()&&MYRP.has(r.id);
   if(mine&&TPEDIT==='r'+r.id)return `<div class="tpr">${tpEditForm('r',r.id,r.t,sc)}</div>`;
   return `<div class="tpr"><div class="top2"><strong>${esc(r.nick)}</strong><span>${esc(fmt(r.d))}</span>${r.ed?`<span class="rved">· ${esc(L('rv_edited'))}</span>`:''}${tpMenu('r',r.id,mine,r.ts)}</div>${r.to?`<span class="tpto">@${esc(r.to)}</span>`:''}${trHTML(r.t)}<div class="tpa"><button type="button" class="rvlink" data-tpreply="${r.post}" data-tpto="${r.id}">${esc(L('tp_reply'))}</button></div></div>`}
 function tpReplyForm(p,sc){const R=TPR[p.id],to=TPREPLY.to&&R?R.items.find(x=>x.id===TPREPLY.to):null;
-  return `<form class="rform tprf" data-tprf="${p.id}"><div class="tpchip"><span>${esc(to?L('tp_to').replace('{n}',to.nick):L('tp_reply'))}</span><button type="button" class="rvlink" data-tprcancel="1" aria-label="${esc(L('rv_cancel'))}">✕</button></div><textarea class="inp" id="tpRT_${sc}_${p.id}" maxlength="300" placeholder="${esc(L('tp_rph'))}" style="min-height:64px"></textarea><div class="row" style="justify-content:flex-end"><button class="btn sm">${esc(L('post'))}</button></div></form>`}
+  return `<form class="rform tprf" data-tprf="${p.id}"><div class="tpchip"><span>${esc(to?L('tp_to').replace('{n}',to.nick):L('tp_reply'))}</span><button type="button" class="rvlink" data-tprcancel="1" aria-label="${esc(L('rv_cancel'))}">✕</button></div><div class="tpbox"><textarea class="inp" id="tpRT_${sc}_${p.id}" maxlength="300" placeholder="${esc(L('tp_rph'))}" style="min-height:64px"></textarea><button class="tpsend" aria-label="${esc(L('post'))}" title="${esc(L('post'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21.5 12 3 3.5l.02 6.6L15 12 3.02 13.9z"/></svg></button></div></form>`}
 function tpPost(p,sc){const R=TPR[p.id],mine=authed()&&!p.del&&MYRV.has(p.id);let h;
   if(p.del)h=`<p class="tpdel">${esc(L('tp_deleted'))}</p>`;
   else if(mine&&TPEDIT==='p'+p.id)h=`<div class="top2"><span class="tpk tpk-${p.kind}">${esc(L('tp_k_'+p.kind))}</span><strong>${esc(p.nick)}</strong></div>`+tpEditForm('p',p.id,p.t,sc);
@@ -4684,7 +4690,7 @@ function tpPost(p,sc){const R=TPR[p.id],mine=authed()&&!p.del&&MYRV.has(p.id);le
   const reps=open?`<div class="tpreps">${R.items.map(r=>tpReply(r,sc)).join('')}${R.loading?`<small class="tpld">${esc(L('tp_loading'))}</small>`:R.more?`<button type="button" class="rvlink" data-tprmore="${p.id}">${esc(L('tp_rmore'))}</button>`:''}</div>`:'';
   const form=TPREPLY&&TPREPLY.post===p.id&&authed()?tpReplyForm(p,sc):'';
   return `<div class="rv tp${p.del?' del':''}" data-tpid="${p.id}">${h}${acts}${reps}${form}</div>`}
-function tpForm(sc){if(!SB)return '';return `<form class="rform tpf" data-tpf="${sc}"><div class="tpseg" role="radiogroup" aria-label="${esc(L('tp_kind'))}">${['review','tip'].map(k=>`<button type="button" role="radio" aria-checked="${TPKIND===k}" data-tpk="${k}">${esc(L('tp_k_'+k))}</button>`).join('')}</div><textarea class="inp" id="tpT_${sc}" maxlength="300" placeholder="${esc(L('tp_ph_'+TPKIND))}" style="min-height:80px"></textarea><div class="row" style="justify-content:flex-end"><button class="btn">${esc(L('post'))}</button></div><small class="rvhint">${esc(L('rv_hint'))}</small></form>`}
+function tpForm(sc){if(!SB)return '';return `<form class="rform tpf" data-tpf="${sc}"><div class="tpseg" role="radiogroup" aria-label="${esc(L('tp_kind'))}">${['review','tip'].map(k=>`<button type="button" role="radio" aria-checked="${TPKIND===k}" data-tpk="${k}">${esc(L('tp_k_'+k))}</button>`).join('')}</div><div class="tpbox"><textarea class="inp" id="tpT_${sc}" maxlength="300" placeholder="${esc(L('tp_ph_'+TPKIND))}" style="min-height:80px"></textarea><button class="tpsend" aria-label="${esc(L('post'))}" title="${esc(L('post'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21.5 12 3 3.5l.02 6.6L15 12 3.02 13.9z"/></svg></button></div><small class="rvhint">${esc(L('rv_hint'))}</small></form>`}
 const tpLock=()=>`<div class="lock"><p>${esc(L('lockT'))}</p><button class="btn" id="openLogin">${esc(L('lockB'))}</button></div>`;
 const tpEmpty=()=>`<div class="emptyboo"><img src="${IMG.empty}" alt=""><span>${esc(L('noRev'))}</span></div>`;
 function tpSection(f){if(SB&&!TP[f.id]){TP[f.id]={pv:[],n:null};tpLoad(f.id)}const o=TP[f.id]||{pv:[],n:{posts:0}};
