@@ -4917,13 +4917,13 @@ function secText(b,sec){const out=[];
       out.push('• '+bCell(b,r[0])+': '+(hd.length>2?vals.map((v,i)=>bT(b,hd[i+1])+' '+v).join(' · '):vals.join(' · ')))})}
     else if(k==='tel'){x[1].forEach(t=>out.push('☎ '+bT(b,t[0])+' '+t[1]))}});
   let t=out.join('\n').replace(/^\n+/,'');if(t.length>1100)t=t.slice(0,1100).replace(/\n[^\n]*$/,'')+'\n…';return t}
-const BOO_STOP=new Set('학생 재학생 학생도 student 방법 시간 운영 운영시간 이용 안내 신청 어디 위치 언제 몇시 몇 시 상세 가이드 정보 건물 그리고 있어요 있나요 해요 하나요 돼요 되나요 알려줘 알려주세요 궁금해요 어떻게 how where when what which time hours hour open opening close closed use using guide info the and for can is are do does there 时间 几点 怎么 哪里 在哪 指南 使用 开门 開門 关门 關門 時間 何時 どこ 使い方 案内 営業 heure heures horaire horaires ouvert ouverture comment où quand quelle giờ mấy mở cửa ở đâu hướng dẫn mấy giờ часы работы когда где как работает'.split(' '));
+const BOO_STOP=new Set('phòng tầng tòa nhà salle bâtiment there get have need want find where what which with from does this that 학생 재학생 학생도 student 방법 시간 운영 운영시간 이용 안내 신청 어디 위치 언제 몇시 몇 시 상세 가이드 정보 건물 그리고 있어요 있나요 해요 하나요 돼요 되나요 알려줘 알려주세요 궁금해요 어떻게 how where when what which time hours hour open opening close closed use using guide info the and for can is are do does there 时间 几点 怎么 哪里 在哪 指南 使用 开门 開門 关门 關門 時間 何時 どこ 使い方 案内 営業 heure heures horaire horaires ouvert ouverture comment où quand quelle giờ mấy mở cửa ở đâu hướng dẫn mấy giờ часы работы когда где как работает'.split(' '));
 const BOO_SYN=[[/학식|밥\s?먹/,' 학생식당'],[/프린트|프린터|인쇄|(?<!밤새)출력/,' 복사실 출력'],[/편의점|\bcu\b/i,' 편의시설'],[/우체국|택배/,' 우편'],[/은행|atm/i,' 우리은행'],[/아파|다쳤|병원/,' 보건실'],[/cafeteria|canteen/i,' 식당'],[/nhà ăn/i,' căng tin']];
 function booTerms(q){let ql=' '+q.toLowerCase()+' ';BOO_SYN.forEach(([re,add])=>{if(re.test(q))ql+=add+' '});
   const out=new Set();ql.replace(/[?？!！.,。，、·()（）~]/g,' ').split(/\s+/).forEach(w=>{
     w=w.replace(/(은|는|이|가|을|를|에서|에|의|도|좀|까지|부터|으로|로|랑|하고|이야|야|예요|인가요)$/,'');
     if(/[぀-ヿ一-鿿]/.test(w)&&w.length>3){for(let n=2;n<=4;n++)for(let i=0;i+n<=w.length;i++){const g=w.slice(i,i+n);if(!BOO_STOP.has(g)&&/^[぀-ヿ一-鿿]+$/.test(g)&&!/^[぀-ゟ]+$/.test(g))out.add(g)}}
-    else if(w.length>=2&&!BOO_STOP.has(w))out.add(w)});
+    else if(w.length>=2&&!BOO_STOP.has(w)&&!(/^[a-zà-ỹа-яё’'-]+$/i.test(w)&&w.length<4&&!/[à-ỹ]/i.test(w)))out.add(w)});
   return{ql,terms:[...out]}}
 function booSection(q){const B=window.HM_BLD;if(!B)return null;const{ql,terms}=booTerms(q);const ORIG=new Set(booTerms(q.replace(/./g,c=>c)).terms.filter(t=>q.toLowerCase().includes(t)));if(!terms.length)return null;let best=null;
   var stem=t=>/[a-zа-яà-ỹ]/i.test(t)&&t.length>=5?t.slice(0,t.length-2):t;
@@ -4934,7 +4934,7 @@ function booSection(q){const B=window.HM_BLD;if(!B)return null;const{ql,terms}=b
     b.secs.forEach(sec=>{if(sec.id==='hours'&&fid==='f3'||sec.id==='photo')return;
       const subs=sec.b.filter(x=>x[0]==='sub'||x[0]==='h').map(x=>bT(b,x[1])+' '+(b.tx.ko[x[1]]||''));const lab=[bT(b,sec.t),bT(b,sec.j),b.tx.ko[sec.t]||'',b.tx.ko[sec.j]||''].join(' ').toLowerCase();const subl=subs.join(' ').toLowerCase();let sub_h=0;
       const body=secText(b,sec).toLowerCase();const bodyKo=(S.lang==='ko'?'':(()=>{const L0=S.lang;S.lang='ko';const t=secText(b,sec).toLowerCase();S.lang=L0;return t})());
-      let lab_h=0,txt_h=0;terms.forEach(t=>{const st=stem(t);if(bname.includes(st))return;
+      let lab_h=0,txt_h=0;[bT(b,sec.j),bT(b,sec.t)].forEach(x=>{x=(x||'').toLowerCase().replace(/[⟦⟧]/g,'');if(x.length>=4&&/\s/.test(x)&&ql.includes(x))lab_h+=2});terms.forEach(t=>{const st=stem(t);if(bname.includes(st))return;
         if(lab.includes(st))lab_h++;else if(subl.includes(st))sub_h++;else{const n=(body.split(st).length-1)+(bodyKo.split(st).length-1);if(n)txt_h+=((/[\uac00-\ud7a3\u4e00-\u9fff]/.test(st)&&st.length>=3?2:1)+Math.min(1,n-1)*0.5)*(ORIG.has(t)?1:0.4)}});
       const sc=lab_h*12+sub_h*6+txt_h*3+(bnHit?4:0);
       const ok=lab_h>0||sub_h>0||txt_h>=2||(bnHit&&txt_h>=1);
