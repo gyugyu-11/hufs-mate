@@ -4862,15 +4862,50 @@ function addMsg(who,a){
   if(who==='me')d.textContent=a;else{
     d.textContent=a.t;
     if(a.more&&a.more.length){const m=document.createElement('span');m.className='src';m.textContent=L('more')+': '+a.more.join(', ');d.appendChild(m)}
+    if(a.btn){const bw=document.createElement('div');bw.className='airel';const bb=document.createElement('button');bb.type='button';bb.className='chip';bb.dataset.boogo=a.btn.go;bb.textContent=a.btn.label;bw.appendChild(bb);d.appendChild(bw)}
     if(a.r){const s=document.createElement('span');s.className='src';s.textContent=a.r.chk?updTxt(a.r.chk)+' · ':'';const l=document.createElement('a');l.href=a.r.link||HUFS;l.rel='noopener';l.textContent=L('view');s.appendChild(l);d.appendChild(s);
       }
   }
   if(who==='bot'){const r=document.createElement('div');r.className='mrow';const im=document.createElement('img');im.className='mav';im.alt='';im.src=IMG.avatar;r.append(im,d);$('#msgs').appendChild(r)}else $('#msgs').appendChild(d);$('#msgs').scrollTop=1e6;
 }
+/* --- Boo 예시 질문 고정 답변 (사이트에 정리된 확인 자료로만, AI 거치지 않음) --- */
+const BOO_BTN={ko:['운영시간 자세히 보기','층별 공부 공간 보기','교수님 메일 가이드 보기'],en:['See full opening hours','See study spaces by floor','Open the professor email guide'],zh:['查看详细开放时间','查看各楼层学习空间','查看给教授写邮件指南'],'zh-Hant':['查看詳細開放時間','查看各樓層學習空間','查看寫信給教授指南'],ja:['開館時間を詳しく見る','階別の学習スペースを見る','教授へのメールガイドを見る'],fr:['Voir tous les horaires','Voir les espaces d’étude par étage','Ouvrir le guide des e-mails aux professeurs'],vi:['Xem chi tiết giờ mở cửa','Xem chỗ học theo tầng','Mở hướng dẫn viết email cho giáo sư'],ru:['Подробнее о часах работы','Места для учёбы по этажам','Открыть гид по письмам преподавателю']};
+function booBtn(i){return (BOO_BTN[S.lang]||BOO_BTN.en)[i]}
+function libT(k){const b=window.HM_BLD&&HM_BLD.f3;if(!b)return '';const t=b.tx;const v=(t[S.lang]&&t[S.lang][k])||t.ko[k]||'';return String(v).replace(/[⟦⟧]/g,'')}
+function libToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function libHoursAns(){const b=window.HM_BLD&&HM_BLD.f3;if(!b||!b.hours)return null;const t=libToday();
+  const v=b.hours.tabs.filter(x=>!x.to||(t>=(x.from||'0000')&&t<=x.to));const cur=v.find(x=>x.def_from&&t>=x.def_from&&t<=x.to)||v.find(x=>x.id==='sem')||v[0];
+  const cv=c=>c==='24h'?libT('v_24h'):c==='closed'?libT('v_closed'):c;
+  const out=[libT('title')+' · '+libT('s3_t'),'['+libT(cur.t)+']'];if(cur.p)out.push(libT(cur.p));
+  let gs=cur.groups;if(cur.id==='exam'&&gs.length===2){const dd=+t.slice(8),mm=t.slice(5,7);gs=[gs[mm==='12'&&dd>=7&&dd<=20?1:0]]}
+  gs.forEach(g=>{out.push('');if(g.t)out.push(libT(g.t));
+    g.rows.forEach(r=>{const vals=r.slice(1,4);const same=vals.every(x=>x===vals[0]);
+      const line=same?g.cols.map(c=>libT(c)).join('·')+' '+cv(vals[0]):g.cols.map((c,i)=>libT(c)+' '+cv(vals[i])).join(' · ');
+      out.push('• '+libT(r[0])+': '+line+(r[4]?' ('+libT(r[4])+')':''))})});
+  (cur.notes||[]).forEach(n=>out.push('',libT(n)));out.push('',libT('hours_p'));
+  return{t:out.join('\n'),r:{link:b.link,chk:b.checked},btn:{label:booBtn(0),go:'hours'}}}
+function libSpaceAns(){const b=window.HM_BLD&&HM_BLD.f3;if(!b||!b.floors)return null;
+  const out=[libT('title')+' · '+libT('sC_t')];
+  b.floors.filter(f=>f.f!=='6').forEach(f=>{out.push('• '+libT(f.t)+': '+libT(f.list).split('\n').join(', '));if(f.note)out.push('  '+libT(f.note))});
+  return{t:out.join('\n'),r:{link:b.link,chk:b.checked},btn:{label:booBtn(1),go:'space'}}}
+function profMailAns(){try{const el=document.createElement('div');el.innerHTML=HMGuide.intro('prof',S.lang);const ps=[...el.querySelectorAll('p')].map(p=>p.textContent.trim()).filter(Boolean);const txt=ps.length?ps.join('\n\n'):(el.textContent||'');
+  const head=HMGuide.catLabel?HMGuide.catLabel('prof',S.lang):'';return{t:(head?head+'\n':'')+txt.trim(),btn:{label:booBtn(2),go:'prof'}}}catch(e){return null}}
+const BOO_HOURS_RE=/(도서관|열람실).*(몇\s*시|시간|열어|닫|운영|언제)|library.*(open|close|hour|late|time)|(open|hour|late|close).*library|(图书馆|圖書館).*(几点|幾點|时间|時間|开|開|关|關)|図書館.*(何時|時間|開|閉)|biblioth[eè]que.*(heure|ouvert|ferm|horaire)|(heure|horaire|ouvert|ferm).*biblioth[eè]que|thư viện.*(giờ|mở|đóng)|(giờ|mở|đóng).*thư viện|библиотек.*(час|открыт|закрыт|врем|до скольки|работает)|(до скольки|час|открыт|закрыт|работает).*библиотек/i;
+const BOO_NF_RE=/찾을 수 없|정보가 없|확인할 수 없|알 수 없|포함되어 있지 않|제공되지 않|couldn['’]t find|could not find|can(?:no|['’])t find|no information|not (?:available|included|provided)|unable to find|don['’]t have (?:any )?information|找不到|没有找到|沒有找到|无法找到|無法找到|没有相关|沒有相關|未找到|未提供|見つかりません|情報がありません|見つけられません|introuvable|pas trouvé|aucune information|ne dispose pas|không tìm thấy|không có thông tin|не удалось найти|нет информации|не найден|отсутствует информация/i;
+function booFixed(q,si){const i=si==null||si===''?-1:+si;
+  if(i===0||(i<0&&BOO_HOURS_RE.test(q)))return libHoursAns();
+  if(i===1)return libSpaceAns();
+  if(i===2)return profMailAns();
+  if(i===3)return BOO_LOCAL&&BOO_LOCAL.r?BOO_LOCAL:null;
+  return null}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-boogo]');if(!b)return;e.preventDefault();const go=b.dataset.boogo;
+  try{if(BOOOPEN)booOpen(false,true)}catch(x){}
+  if(go==='prof'){closeItem();location.hash='guide/prof';return}
+  setTimeout(()=>{openBld('f3');HMBld.open('f3',go);bldDraw();setTimeout(()=>{const sec=document.getElementById('bsec-'+go),pu=$('#push');if(sec)pu.scrollTo({top:sec.getBoundingClientRect().top-pu.getBoundingClientRect().top+pu.scrollTop-64,behavior:'smooth'})},80)},120)});
 let BOO_LOCAL=null;
-function botReply(q){BOO_LOCAL=answer(q);const r=document.createElement('div');r.className='mrow';r.innerHTML='<img class="mav" alt=""><div class="m bot typing"><i></i><i></i><i></i></div>';r.firstChild.src=IMG.avatar;$('#msgs').appendChild(r);$('#msgs').scrollTop=1e6;booAI(q).then(a=>{r.remove();if(a)addAIMsg(a);else addMsg('bot',BOO_LOCAL)})}
-function initAsk(){if(document.querySelector('#msgs .m.me')){$('#sugs').innerHTML=L('sug').map(s=>`<button class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join('');return}$('#msgs').innerHTML='';addMsg('bot',{t:L('hello')});$('#sugs').innerHTML=L('sug').map(s=>`<button class="chip" data-sug="${esc(s)}">${esc(s)}</button>`).join('')}
-function ask(q){if(location.hash!=='#boo')location.hash='boo';setTimeout(()=>{addMsg('me',q);botReply(q)},location.hash==='#boo'?0:60)}
+function botReply(q,si){BOO_LOCAL=answer(q);const FX=booFixed(q,si);const r=document.createElement('div');r.className='mrow';r.innerHTML='<img class="mav" alt=""><div class="m bot typing"><i></i><i></i><i></i></div>';r.firstChild.src=IMG.avatar;$('#msgs').appendChild(r);$('#msgs').scrollTop=1e6;if(FX){setTimeout(()=>{r.remove();addMsg('bot',FX)},600);return}booAI(q).then(a=>{r.remove();if(a&&!(BOO_NF_RE.test(a.t)&&BOO_LOCAL&&BOO_LOCAL.r))addAIMsg(a);else addMsg('bot',BOO_LOCAL)})}
+function initAsk(){if(document.querySelector('#msgs .m.me')){$('#sugs').innerHTML=L('sug').map((s,i)=>`<button class="chip" data-sug="${esc(s)}" data-sugi="${i}">${esc(s)}</button>`).join('');return}$('#msgs').innerHTML='';addMsg('bot',{t:L('hello')});$('#sugs').innerHTML=L('sug').map((s,i)=>`<button class="chip" data-sug="${esc(s)}" data-sugi="${i}">${esc(s)}</button>`).join('')}
+function ask(q,si){if(location.hash!=='#boo')location.hash='boo';setTimeout(()=>{addMsg('me',q);botReply(q,si)},location.hash==='#boo'?0:60)}
 
 /* ---- accounts (demo: this browser only; real service keeps them on the server) ---- */
 const AKEY='hufsmate-accounts';
@@ -5622,7 +5657,7 @@ document.addEventListener('click',e=>{
   if(d.tdel!=null){S.todos.splice(+d.tdel,1);save();drawMy();return}
   if(d.edel!=null){S.events.splice(+d.edel,1);save();drawMy();return}
   if(d.go){e.preventDefault();const id=d.go;closeItem();if(id[0]==='f'){selF=id;location.hash='map';setTimeout(()=>{drawMap();drawDetail();if(lmap){const f=FAC.find(x=>x.id===id);lmap.setView([f.lat,f.lng],18)}sheet(true)},140)}else{LSEG=id[0]==='g'?'guide':'kor';LCAT='all';location.hash='learn';setTimeout(()=>openItem(id),160)}return}
-  if(d.sug){ask(d.sug);return}
+  if(d.sug){ask(d.sug,d.sugi);return}
   if(d.open){showLogin(true,d.open);return}
   if(d.mode){setMode(d.mode,1);return}
   if(d.eye){const i=$('#'+d.eye);i.type=i.type==='password'?'text':'password';t.textContent=L(i.type==='password'?'show':'hide');return}
